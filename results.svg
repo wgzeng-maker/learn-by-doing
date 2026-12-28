@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 344" width="920" height="344" role="img" aria-labelledby="title desc">
+<title id="title">How well did the robot recover?</title>
+<desc id="desc">Mean speed error on the changed route and increase in speed error on the five unchanged routes across twelve courses. Smaller values are better. See the table in experiment.md.</desc>
+<rect width="920" height="344" rx="14" fill="#f4f7f5"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#17382f">
+<text x="25" y="37" font-size="16" font-weight="bold" letter-spacing="1.4">FIRST STRIDE AFTER PRACTICE</text>
+<text x="895" y="37" font-size="16" text-anchor="end">12 simulated courses  ·  Lower is better</text>
+<path d="M25 56H895" stroke="#b4cac0"/>
+<g font-size="18" font-weight="bold">
+<text x="25" y="93">Learning method</text>
+<text x="255" y="93">Changed corridor</text>
+<text x="594" y="93">Other five corridors</text>
+</g>
+<g font-size="15" fill="#476158">
+<text x="255" y="117">Speed error in mm/s</text>
+<text x="594" y="117">Increase in error in mm/s</text>
+</g>
+<text x="25" y="162" font-size="18">Full system</text>
+<rect x="255" y="147" width="231" height="18" rx="4" fill="#dee7e1"/><rect x="255" y="147" width="48.08" height="18" rx="4" fill="#007867"/><text x="554" y="162" text-anchor="end" font-size="18" font-weight="bold">8.33</text>
+<rect x="594" y="147" width="231" height="18" rx="4" fill="#dee7e1"/><rect x="594" y="147" width="16.50" height="18" rx="4" fill="#b25423"/><text x="893" y="162" text-anchor="end" font-size="18" font-weight="bold">0.86</text>
+<text x="25" y="211" font-size="18">Recent examples</text>
+<rect x="255" y="196" width="231" height="18" rx="4" fill="#dee7e1"/><rect x="255" y="196" width="52.05" height="18" rx="4" fill="#007867"/><text x="554" y="211" text-anchor="end" font-size="18" font-weight="bold">9.01</text>
+<rect x="594" y="196" width="231" height="18" rx="4" fill="#dee7e1"/><rect x="594" y="196" width="20.83" height="18" rx="4" fill="#b25423"/><text x="893" y="211" text-anchor="end" font-size="18" font-weight="bold">1.08</text>
+<text x="25" y="260" font-size="18">Bounded summary</text>
+<rect x="255" y="245" width="231" height="18" rx="4" fill="#dee7e1"/><rect x="255" y="245" width="71.15" height="18" rx="4" fill="#007867"/><text x="554" y="260" text-anchor="end" font-size="18" font-weight="bold">12.32</text>
+<rect x="594" y="245" width="231" height="18" rx="4" fill="#dee7e1"/><rect x="594" y="245" width="46.02" height="18" rx="4" fill="#b25423"/><text x="893" y="260" text-anchor="end" font-size="18" font-weight="bold">2.39</text>
+<text x="25" y="309" font-size="18">Original summary</text>
+<rect x="255" y="294" width="231" height="18" rx="4" fill="#dee7e1"/><rect x="255" y="294" width="223.39" height="18" rx="4" fill="#007867"/><text x="554" y="309" text-anchor="end" font-size="18" font-weight="bold">38.68</text>
+<rect x="594" y="294" width="231" height="18" rx="4" fill="#dee7e1"/><rect x="594" y="294" width="212.20" height="18" rx="4" fill="#b25423"/><text x="893" y="309" text-anchor="end" font-size="18" font-weight="bold">11.02</text>
+</g></svg>
