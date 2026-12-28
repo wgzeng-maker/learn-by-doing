@@ -1,48 +1,57 @@
 # Learn by Doing
 
-**After six months of working with an AI agent, what should you no longer have to explain?**
+I believe learning by doing is the future of AI. The reason I want to work on this is actually quite personal.
 
-I started this project because I kept spending evenings auditing an agent’s work, debating its conclusions, and teaching it how to spot a mistake. We would fix the problem together. A week later, the same mistake would turn up in a different form.
+I’ve spent a lot of days and nights auditing the work of AI agents and debating with them. Sometimes it takes us hours to figure out why an idea that sounded so promising in the first place probably won’t work.
 
-I want the time we spend teaching an agent to pay off on problems we haven’t seen yet.
+And you know what’s funny? I come out of that discussion a little smarter. The next time I see a similar idea, I probably have some intuition about where it might go wrong.
 
-## The vision
+**What did the agent get out of those hours we spent together?**
 
-Imagine an engineering team working with one agent across several generations of electric cars. On its first project, the agent recommends a battery design based on tests run at room temperature. An engineer asks what happens on a freezing morning. The team runs a cold-start test and changes the design.
+Of course, I can ask it to write down what we learned. I can put that in a knowledge base, update a `SKILL.md`, improve the harness, give the model more context. All of that helps. But a lot of times, I’m still the one who has to see the connection and remind the agent of what we figured out together.
 
-Two years later, the agent is reviewing a new charging system. Before anyone asks, it notices that every test began with a warm battery. It proposes the missing experiment, explains which design decision depends on it, and identifies what result would change its recommendation.
+I wish that, at some point, it would be the other way around.
 
-That’s the kind of expertise I want an institution to accumulate over years of work. A lesson learned by one team should improve the questions the next team knows to ask.
+## Imagine this
 
-## The research goal
+I give an agent a long-term goal. Say, help us design a better electric car.
 
-**Build an agent that can decide which experiences should change how it works, learn when those lessons apply, and revise them when the evidence changes.**
+It studies the problem, proposes a few ideas, designs some small experiments, gets feedback, and decides which ideas are worth a larger trial. Pretty much what human engineers do. Now imagine it’s been doing this with a team of very good engineers for ten years.
 
-An agent can already consult notes, tools, and past decisions. But what makes it think to look up a cold-start test while reviewing a charger? My hypothesis is that some experiences should also change the model’s weights, so they influence what the agent notices even when the original notes are absent.
+How good an engineer would the agent itself have become by then?
 
-I call this **selective internalization**. The hard part is deciding what deserves to last.
+Suppose we’re about to make a very expensive mistake. I would love for the agent to stop me and say, “Wait a minute. We ran into something very similar five years ago.” And maybe we were working on a completely different part of the car at the time.
 
-| Decision | What the agent needs to learn |
-| --- | --- |
-| What to keep | Which detail changed the outcome? Which details were incidental? |
-| When to commit | Does the evidence justify a lasting update, or should the lesson remain tentative? |
-| When to apply it | Which features of a new situation make the old lesson relevant? |
-| When to revise it | Can the agent correct an obsolete belief while preserving skills that still work? |
+That’s the kind of expertise I want an institution to be able to accumulate over the years.
 
-## How we’ll know it works
+## What I want to figure out
 
-Give two agents the same starting model, project history, and tools. Let one also make selective weight updates. Then give both unfamiliar work under the same resource budget.
+I’ve always suspected that part of the problem is that the model’s weights stay fixed while we work together. I’m curious how far we can go if we **blur the boundary between memory and model weights**.
 
-The learning agent should need fewer repeated corrections, catch relevant risks earlier, and maintain performance on unrelated tasks. We should be able to trace a change back to the evidence behind it and undo it safely. We’ll also remove access to past notes in a separate test to see what the model can do on its own.
+One idea I keep coming back to is to let a lesson sit in memory for a while. Let the agent use it in its work. See where it helps, where it fails, and under what conditions it makes sense. If we have good reasons to believe there’s a useful principle behind those experiences, can we let the model selectively internalize it?
 
-## Where the project stands
+Even deciding what’s worth learning is tricky. A lesson the agent retrieves a hundred times might have helped very little. An insight it uses once might save us two years of work. And if we’re designing a car, it might take us years just to find out whether we made a good decision.
 
-We started small enough to inspect every update. In a simulation, an eight-legged robot practiced walking through six corridors. We reversed the wind in one corridor and gave it 16 strides to adapt. Then we cleared its temporary memory and tested its first stride in all six.
+I’m a bit greedy here. I want the model to become an expert in the field it’s working in. I also want it to stay good at all the other things it knew how to do. Part of what I find so fascinating about language models is that an idea from a completely different field might help solve the problem in front of me.
 
-**Could it fix one skill without damaging the other five?**
+And what if the model internalizes something that I was wrong about in the first place? How do we get it to change its mind?
+
+## So why are we experimenting with a spider?
+
+Well, training language models is expensive. And I kept thinking about muscle memory. If I want to understand how practice changes a brain, maybe I can start with a little brain that can move.
+
+We gave a simulated eight-legged robot a gait and let it practice walking at a target speed in six corridors. Then we reversed the wind in one corridor and gave it 16 strides to adjust. We cleared its temporary memory and looked at its first stride back in each corridor.
+
+Could it fix what it had learned about one corridor without messing up the other five?
 
 ![First-stride speed error after the wind changed. Keeping recent examples helped the robot adjust while preserving other skills.](results.svg)
 
-The full system and a simpler method that checked updates against recent examples performed similarly. Both did better than our attempts to replace the examples with a compact statistical summary. [Read the experiment and its limits](experiment.md).
+So far, our more complicated memory system performed about as well as a simpler method that checked proposed updates against recent examples. Both did better than the two ways we tried to replace those examples with a compact statistical summary.
 
-The robot had a clear target speed. An engineer might wait years to learn whether a design decision was right. **How can an agent learn from a rare, consequential experience while the strongest evidence is still months or years away?** That question remains open.
+[Read about the experiment and its limitations](experiment.md)
+
+The spider knows how fast it’s supposed to walk. I wish it were that easy to tell whether an agent is doing good research.
+
+Ultimately, I’d like to give two agents the same model, tools, project history, and budget. Let one of them also update its weights as it works. Months later, give them a problem neither has seen before.
+
+**Which one catches the mistake I missed? And how much time do I still have to spend looking over its shoulder?**
