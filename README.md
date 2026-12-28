@@ -1,6 +1,12 @@
 # Learn by Doing
 
-I believe learning by doing is the future of AI. The reason I want to work on this is actually quite personal.
+## The bottleneck I keep running into
+
+I can work with the same AI agent for six months, run hundreds of experiments with it, and correct it every single day. But with the agents I use today, **none of that work updates the model’s weights.**
+
+I think that’s the biggest bottleneck in getting an agent to develop real expertise on the job.
+
+## Why I care about learning by doing
 
 I’ve spent a lot of days and nights auditing the work of AI agents and debating with them. Sometimes it takes us hours to figure out why an idea that sounded so promising in the first place probably won’t work.
 
@@ -26,7 +32,7 @@ That’s the kind of expertise I want an institution to be able to accumulate ov
 
 ## What I want to figure out
 
-I’ve always suspected that part of the problem is that the model’s weights stay fixed while we work together. I’m curious how far we can go if we **blur the boundary between memory and model weights**.
+I believe learning by doing is the future of AI. I’m curious how far we can go if we **blur the boundary between memory and model weights**.
 
 One idea I keep coming back to is to let a lesson sit in memory for a while. Let the agent use it in its work. See where it helps, where it fails, and under what conditions it makes sense. If we have good reasons to believe there’s a useful principle behind those experiences, can we let the model selectively internalize it?
 
