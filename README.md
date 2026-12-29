@@ -6,6 +6,8 @@ I can work with the same AI agent for six months, run hundreds of experiments wi
 
 I think that’s the biggest bottleneck in getting an agent to develop real expertise on the job.
 
+[How this project took shape · research decisions and who did what](research-decisions.md)
+
 ## Why I care about learning by doing
 
 I’ve spent a lot of days and nights auditing the work of AI agents and debating with them. Sometimes it takes us hours to figure out why an idea that sounded so promising in the first place probably won’t work.
