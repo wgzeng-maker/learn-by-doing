@@ -124,6 +124,30 @@ class Followups(unittest.TestCase):
                 dict(batch=name, count=100, tokens=1200, seconds=60, padded_steps=12)
             )
         self.assertEqual(analyze(rs, ts)["paired"]["both"], 100)
+        from sensitivity import breakdown
+
+        sensitivity = breakdown(rs, ts)
+        self.assertEqual(sensitivity["diagnostics"]["on"]["capped"], 0)
+        self.assertEqual(sensitivity["analyses"]["boxed_only"]["on"]["correct"], 100)
+        self.assertEqual(
+            sensitivity["analyses"]["complete_by_512"]["paired"]["exact_p"], 1
+        )
+        slow = [dict(r) for r in rs]
+        slow[0].update(generated=600, format="bare")
+        adjusted = [dict(r) for r in ts]
+        adjusted[0].update(tokens=1788, padded_steps=600)
+        limited = breakdown(slow, adjusted)
+        self.assertEqual(limited["analyses"]["primary"]["on"]["correct"], 100)
+        self.assertEqual(limited["analyses"]["complete_by_512"]["on"]["correct"], 99)
+        self.assertEqual(limited["analyses"]["boxed_only"]["on"]["correct"], 99)
+        slow[0].update(
+            generated=2048, format="cut", stop="cap", prediction="", correct=0
+        )
+        adjusted[0].update(tokens=3236, padded_steps=2048)
+        capped = breakdown(slow, adjusted)
+        self.assertEqual(
+            capped["possible_difference_if_only_truncations_changed_pp"], [-1, 0]
+        )
         with self.assertRaises(ValueError):
             analyze(rs[:-1] + [rs[-2]], ts)
         with self.assertRaises(ValueError):

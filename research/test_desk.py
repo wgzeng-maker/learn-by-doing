@@ -160,6 +160,19 @@ class DeskTest(unittest.TestCase):
         self.data['briefing']['evidence'] = 'E900'
         self.invalid('Unknown briefing evidence')
 
+    def test_missing_reports(self):
+        self.data['reports'] = []
+        self.invalid('Missing report pairs')
+
+    def test_repeated_report(self):
+        pair = self.data['reports'][0]
+        pair['guide'] = pair['review']
+        self.invalid('Duplicate or invalid report page')
+
+    def test_mismatched_report(self):
+        self.data['reports'][0]['guide'] = 'research/multi-agent.md'
+        self.invalid('Missing companion link')
+
     def test_score(self):
         pilot = next(e for e in self.data['experiments'] if e['id']=='E02')
         pilot['gains'][0] += 0.001

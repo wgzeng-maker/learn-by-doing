@@ -1,0 +1,110 @@
+{
+  "analyses": {
+    "complete_by_512": {
+      "on": {
+        "correct": 6,
+        "valid": 6,
+        "finished": 6,
+        "tokens": 50753
+      },
+      "off": {
+        "correct": 54,
+        "valid": 97,
+        "finished": 98,
+        "tokens": 18822
+      },
+      "paired": {
+        "both": 5,
+        "on_only": 1,
+        "off_only": 49,
+        "neither": 45,
+        "delta_pp": -48.0,
+        "interval_pp": [
+          -58.0,
+          -38.0
+        ],
+        "exact_p": 9.059419880941277e-14
+      }
+    },
+    "boxed_only": {
+      "on": {
+        "correct": 74,
+        "valid": 84,
+        "finished": 84,
+        "tokens": 118634
+      },
+      "off": {
+        "correct": 54,
+        "valid": 97,
+        "finished": 99,
+        "tokens": 20502
+      },
+      "paired": {
+        "both": 46,
+        "on_only": 28,
+        "off_only": 8,
+        "neither": 18,
+        "delta_pp": 20.0,
+        "interval_pp": [
+          9.0,
+          31.0
+        ],
+        "exact_p": 0.0011932429624721408
+      }
+    },
+    "primary": {
+      "on": {
+        "correct": 74,
+        "valid": 84,
+        "finished": 84,
+        "tokens": 118634
+      },
+      "off": {
+        "correct": 54,
+        "valid": 97,
+        "finished": 99,
+        "tokens": 20502
+      },
+      "paired": {
+        "both": 46,
+        "on_only": 28,
+        "off_only": 8,
+        "neither": 18,
+        "delta_pp": 20.0,
+        "interval_pp": [
+          9.0,
+          31.0
+        ],
+        "exact_p": 0.0011932429624721408
+      }
+    }
+  },
+  "diagnostics": {
+    "on": {
+      "capped": 16,
+      "no_closing_marker_at_cap": 13,
+      "closed_marker_by_cap": 3,
+      "invalid_after_stop": 0,
+      "exact_single_block": 87,
+      "zero_markers": 0,
+      "multiple_markers": 0,
+      "original_correct": 74,
+      "upper_if_all_caps_correct": 90
+    },
+    "off": {
+      "capped": 1,
+      "no_closing_marker_at_cap": 1,
+      "closed_marker_by_cap": 0,
+      "invalid_after_stop": 2,
+      "exact_single_block": 0,
+      "zero_markers": 100,
+      "multiple_markers": 0,
+      "original_correct": 54,
+      "upper_if_all_caps_correct": 55
+    }
+  },
+  "possible_difference_if_only_truncations_changed_pp": [
+    19,
+    36
+  ]
+}

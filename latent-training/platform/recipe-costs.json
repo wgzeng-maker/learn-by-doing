@@ -1,0 +1,204 @@
+{
+  "records": [
+    {
+      "index": 69,
+      "warmup": true,
+      "first": 7,
+      "last": 9,
+      "prefix": 67,
+      "training": {
+        "written": 2.12235,
+        "feedback": 3.21932,
+        "pause": 1.79204,
+        "omit": 1.85089
+      },
+      "evaluation": {
+        "written": 4.34836,
+        "feedback": 3.23839,
+        "pause": 2.94387,
+        "omit": 2.74649
+      },
+      "targets": {
+        "written": 16,
+        "feedback": 9,
+        "pause": 9,
+        "omit": 9
+      }
+    },
+    {
+      "index": 70,
+      "warmup": false,
+      "first": 9,
+      "last": 8,
+      "prefix": 67,
+      "training": {
+        "feedback": 3.58728,
+        "pause": 1.86694,
+        "omit": 2.08531,
+        "written": 1.95179
+      },
+      "evaluation": {
+        "feedback": 2.52746,
+        "pause": 2.56201,
+        "omit": 2.54941,
+        "written": 4.06445
+      },
+      "targets": {
+        "feedback": 8,
+        "pause": 8,
+        "omit": 8,
+        "written": 17
+      }
+    },
+    {
+      "index": 84,
+      "warmup": false,
+      "first": 10,
+      "last": 10,
+      "prefix": 90,
+      "training": {
+        "pause": 2.09121,
+        "omit": 2.21206,
+        "written": 2.73457,
+        "feedback": 3.97505
+      },
+      "evaluation": {
+        "pause": 3.2099,
+        "omit": 5.06188,
+        "written": 5.86135,
+        "feedback": 3.75781
+      },
+      "targets": {
+        "pause": 10,
+        "omit": 10,
+        "written": 20,
+        "feedback": 10
+      }
+    },
+    {
+      "index": 94,
+      "warmup": false,
+      "first": 11,
+      "last": 11,
+      "prefix": 62,
+      "training": {
+        "omit": 1.88251,
+        "written": 2.21009,
+        "feedback": 3.51073,
+        "pause": 3.20321
+      },
+      "evaluation": {
+        "omit": 3.84726,
+        "written": 5.5744,
+        "feedback": 3.7469,
+        "pause": 3.1092
+      },
+      "targets": {
+        "omit": 11,
+        "written": 22,
+        "feedback": 11,
+        "pause": 11
+      }
+    },
+    {
+      "index": 101,
+      "warmup": false,
+      "first": 7,
+      "last": 8,
+      "prefix": 136,
+      "training": {
+        "written": 3.11426,
+        "feedback": 3.78586,
+        "pause": 2.54743,
+        "omit": 2.94926
+      },
+      "evaluation": {
+        "written": 4.50399,
+        "feedback": 2.79291,
+        "pause": 3.22596,
+        "omit": 3.23544
+      },
+      "targets": {
+        "written": 15,
+        "feedback": 8,
+        "pause": 8,
+        "omit": 8
+      }
+    }
+  ],
+  "seconds_per_example": {
+    "training": {
+      "feedback": 3.71473,
+      "pause": 2.4271975,
+      "omit": 2.282285,
+      "written": 2.5026775
+    },
+    "evaluation": {
+      "feedback": 3.20627,
+      "pause": 3.0267675,
+      "omit": 3.6734975,
+      "written": 5.0010475
+    }
+  },
+  "median_seconds": {
+    "training": {
+      "feedback": 3.6865699999999997,
+      "pause": 2.31932,
+      "omit": 2.1486850000000004,
+      "written": 2.4723300000000004
+    },
+    "evaluation": {
+      "feedback": 3.269905,
+      "pause": 3.1595500000000003,
+      "omit": 3.54135,
+      "written": 5.039194999999999
+    }
+  },
+  "projections": {
+    "shortest": {
+      "counts": {
+        "training": {
+          "written": 704,
+          "feedback": 192,
+          "pause": 192,
+          "omit": 192
+        },
+        "evaluation": {
+          "written": 224,
+          "feedback": 160,
+          "pause": 160,
+          "omit": 160
+        }
+      },
+      "seconds": {
+        "training": 3379.33376,
+        "evaluation": 2705.28024
+      },
+      "total_h": 1.6901705555555555
+    },
+    "repeat": {
+      "counts": {
+        "training": {
+          "written": 1152,
+          "feedback": 256,
+          "pause": 256,
+          "omit": 256
+        },
+        "evaluation": {
+          "written": 288,
+          "feedback": 192,
+          "pause": 192,
+          "omit": 192
+        }
+      },
+      "seconds": {
+        "training": 5039.68288,
+        "evaluation": 3342.3564
+      },
+      "total_h": 2.3283442444444447
+    }
+  },
+  "seconds": 125.793,
+  "peak_rss_kib": 4864196,
+  "threads": 4
+}

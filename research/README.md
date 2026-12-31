@@ -2,13 +2,30 @@
 
 [Multi-agent work log and model policy](delegation.md) · [Why delegate?](multi-agent.md) · [Project vision](../README.md) · [Training notebook](../latent-training/README.md) · [Current records](desk.json) · [History](https://github.com/wgzeng-maker/learn-by-doing/commits/main/research/desk.json)
 
-[Training recipe](../latent-training/recipe.md) · **[Step 1](../latent-training/platform/README.md) checks a pretrained math model before we invest in training a teacher.** The pilot did not establish that latent feedback helps. It tested two extra lessons. [See the evidence](../latent-training/evidence.md).
+| Current report | Learning guide | Technical review |
+|---|---|---|
+| Training schedule | [Follow one problem](../latent-training/recipe.md) | [Inspect the implementation](../latent-training/recipe-settings.md) |
+| Model selection | [Why the score reversed](../latent-training/platform/screen-guide.md) | [Check the numbers](../latent-training/platform/screen-results.md) |
+| Stage 1 cost | [Decide what to budget](../latent-training/platform/cost-guide.md) | [Recalculate the estimate](../latent-training/platform/costs.md) |
+
+[All Step 1 checks](../latent-training/platform/README.md) · [Earlier puzzle pilot](../latent-training/evidence.md)
+
+**Use the existing 0.6B model for the next comparison.** We tested the training signal. A benefit from practicing with silent steps remains unproven.
 
 ## Owner briefing
 
 The overview states what changed, why it matters, the lead’s recommendation and the next checkpoint. Weiguo can redirect, pause or ask for evidence. Routine implementation details belong in the linked reports. Update the briefing revision when the recommendation or owner decision changes. Label attention as None, Optional or Needed.
 
 The private desk can hold directions until the next work session. They do not launch jobs. If the owner requests a change in scope or resources, confirm its meaning in the project conversation before treating it as authorization. Keep private directions off GitHub.
+
+## Two versions of every report
+
+Publish both pages together and put the learning guide first. Link them to each other at the top. Keep the decision, evidence, uncertainty and status consistent across versions. When a result changes, correct both pages in the same revision.
+
+- **Learning guide.** Aim for a one- or two-minute read. Explain the question and why it matters. Teach one idea with a worked example, define unfamiliar terms when they first appear and show what a supervisor should watch for. State the recommendation, what might change it and any decision the owner faces. Give the effect size and whether it is statistically significant when applicable.
+- **Technical review.** Give enough detail for a second engineer to challenge or reproduce the work. Include assumptions, design choices, alternatives, exact data and settings, control conditions, code, checks, failures, uncertainty, compute and remaining risks as applicable. Distinguish what ran, what was simulated and what remains proposed. Link primary evidence and name the next decision.
+
+The lead checks both pages against the same evidence. For a new report add its paths to `reports` in [desk.json](desk.json) and link both versions in the relevant notebook. The desk checker verifies that the pair exists and links both ways. The work log, code and data files are supporting material.
 
 ## Who owns what?
 

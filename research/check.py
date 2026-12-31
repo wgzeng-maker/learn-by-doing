@@ -119,10 +119,29 @@ def check_scores(pilot):
         require(abs(expected - gain) < 1e-8, f'Pilot value differs at seed {seed}')
 
 
+def check_reports(data):
+    """Each registered guide and review should lead to its companion page."""
+    reports = data.get('reports')
+    require(isinstance(reports, list) and reports, 'Missing report pairs')
+    seen = set()
+    for pair in reports:
+        fields(pair, 'title', 'guide', 'review')
+        paths = [file_at(pair[k]) for k in ('guide', 'review')]
+        for page in paths:
+            require(page.suffix == '.md' and page not in seen, 'Duplicate or invalid report page')
+            seen.add(page)
+        for page, other in (paths, paths[::-1]):
+            urls = re.findall(r'\]\(([^)]+)\)', page.read_text())
+            links = {(page.parent / u.split('#')[0]).resolve() for u in urls
+                     if not u.startswith('#') and '://' not in u}
+            require(other in links, f'Missing companion link in {page.name}')
+
+
 def validate(data):
     fields(data, 'updated', 'mission', 'focus')
     date.fromisoformat(data['updated'])
     require(data['version'] == 1, 'Unsupported schema')
+    check_reports(data)
     for tier in ('standard', 'flagship'):
         fields(data['routing'][tier], 'model', 'use')
     decisions = index(data, 'decisions', 'D')

@@ -1,47 +1,38 @@
-# Teaching a language model to reason silently
+# Can we teach the model to do the first calculation silently?
 
-**We want a better starting point for reinforcement learning.** A model might score higher after supervised practice and still learn less from the same RL budget. We need to measure both.
+**Learning guide · 2 minutes**  |  [Technical review and full schedule](recipe-settings.md#schedule-at-a-glance)
 
-| Where we are | What happens | What counts |
+**Where we are.** We checked that a small model can tackle the math and receive a learning signal. Training hasn’t started.
+
+## Stage 1 · Teach by example
+
+Seven boxes hold five apples each. There are fourteen loose apples. How many apples are there?
+
+| Example | First calculation | What the model must write next |
 |---|---|---|
-| **Step 1 · Feasibility** | Check an existing model, the data, the training signal and cost. | Can we run a fair experiment? |
-| **Stage 1 · Supervised practice** | Gradually remove written work and let the model use its own vectors. | Does that help beyond giving it extra time to compute? |
-| **Stage 2 · Reinforcement learning** | Let the model try different strategies and learn from the outcomes. | Which starting point leads to better answers for the same budget? |
+| Written | Write `7 × 5 = 35` | `35 + 14 = 49` |
+| Silent | Take two silent steps | `35 + 14 = 49` |
 
-[Step 1 results](platform/README.md) · [Full schedule and implementation](recipe-settings.md) · [Stage 2](recipe-settings.md#stage-2-implementation-plan) · [Research desk](../research/README.md)
+A **silent step** feeds the model’s internal numbers back in so it can keep calculating without writing a word. The program marks the boundaries. We’ll test a separate signal that says “this step is silent” later.
 
-**Status.** Step 1 prepares for Stage 1. We have tested the wiring. The schedule below is a proposal. No weights have changed in this study.
+**How can we teach something we can’t see?** The next line must start with **3**. If the model favors **4**, that error can travel back through both silent steps and adjust a small set of weights. We never need an example of what “35” looks like inside the model.
 
-## What does “gradually” mean?
+## When do we make it harder?
 
-Seven animals have five arms each. Another has fourteen. How many arms altogether?
+One **pass** means practicing on all 128 problems once. The program checks a separate set of 32 problems to decide when to advance.
 
-| During practice | First calculation | What the model must write next |
-|---|---|---|
-| Begin | Write `7*5=35` | `35+14=49` |
-| Halfway | On half the problems, feed two of the model’s own vectors back in place of the first calculation | `35+14=49` |
-| Finish the first transition | Use two silent steps on every problem | `35+14=49` |
+1. **Write both calculations.** Require two checks in a row with at least 16 correct and 28 in the right format. Stop after three passes if we miss that goal.
+2. **Hide the first calculation on half the problems.** Allow one repeat.
+3. **Hide it on every problem** for one pass. Test on 128 fresh problems.
 
-The error on the first digit, **3**, can teach both silent steps. We never specify what the vector for “35” should look like. Two other versions get fixed pauses or skip the first calculation. A fourth keeps writing both calculations. [See the four versions side by side](platform/first-step.md).
+**What to watch as a supervisor.** At halfway, 30 answers look like equations but only four are correct. Training error has fallen. Advance?
 
-## Who controls the pace?
+**Repeat.** Removing a difficult line can lower training error by itself. We require 12 correct equations and 24 in the right format at halfway. [See all stopping rules](recipe-settings.md#what-controls-the-pace).
 
-The program checks **32 separate problems** after each pass through 128 practice problems. The final 128 comparison problems stay sealed.
+## How will we know if it works?
 
-1. Start removing written work after two consecutive checks with at least 28 valid responses and 16 correct worked solutions. Stop if the third pass ends without meeting that rule.
-2. At the halfway point, require at least 24 valid responses and 12 correct equations from each version. If any falls short, everyone repeats once. Stop if any version misses either target again.
-3. Finish one matched pass and compare all four versions on fresh problems.
+Compare four copies after shared written practice. One uses silent steps, one gets two fixed pauses, one skips the first line, and one keeps writing. If pauses work just as well, extra time to compute could explain the gain. A small difference with large uncertainty leaves the question open.
 
-These thresholds are suggestions. [See the schedule in code](platform/pace.py) or [step through a simulated run](recipe-settings.md#what-controls-the-pace). We track training losses throughout. A drop in average loss can simply mean we removed difficult words from the target, so it cannot decide when to advance on its own.
+**Stage 2 is the bigger test.** The model chooses whether to use silent steps and earns a reward for correct answers. After equal attempts at this reinforcement learning, which starting point works best — silent practice, written practice or no extra practice?
 
-## How does the model recognize the mode?
-
-**Use markers from the start.** Our first check reuses Qwen’s `<think>` and `</think>` tokens. The program supplies both in the short versions. The same opening marker appears before written work, so it cannot tell the model which type of block comes next.
-
-**Test a mode signature separately.** Add a learned vector to every silent input, starting at zero. A cue at the opening marker could give advance notice. [Our five-example check](platform/signature.md) showed why the size of the cue matters. [Learning when to switch](../latent-switching.md) is a separate decision.
-
-## What would change our minds?
-
-First give the model one real choice, **skip the silent block or take two steps**. Then give the same RL procedure three starting points. One gets written practice, one gets latent practice, and one skips task-specific practice. Compare at equal RL budgets, then include the cost of preparation. If latent practice saves no compute and produces no better answers, revisit it.
-
-[Training settings, losses and Stage 2 design](recipe-settings.md) · [Five ways to teach a silent step](options.md)
+[What we learned so far](platform/screen-guide.md) · [What Stage 1 could cost](platform/cost-guide.md) · [Review the full plan](recipe-settings.md)

@@ -4,7 +4,11 @@
 
 **Lead before work starts.** Write one question, the comparison that answers it, a budget and what would change the decision. Assess each task and record the chosen model [before delegation](../research/records.md). Give each a separate file and a neighboring component to check.
 
-**Specialist report · aim for 150 words**
+**Specialist report · two linked versions**
+
+Write a short teaching guide for the owner and a technical review for the team. The guide should teach one concept through an example, explain the recommendation and identify the next decision. Put the evidence, controls, limitations and reproducible procedure in the technical review. Follow the [report checklist](../research/README.md#two-versions-of-every-report).
+
+**Review questions**
 
 - What did you verify? Link the code, measurements or original paper.
 - What is still a hypothesis? Which other component could explain the result?

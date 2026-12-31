@@ -1,0 +1,54 @@
+{
+  "off": {
+    "n": 100,
+    "correct": 54,
+    "boxed_correct": 54,
+    "within_512": 54,
+    "completed_512": 98,
+    "valid": 97,
+    "capped": 1,
+    "missing": 2,
+    "bare": 0,
+    "opened": 0,
+    "closed": 0,
+    "total_generated": 20502,
+    "median_generated": 162.5,
+    "mean_generated": 205.02,
+    "median_through_think_close": 0.0,
+    "median_after_thinking": 162.5,
+    "wall_s": 2772.742,
+    "throughput": 7.394
+  },
+  "on": {
+    "n": 100,
+    "correct": 74,
+    "boxed_correct": 74,
+    "within_512": 6,
+    "completed_512": 6,
+    "valid": 84,
+    "capped": 16,
+    "missing": 0,
+    "bare": 0,
+    "opened": 100,
+    "closed": 87,
+    "total_generated": 118634,
+    "median_generated": 1048.5,
+    "mean_generated": 1186.34,
+    "median_through_think_close": 803.0,
+    "median_after_thinking": 207.5,
+    "wall_s": 14084.938,
+    "throughput": 8.423
+  },
+  "paired": {
+    "both": 46,
+    "on_only": 28,
+    "off_only": 8,
+    "neither": 18,
+    "delta_pp": 20.0,
+    "interval_pp": [
+      9.0,
+      31.0
+    ],
+    "exact_p": 0.0011932429624721408
+  }
+}

@@ -1,6 +1,8 @@
 # Can we teach a model to use a silent step?
 
-**[Training recipe](recipe.md) · [Step 1 · Pretrained model screen](platform/README.md)**
+**[Learn the training plan](recipe.md) · [Review the implementation](recipe-settings.md) · [Step 1 results](platform/README.md)**
+
+Keep Qwen3-0.6B for a controlled comparison. The [first-digit check](platform/first-step.md) shows a signal reaches two silent vectors. We have not tested whether training with those vectors helps.
 
 Earlier puzzle pilot. Can a model work out which possibilities belong together, keep that information in a hidden vector, then use a later clue to answer correctly?
 

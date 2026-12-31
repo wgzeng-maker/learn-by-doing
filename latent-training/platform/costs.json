@@ -1,0 +1,237 @@
+{
+  "threads": 4,
+  "examples": [
+    {
+      "index": 812,
+      "warmup": true,
+      "seconds": {
+        "direct": 2.1363,
+        "written": 5.49358,
+        "feedback": 6.88122,
+        "pause": 3.66136,
+        "omit": 4.01188,
+        "student": 4.83247,
+        "teacher": 3.11661,
+        "distill": 7.94908
+      },
+      "lines": 3,
+      "prefix": 91,
+      "teacher_length": 252,
+      "target_length": 9
+    },
+    {
+      "index": 1523,
+      "warmup": false,
+      "seconds": {
+        "written": 2.34544,
+        "feedback": 3.481,
+        "pause": 2.01014,
+        "omit": 1.86713,
+        "student": 3.3819,
+        "teacher": 3.07078,
+        "direct": 1.5655,
+        "distill": 6.45268
+      },
+      "lines": 2,
+      "prefix": 53,
+      "teacher_length": 150,
+      "target_length": 11
+    },
+    {
+      "index": 4435,
+      "warmup": false,
+      "seconds": {
+        "feedback": 6.3332,
+        "pause": 4.97686,
+        "omit": 11.1118,
+        "student": 4.60062,
+        "teacher": 4.33253,
+        "direct": 1.70862,
+        "written": 5.10326,
+        "distill": 8.93315
+      },
+      "lines": 7,
+      "prefix": 86,
+      "teacher_length": 271,
+      "target_length": 8
+    },
+    {
+      "index": 4483,
+      "warmup": false,
+      "seconds": {
+        "pause": 8.50841,
+        "omit": 8.45415,
+        "student": 6.47773,
+        "teacher": 10.68049,
+        "direct": 2.48708,
+        "written": 11.04141,
+        "feedback": 10.137,
+        "distill": 17.15822
+      },
+      "lines": 6,
+      "prefix": 114,
+      "teacher_length": 489,
+      "target_length": 10
+    },
+    {
+      "index": 3638,
+      "warmup": false,
+      "seconds": {
+        "omit": 4.74038,
+        "student": 6.34519,
+        "teacher": 4.71873,
+        "direct": 3.59948,
+        "written": 16.29969,
+        "feedback": 21.04061,
+        "pause": 6.15908,
+        "distill": 11.06392
+      },
+      "lines": 5,
+      "prefix": 99,
+      "teacher_length": 286,
+      "target_length": 10
+    },
+    {
+      "index": 327,
+      "warmup": false,
+      "seconds": {
+        "student": 6.0354,
+        "teacher": 3.78463,
+        "direct": 1.55888,
+        "written": 8.03249,
+        "feedback": 10.56723,
+        "pause": 3.89286,
+        "omit": 3.77047,
+        "distill": 9.82003
+      },
+      "lines": 4,
+      "prefix": 57,
+      "teacher_length": 238,
+      "target_length": 8
+    },
+    {
+      "index": 2105,
+      "warmup": false,
+      "seconds": {
+        "teacher": 1.51445,
+        "direct": 1.27979,
+        "written": 1.87608,
+        "feedback": 5.32688,
+        "pause": 5.21561,
+        "omit": 3.53379,
+        "student": 5.08582,
+        "distill": 6.60027
+      },
+      "lines": 2,
+      "prefix": 40,
+      "teacher_length": 95,
+      "target_length": 9
+    },
+    {
+      "index": 7027,
+      "warmup": false,
+      "seconds": {
+        "direct": 1.71348,
+        "written": 3.10823,
+        "feedback": 3.62207,
+        "pause": 2.33526,
+        "omit": 2.58415,
+        "student": 4.35999,
+        "teacher": 2.30382,
+        "distill": 6.66381
+      },
+      "lines": 4,
+      "prefix": 89,
+      "teacher_length": 188,
+      "target_length": 9
+    },
+    {
+      "index": 384,
+      "warmup": false,
+      "seconds": {
+        "written": 2.28726,
+        "feedback": 3.27392,
+        "pause": 1.94157,
+        "omit": 2.06421,
+        "student": 4.54854,
+        "teacher": 2.06043,
+        "direct": 1.51096,
+        "distill": 6.60897
+      },
+      "lines": 2,
+      "prefix": 94,
+      "teacher_length": 166,
+      "target_length": 9
+    },
+    {
+      "index": 7045,
+      "warmup": false,
+      "seconds": {
+        "feedback": 6.26017,
+        "pause": 4.9444,
+        "omit": 10.5271,
+        "student": 5.28981,
+        "teacher": 6.07564,
+        "direct": 2.35015,
+        "written": 5.82521,
+        "distill": 11.36545
+      },
+      "lines": 6,
+      "prefix": 90,
+      "teacher_length": 290,
+      "target_length": 9
+    }
+  ],
+  "stats": {
+    "direct": {
+      "mean": 1.9748822222222222,
+      "median": 1.70862,
+      "min": 1.27979,
+      "max": 3.59948
+    },
+    "written": {
+      "mean": 6.213229999999999,
+      "median": 5.10326,
+      "min": 1.87608,
+      "max": 16.29969
+    },
+    "feedback": {
+      "mean": 7.782453333333334,
+      "median": 6.26017,
+      "min": 3.27392,
+      "max": 21.04061
+    },
+    "pause": {
+      "mean": 4.442687777777778,
+      "median": 4.9444,
+      "min": 1.94157,
+      "max": 8.50841
+    },
+    "omit": {
+      "mean": 5.405908888888889,
+      "median": 3.77047,
+      "min": 1.86713,
+      "max": 11.1118
+    },
+    "student": {
+      "mean": 5.125,
+      "median": 5.08582,
+      "min": 3.3819,
+      "max": 6.47773
+    },
+    "teacher": {
+      "mean": 4.282388888888889,
+      "median": 3.78463,
+      "min": 1.51445,
+      "max": 10.68049
+    },
+    "distill": {
+      "mean": 9.407388888888889,
+      "median": 8.93315,
+      "min": 6.45268,
+      "max": 17.15822
+    }
+  },
+  "seconds": 347.612,
+  "peak_rss_kib": 5339084
+}

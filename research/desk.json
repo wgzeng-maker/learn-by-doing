@@ -2,16 +2,26 @@
   "version": 1,
   "updated": "2026-12-31",
   "mission": "Can an agent turn useful experience into lasting expertise, correct a bad lesson and keep its other skills?",
-  "focus": "D05",
+  "focus": "D06",
   "decisions": [
     {
+      "id": "D06",
+      "status": "Proposed",
+      "title": "Is the first silent calculation worth training?",
+      "owner": "Codex",
+      "source": "latent-training/recipe.md",
+      "reason": "An error reaches both silent inputs. We have yet to test whether feeding back those inputs helps more than two fixed pauses or simply skipping a calculation.",
+      "next": "Review the four versions, the rule for changing difficulty and the time budget. Freeze the protocol before any weight update.",
+      "revisit": "If written solutions fail the readiness checks, diagnose format and task difficulty before interpreting silent performance. A second comparison after reinforcement learning would require a separate decision."
+    },
+    {
       "id": "D05",
-      "status": "Approved",
+      "status": "Closed",
       "title": "Can we use a pretrained reasoner?",
       "owner": "Codex",
       "source": "latent-training/platform/README.md",
       "reason": "Weiguo proposed checking an existing checkpoint before training a teacher. Phase 1 covers local feasibility only.",
-      "next": "Check Qwen3 on GSM8K, then test gradients and estimate costs for both methods.",
+      "next": "Keep Qwen3-0.6B. Its disabled thinking mode cleared both the completion and accuracy requirements. Review the supervised comparison before training.",
       "revisit": "Reconsider the platform if the model cannot answer reliably, traces cannot be checked or backpropagation fails."
     },
     {
@@ -255,7 +265,7 @@
       "source": "latent-training/platform/README.md",
       "action": "Evaluate the two modes and estimate cost without updating weights.",
       "execution": "Lead",
-      "state": "Active"
+      "state": "Reviewed"
     },
     {
       "id": "W17",
@@ -314,9 +324,42 @@
       "action": "Try to break the proposed readiness rules with synthetic results. Identify one minimal change and an exact test.",
       "execution": "Specialist",
       "state": "Reviewed"
+    },
+    {
+      "id": "W21",
+      "owner": "Codex",
+      "decision": "D06",
+      "title": "Review the four supervised versions and cost",
+      "area": "Stage 1",
+      "needs": [
+        "W16",
+        "W17",
+        "W18",
+        "W19",
+        "W20"
+      ],
+      "source": "latent-training/recipe-settings.md",
+      "action": "Define the primary comparisons, budget and stopping criteria for independent protocol review before any training.",
+      "execution": "Lead",
+      "state": "Planned"
     }
   ],
   "experiments": [
+    {
+      "id": "E06",
+      "decision": "D05",
+      "title": "A pretrained model with two text settings",
+      "status": "Screen complete",
+      "scope": "100 paired GSM8K development questions. One sample per mode and question.",
+      "cost": "4.68 hours of generation on a shared CPU, no weight updates.",
+      "source": "latent-training/platform/screen-results.md",
+      "question": "Can we use the existing Qwen3-0.6B checkpoint for the next comparison?",
+      "result": "At 2,048 tokens, enabling thinking raised the score from 54 to 74 correct. With thinking disabled the model gave 97 usable responses and passed both minimum requirements.",
+      "estimate": "+20 percentage points",
+      "interval": "Paired 95% bootstrap interval of +9 to +31 percentage points.",
+      "test": "Statistically significant at the primary budget. Exact two-sided paired p = 0.00119.",
+      "limit": "At 512 tokens the result reversed. Only six enabled answers finished. Both settings use text. This check tells us nothing about the benefit of feeding back vectors."
+    },
     {
       "id": "E05",
       "decision": "D05",
@@ -707,24 +750,41 @@
     }
   ],
   "briefing": {
-    "decision": "D05",
-    "revision": 4,
-    "attention": "None",
-    "change": "The new implementation plan covers supervised practice and an RL pilot. Two reviews changed the training schedule and what the model can choose.",
-    "impact": "The earlier rule could advance on formatting alone. Sampling answers after the same silent computation would not explore different routes.",
-    "recommendation": "Require both correct and well-formed answers before advancing. In the proposed RL pilot let every version choose to skip or take two silent steps.",
-    "checkpoint": "Finish the paired Qwen screen and estimate the cost of the controlled training comparison.",
-    "ask": "No decision needed while the screen runs.",
-    "evidence": "E05",
+    "decision": "D06",
+    "revision": 1,
+    "attention": "Optional",
+    "change": "The existing model passed our feasibility check. At 2,048 tokens, thinking on scored 74/100 and off scored 54/100. Both modes used text.",
+    "impact": "Enabling thinking helped at the longer budget but used 5.8 times as many tokens. We need to separate the value of silent computation from the benefit of extra time.",
+    "recommendation": "Compare silent steps with pauses, skipping and written solutions on the same model. Start with explicit boundaries and leave a learned mode signal for a separate test.",
+    "checkpoint": "Review the training plan, the time estimate and the tests that would justify continuing.",
+    "ask": "Review the two-minute guide first. No training or rental has started.",
+    "evidence": "E06",
     "options": [
       {
-        "title": "Challenge the comparison",
-        "text": "Check whether the measured difference is caused by the output format."
+        "title": "Review the schedule",
+        "text": "Walk through the thresholds for advancing or stopping after each pass."
       },
       {
-        "title": "Pause",
-        "text": "Pause the study for discussion."
+        "title": "Challenge the controls",
+        "text": "Check whether the proposed comparison distinguishes silent steps from extra computation."
       }
     ]
-  }
+  },
+  "reports": [
+    {
+      "title": "Training schedule",
+      "guide": "latent-training/recipe.md",
+      "review": "latent-training/recipe-settings.md"
+    },
+    {
+      "title": "Model selection",
+      "guide": "latent-training/platform/screen-guide.md",
+      "review": "latent-training/platform/screen-results.md"
+    },
+    {
+      "title": "Stage 1 cost",
+      "guide": "latent-training/platform/cost-guide.md",
+      "review": "latent-training/platform/costs.md"
+    }
+  ]
 }

@@ -115,3 +115,28 @@ python -m unittest test_rl_plan
 ```
 
 The first two commands reconstruct the proposed rows and check the stage boundary without loading any model weights. The unit tests use synthetic actions, rewards and a single scalar logit to check the group loss and route probabilities. See [the full schedule](../recipe-settings.md) for unimplemented steps. No RL training or model deployment follows from these checks.
+
+## Published screen and secondary checks
+
+```sh
+python results.py
+python sensitivity.py
+python verify_screen_details.py
+python crosscheck.py --data local/train.jsonl
+```
+
+For a fresh run, after reconstructing results in `local`, use `python sensitivity.py --results local --write`. Primary and secondary comparisons reuse identical question pairs. The code counts a response under a shorter budget only when the model actually stopped by that point. The shorter budget and boxed-only checks were in the protocol. The separate p-values for the secondary checks, the marker breakdown and the bounds on truncated outcomes are descriptive follow-ups.
+
+## CPU timing and cost projections
+
+Use the same four CPU threads for both measurements. Run the commands one at a time after generation has finished.
+
+```sh
+python cost_probe.py local local/costs.json
+python recipe_cost.py --root local --out local/recipe-costs.json
+python recipe_cost.py
+python verify_costs.py
+python -m unittest test_platform test_followup test_pace test_rl_plan
+```
+
+The first two commands time fresh examples without updating weights. The last three check the published files and software. To verify your own numbers separately, copy the platform directory and replace its two timing files with the new ones. The second command already checks its own output. [Cost assumptions](costs.md)

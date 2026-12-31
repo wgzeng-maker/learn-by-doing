@@ -1,8 +1,8 @@
 # Training schedule and implementation plan
 
-[Plain-English recipe](recipe.md) · [Working example](platform/first-step.md) · [Source and reproduction steps](platform/reproduce.md)
+**Technical review**  |  [Start with the two-minute learning guide](recipe.md) · [Working example](platform/first-step.md) · [Source and reproduction steps](platform/reproduce.md)
 
-**Status.** We have run inference and backward checks only. The numbers marked proposed are starting choices for a small experiment. No result establishes that they are optimal. A run requires a separate reviewed protocol and budget.
+**Step 1 is complete.** We have run inference, gradient checks and timing probes. No training updates have been made. The numbers marked proposed are starting choices for a small experiment. No result establishes that they are optimal. A run requires a separate reviewed protocol and budget.
 
 [Stage 1 settings](#what-we-would-train) · [When to advance](#what-controls-the-pace) · [Stage 2 implementation plan](#stage-2-implementation-plan) · [References](#open-implementations-to-learn-from)
 
@@ -10,13 +10,25 @@
 
 | Stage | Practice | Trigger for the next step | Total optimizer budget across versions |
 |---|---|---|---:|
-| Step 1 · Feasibility | Inference and gradient checks only | Confirm the checkpoint, verify targets, price the proposed run and obtain review | 0 |
+| Step 1 · Feasibility, complete | Inference, gradient checks and timings | Keep Qwen3-0.6B. Review the proposed Stage 1 protocol and budget before training | 0 |
 | Stage 1A · Written | 128 problems per pass, one version | Pass two readiness checks in a row in at most three passes | 64 or 96 on success |
 | Stage 1B · Mixed | Four versions. Change half of each batch in the three short versions | Check correctness and format in every version. At most one repeat | 128 or 256 |
 | Stage 1C · Full transition | One pass in each version | Save once and score all four on the same fresh questions | 128 |
 | Stage 2 · RL pilot | Three starts. Four questions per batch, eight samples each | First pass the no-update replay check. Evaluate saved checkpoints only after all runs | Up to 48 |
 
 **Total for a complete proposed trial** is 320–480 supervised updates across the branches, then up to 48 RL updates. Each successful Stage 1 branch experiences 128–192 updates including shared practice. Stage 2 requires its own decision and budget.
+
+[Learning guide to the cost](platform/cost-guide.md) · [Timing measurements and assumptions](platform/costs.md)
+
+### What runs today?
+
+| Task | Implementation | What is still missing |
+|---|---|---|
+| Select problems and check the starting model | [Results](platform/screen-results.md), [data selection](platform/transition_audit.py) and [four input paths](platform/transition_probe.py) | No trained comparison yet |
+| Control the supervised schedule | [Settings](platform/recipe.json), [controller](platform/pace.py) and [tests](platform/test_pace.py) | Connect real readiness generations to the controller and implement optimizer updates, checkpoints and restart checks |
+| Run reinforcement learning | [Split and loss](platform/rl_plan.py) and [synthetic tests](platform/test_rl_plan.py) | Build model sampling, gradient replay, optimization and evaluation |
+
+To inspect the schedule without launching training, run `cd latent-training/platform` and then `python pace.py`. This exercises [simulated scores](platform/pace-examples.json). [Reproduction guide](platform/reproduce.md)
 
 ## What we would train
 
