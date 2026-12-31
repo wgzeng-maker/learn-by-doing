@@ -42,3 +42,14 @@ python gradient_probe.py local local/matched.json --match-scale --distill-only
 Run each command separately. The first and fourth **exit with an error after recording the results** on the reference machine. This is intentional. They failed the 0.5% engineering check. The data in [mechanics.md](mechanics.md) include every row. Numeric tolerances and time measurements may vary on another machine. Use the two-step reference for the initial backward check. Use the same thread count and seed when reproducing.
 
 The probes use the ordinary, differentiable Qwen cache, separate from generation optimizations. They never sample a token between the silent inputs. They verify tensor version counters to guard against in-place updates. Each pass uses a single unpadded example. No loss from a diagnostic is an accuracy estimate.
+
+## Teacher inputs
+
+```sh
+python teacher_check.py --root local --file local/teacher.json
+python teacher_check.py
+python crosscheck.py --only teacher
+python crosscheck.py --only gradients
+```
+
+The first command collects three predictions per diagnostic question and calculates the planned comparison. The second checks the published summary using the recorded predictions. The last two use independent Python code to recompute the observed loss difference, counts and gradient pass flags. Sign conventions differ in the JSON and the prose. A negative reduction in loss is a positive increase of the same size.

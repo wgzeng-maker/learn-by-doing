@@ -1,0 +1,2966 @@
+{
+  "seconds": 628.55,
+  "threads": 2,
+  "batch": 4,
+  "peak_rss_kib": 4866240,
+  "rows": [
+    {
+      "index": 1430,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.0249010029435173,
+        "first_nll": 2.911406354740929,
+        "first_top": false,
+        "exact": false,
+        "length": 65
+      },
+      "earlier": {
+        "nll": 3.0042912627441627,
+        "first_nll": 5.170730383200451,
+        "first_top": false,
+        "exact": false,
+        "length": 120
+      },
+      "full": {
+        "nll": 0.00043129989912395336,
+        "first_nll": 0.000820657094217344,
+        "first_top": true,
+        "exact": false,
+        "length": 146
+      }
+    },
+    {
+      "index": 3029,
+      "n_lines": 4,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.4455620429578326,
+        "first_nll": 3.4455620429578326,
+        "first_top": false,
+        "exact": false,
+        "length": 75
+      },
+      "earlier": {
+        "nll": 3.0127798259643117,
+        "first_nll": 3.0127798259643117,
+        "first_top": false,
+        "exact": false,
+        "length": 207
+      },
+      "full": {
+        "nll": 0.020268225048254235,
+        "first_nll": 0.020268225048254235,
+        "first_top": true,
+        "exact": false,
+        "length": 252
+      }
+    },
+    {
+      "index": 2166,
+      "n_lines": 4,
+      "answer_tokens": 4,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.0718538901120045,
+        "first_nll": 1.203797426372357,
+        "first_top": true,
+        "exact": false,
+        "length": 47
+      },
+      "earlier": {
+        "nll": 1.5059617633014923,
+        "first_nll": 4.262138984899447,
+        "first_top": false,
+        "exact": false,
+        "length": 158
+      },
+      "full": {
+        "nll": 0.0031228165371053815,
+        "first_nll": 0.006223796849397192,
+        "first_top": true,
+        "exact": false,
+        "length": 193
+      }
+    },
+    {
+      "index": 1590,
+      "n_lines": 6,
+      "answer_tokens": 1,
+      "visible_question": true,
+      "visible_earlier": true,
+      "visible_full": true,
+      "none": {
+        "nll": 1.567654255965037,
+        "first_nll": 1.567654255965037,
+        "first_top": false,
+        "exact": false,
+        "length": 73
+      },
+      "earlier": {
+        "nll": 3.161919907752405,
+        "first_nll": 3.161919907752405,
+        "first_top": false,
+        "exact": false,
+        "length": 170
+      },
+      "full": {
+        "nll": 0.003400079204473352,
+        "first_nll": 0.003400079204473352,
+        "first_top": true,
+        "exact": false,
+        "length": 189
+      }
+    },
+    {
+      "index": 7424,
+      "n_lines": 4,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.424154936528926,
+        "first_nll": 2.4762641214143324,
+        "first_top": false,
+        "exact": false,
+        "length": 79
+      },
+      "earlier": {
+        "nll": 3.1188175391648016,
+        "first_nll": 5.638016715443595,
+        "first_top": false,
+        "exact": false,
+        "length": 155
+      },
+      "full": {
+        "nll": 0.0019698706284102833,
+        "first_nll": 0.003733698284579592,
+        "first_top": true,
+        "exact": false,
+        "length": 183
+      }
+    },
+    {
+      "index": 3024,
+      "n_lines": 2,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.2011330641251377,
+        "first_nll": 2.5169061249595783,
+        "first_top": false,
+        "exact": false,
+        "length": 55
+      },
+      "earlier": {
+        "nll": 1.233072236252041,
+        "first_nll": 2.4445111899153154,
+        "first_top": false,
+        "exact": false,
+        "length": 86
+      },
+      "full": {
+        "nll": 0.0004213762197281014,
+        "first_nll": 0.0005631478269789217,
+        "first_top": true,
+        "exact": false,
+        "length": 111
+      }
+    },
+    {
+      "index": 5224,
+      "n_lines": 4,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.4174479446877788,
+        "first_nll": 0.2860176955146524,
+        "first_top": true,
+        "exact": false,
+        "length": 103
+      },
+      "earlier": {
+        "nll": 5.248507663011182,
+        "first_nll": 7.407523428351765,
+        "first_top": false,
+        "exact": false,
+        "length": 197
+      },
+      "full": {
+        "nll": 0.007037839792373415,
+        "first_nll": 0.012763172576109816,
+        "first_top": true,
+        "exact": false,
+        "length": 229
+      }
+    },
+    {
+      "index": 6754,
+      "n_lines": 3,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.1791489423114356,
+        "first_nll": 3.1791489423114356,
+        "first_top": false,
+        "exact": false,
+        "length": 60
+      },
+      "earlier": {
+        "nll": 5.019918962798296,
+        "first_nll": 5.019918962798296,
+        "first_top": false,
+        "exact": false,
+        "length": 108
+      },
+      "full": {
+        "nll": 0.001470254942920192,
+        "first_nll": 0.001470254942920192,
+        "first_top": true,
+        "exact": false,
+        "length": 130
+      }
+    },
+    {
+      "index": 2125,
+      "n_lines": 2,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.640913601565486,
+        "first_nll": 2.922989681459437,
+        "first_top": false,
+        "exact": false,
+        "length": 59
+      },
+      "earlier": {
+        "nll": 3.7189065811953395,
+        "first_nll": 3.528117110335538,
+        "first_top": false,
+        "exact": false,
+        "length": 99
+      },
+      "full": {
+        "nll": 0.005182314664075361,
+        "first_nll": 0.009966160653229963,
+        "first_top": true,
+        "exact": false,
+        "length": 135
+      }
+    },
+    {
+      "index": 1885,
+      "n_lines": 4,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.4748480076787505,
+        "first_nll": 3.575451451724394,
+        "first_top": false,
+        "exact": false,
+        "length": 109
+      },
+      "earlier": {
+        "nll": 1.740805497532788,
+        "first_nll": 5.010421763682379,
+        "first_top": false,
+        "exact": false,
+        "length": 257
+      },
+      "full": {
+        "nll": 0.0004053875060126906,
+        "first_nll": 0.0010865712563978681,
+        "first_top": true,
+        "exact": false,
+        "length": 309
+      }
+    },
+    {
+      "index": 246,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.2802224325126628,
+        "first_nll": 2.866372402931262,
+        "first_top": false,
+        "exact": false,
+        "length": 69
+      },
+      "earlier": {
+        "nll": 4.32645170532389,
+        "first_nll": 4.996973388368806,
+        "first_top": false,
+        "exact": false,
+        "length": 154
+      },
+      "full": {
+        "nll": 0.001859894645561689,
+        "first_nll": 0.002722859351814423,
+        "first_top": true,
+        "exact": false,
+        "length": 195
+      }
+    },
+    {
+      "index": 6363,
+      "n_lines": 4,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.5983375756124554,
+        "first_nll": 2.6784584685356068,
+        "first_top": false,
+        "exact": false,
+        "length": 114
+      },
+      "earlier": {
+        "nll": 3.448157658899598,
+        "first_nll": 5.2571469699244044,
+        "first_top": false,
+        "exact": false,
+        "length": 231
+      },
+      "full": {
+        "nll": 0.0023995650253013784,
+        "first_nll": 0.003988341182320165,
+        "first_top": true,
+        "exact": false,
+        "length": 271
+      }
+    },
+    {
+      "index": 7342,
+      "n_lines": 4,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.8353730024497565,
+        "first_nll": 1.3789083400486264,
+        "first_top": true,
+        "exact": false,
+        "length": 98
+      },
+      "earlier": {
+        "nll": 3.98837640901603,
+        "first_nll": 4.163293119224789,
+        "first_top": false,
+        "exact": false,
+        "length": 236
+      },
+      "full": {
+        "nll": 0.010308480920436796,
+        "first_nll": 0.016106577388405804,
+        "first_top": true,
+        "exact": false,
+        "length": 284
+      }
+    },
+    {
+      "index": 563,
+      "n_lines": 2,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.5151668317108715,
+        "first_nll": 2.5151668317108715,
+        "first_top": false,
+        "exact": false,
+        "length": 76
+      },
+      "earlier": {
+        "nll": 6.790700800843475,
+        "first_nll": 6.790700800843475,
+        "first_top": false,
+        "exact": false,
+        "length": 98
+      },
+      "full": {
+        "nll": 0.0009970530443376966,
+        "first_nll": 0.0009970530443376966,
+        "first_top": true,
+        "exact": false,
+        "length": 124
+      }
+    },
+    {
+      "index": 2483,
+      "n_lines": 3,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 5.371875964470346,
+        "first_nll": 5.371875964470346,
+        "first_top": false,
+        "exact": false,
+        "length": 58
+      },
+      "earlier": {
+        "nll": 8.130796242973815,
+        "first_nll": 8.130796242973815,
+        "first_top": false,
+        "exact": false,
+        "length": 107
+      },
+      "full": {
+        "nll": 0.0009033851561585538,
+        "first_nll": 0.0009033851561585538,
+        "first_top": true,
+        "exact": false,
+        "length": 132
+      }
+    },
+    {
+      "index": 4771,
+      "n_lines": 3,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.5323299051367614,
+        "first_nll": 1.8533169535800362,
+        "first_top": false,
+        "exact": false,
+        "length": 93
+      },
+      "earlier": {
+        "nll": 3.8215350286981313,
+        "first_nll": 4.1549301417538755,
+        "first_top": false,
+        "exact": false,
+        "length": 142
+      },
+      "full": {
+        "nll": 0.003251945668778336,
+        "first_nll": 0.006407214999728436,
+        "first_top": true,
+        "exact": false,
+        "length": 179
+      }
+    },
+    {
+      "index": 705,
+      "n_lines": 2,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.4627062367308907,
+        "first_nll": 2.5629653945064375,
+        "first_top": false,
+        "exact": false,
+        "length": 77
+      },
+      "earlier": {
+        "nll": 0.911258553527306,
+        "first_nll": 2.1472714628714797,
+        "first_top": false,
+        "exact": false,
+        "length": 106
+      },
+      "full": {
+        "nll": 0.0018614600189834074,
+        "first_nll": 0.004026335082438995,
+        "first_top": true,
+        "exact": false,
+        "length": 134
+      }
+    },
+    {
+      "index": 7455,
+      "n_lines": 6,
+      "answer_tokens": 4,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 0.8554565220899564,
+        "first_nll": 2.1191339943899212,
+        "first_top": false,
+        "exact": false,
+        "length": 140
+      },
+      "earlier": {
+        "nll": 2.0983415920253212,
+        "first_nll": 7.633484284934596,
+        "first_top": false,
+        "exact": false,
+        "length": 303
+      },
+      "full": {
+        "nll": 0.006835859425947365,
+        "first_nll": 0.01866716118863869,
+        "first_top": true,
+        "exact": false,
+        "length": 341
+      }
+    },
+    {
+      "index": 7166,
+      "n_lines": 2,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.3516410495870392,
+        "first_nll": 1.765374872129769,
+        "first_top": false,
+        "exact": false,
+        "length": 71
+      },
+      "earlier": {
+        "nll": 2.2202657930565173,
+        "first_nll": 3.3827141623037846,
+        "first_top": false,
+        "exact": false,
+        "length": 98
+      },
+      "full": {
+        "nll": 0.000468910198575556,
+        "first_nll": 0.0011334456213097834,
+        "first_top": true,
+        "exact": false,
+        "length": 139
+      }
+    },
+    {
+      "index": 7335,
+      "n_lines": 4,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.131253025798602,
+        "first_nll": 1.5275764930994047,
+        "first_top": true,
+        "exact": false,
+        "length": 95
+      },
+      "earlier": {
+        "nll": 3.520128652410804,
+        "first_nll": 4.359048719498383,
+        "first_top": false,
+        "exact": false,
+        "length": 204
+      },
+      "full": {
+        "nll": 0.01098647734272257,
+        "first_nll": 0.015794311643506646,
+        "first_top": true,
+        "exact": false,
+        "length": 256
+      }
+    },
+    {
+      "index": 3331,
+      "n_lines": 7,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.5232295247755205,
+        "first_nll": 2.5232295247755205,
+        "first_top": false,
+        "exact": false,
+        "length": 230
+      },
+      "earlier": {
+        "nll": 0.1549634235706027,
+        "first_nll": 0.1549634235706027,
+        "first_top": true,
+        "exact": false,
+        "length": 417
+      },
+      "full": {
+        "nll": 0.26536301293505216,
+        "first_nll": 0.26536301293505216,
+        "first_top": true,
+        "exact": false,
+        "length": 467
+      }
+    },
+    {
+      "index": 4659,
+      "n_lines": 4,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.8325183464141954,
+        "first_nll": 1.2213052114314487,
+        "first_top": false,
+        "exact": false,
+        "length": 59
+      },
+      "earlier": {
+        "nll": 3.0198308174692032,
+        "first_nll": 0.11741767132328768,
+        "first_top": true,
+        "exact": false,
+        "length": 144
+      },
+      "full": {
+        "nll": 0.0007786387644536764,
+        "first_nll": 0.0005275400267921349,
+        "first_top": true,
+        "exact": true,
+        "length": 169
+      }
+    },
+    {
+      "index": 222,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": true,
+      "visible_full": true,
+      "none": {
+        "nll": 2.542214725925904,
+        "first_nll": 1.407982791534892,
+        "first_top": false,
+        "exact": false,
+        "length": 74
+      },
+      "earlier": {
+        "nll": 0.0017849966673862004,
+        "first_nll": 0.002672110788269718,
+        "first_top": true,
+        "exact": false,
+        "length": 127
+      },
+      "full": {
+        "nll": 0.0009721428950937408,
+        "first_nll": 0.0013705023582335479,
+        "first_top": true,
+        "exact": false,
+        "length": 140
+      }
+    },
+    {
+      "index": 969,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.0139616504195335,
+        "first_nll": 3.374653187820812,
+        "first_top": false,
+        "exact": false,
+        "length": 54
+      },
+      "earlier": {
+        "nll": 3.195224066050587,
+        "first_nll": 6.1617880569000745,
+        "first_top": false,
+        "exact": false,
+        "length": 124
+      },
+      "full": {
+        "nll": 0.0006428285078140657,
+        "first_nll": 0.001151536592367218,
+        "first_top": true,
+        "exact": false,
+        "length": 151
+      }
+    },
+    {
+      "index": 2547,
+      "n_lines": 2,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 0.19641678735986373,
+        "first_nll": 0.30213484902115517,
+        "first_top": true,
+        "exact": false,
+        "length": 52
+      },
+      "earlier": {
+        "nll": 0.054196095902623476,
+        "first_nll": 0.022942531349867665,
+        "first_top": true,
+        "exact": false,
+        "length": 77
+      },
+      "full": {
+        "nll": 0.00018154518919379488,
+        "first_nll": 0.00023929497613197118,
+        "first_top": true,
+        "exact": false,
+        "length": 103
+      }
+    },
+    {
+      "index": 3011,
+      "n_lines": 2,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.477988457747217,
+        "first_nll": 1.9333677747387656,
+        "first_top": false,
+        "exact": false,
+        "length": 72
+      },
+      "earlier": {
+        "nll": 2.357313417422736,
+        "first_nll": 5.4276973515868265,
+        "first_top": false,
+        "exact": false,
+        "length": 100
+      },
+      "full": {
+        "nll": 0.0015765964470688717,
+        "first_nll": 0.004405037851247353,
+        "first_top": true,
+        "exact": false,
+        "length": 139
+      }
+    },
+    {
+      "index": 3327,
+      "n_lines": 3,
+      "answer_tokens": 5,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.3905529296318568,
+        "first_nll": 1.3741828293372853,
+        "first_top": false,
+        "exact": false,
+        "length": 80
+      },
+      "earlier": {
+        "nll": 1.7307624404176984,
+        "first_nll": 6.551362773390502,
+        "first_top": false,
+        "exact": false,
+        "length": 148
+      },
+      "full": {
+        "nll": 0.3190608851870624,
+        "first_nll": 0.005189916290926802,
+        "first_top": true,
+        "exact": false,
+        "length": 192
+      }
+    },
+    {
+      "index": 6200,
+      "n_lines": 3,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 0.996921031096913,
+        "first_nll": 2.725551766859237,
+        "first_top": false,
+        "exact": false,
+        "length": 96
+      },
+      "earlier": {
+        "nll": 2.842351341839116,
+        "first_nll": 8.470579576655993,
+        "first_top": false,
+        "exact": false,
+        "length": 194
+      },
+      "full": {
+        "nll": 0.0009366717831950591,
+        "first_nll": 0.0026839416737410465,
+        "first_top": true,
+        "exact": false,
+        "length": 241
+      }
+    },
+    {
+      "index": 7141,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.6023699602633317,
+        "first_nll": 2.347162884391449,
+        "first_top": false,
+        "exact": false,
+        "length": 70
+      },
+      "earlier": {
+        "nll": 0.30963164205013216,
+        "first_nll": 0.6170365818282768,
+        "first_top": true,
+        "exact": false,
+        "length": 123
+      },
+      "full": {
+        "nll": 0.0005473702686203692,
+        "first_nll": 0.0010514894548147298,
+        "first_top": true,
+        "exact": false,
+        "length": 144
+      }
+    },
+    {
+      "index": 3050,
+      "n_lines": 2,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.5164801232548863,
+        "first_nll": 1.2243820357576682,
+        "first_top": false,
+        "exact": false,
+        "length": 60
+      },
+      "earlier": {
+        "nll": 3.057832719291703,
+        "first_nll": 4.118892801904719,
+        "first_top": false,
+        "exact": false,
+        "length": 99
+      },
+      "full": {
+        "nll": 0.0017165234691252523,
+        "first_nll": 0.003028000752961328,
+        "first_top": true,
+        "exact": true,
+        "length": 131
+      }
+    },
+    {
+      "index": 7444,
+      "n_lines": 4,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": false,
+      "none": {
+        "nll": 1.185495061514349,
+        "first_nll": 1.317357021277424,
+        "first_top": true,
+        "exact": false,
+        "length": 71
+      },
+      "earlier": {
+        "nll": 2.2365642757852995,
+        "first_nll": 0.11717575904956702,
+        "first_top": true,
+        "exact": false,
+        "length": 139
+      },
+      "full": {
+        "nll": 3.6575980249588356,
+        "first_nll": 6.963296526358242,
+        "first_top": false,
+        "exact": false,
+        "length": 154
+      }
+    },
+    {
+      "index": 1340,
+      "n_lines": 5,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.7574045366098807,
+        "first_nll": 1.7671197167673895,
+        "first_top": false,
+        "exact": false,
+        "length": 93
+      },
+      "earlier": {
+        "nll": 3.4935712585419014,
+        "first_nll": 3.7654262498393494,
+        "first_top": false,
+        "exact": false,
+        "length": 222
+      },
+      "full": {
+        "nll": 0.0016286252359653899,
+        "first_nll": 0.002523485833899816,
+        "first_top": true,
+        "exact": false,
+        "length": 255
+      }
+    },
+    {
+      "index": 5059,
+      "n_lines": 4,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.0201075857491275,
+        "first_nll": 2.1716156361126364,
+        "first_top": false,
+        "exact": false,
+        "length": 73
+      },
+      "earlier": {
+        "nll": 1.6917509833351516,
+        "first_nll": 5.000494813499326,
+        "first_top": false,
+        "exact": false,
+        "length": 161
+      },
+      "full": {
+        "nll": 0.001083170456154379,
+        "first_nll": 0.0029813498439408884,
+        "first_top": true,
+        "exact": false,
+        "length": 195
+      }
+    },
+    {
+      "index": 1973,
+      "n_lines": 6,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 0.7577271629188154,
+        "first_nll": 1.13104566778514,
+        "first_top": false,
+        "exact": false,
+        "length": 62
+      },
+      "earlier": {
+        "nll": 0.008205974871040652,
+        "first_nll": 0.01579074064763219,
+        "first_top": true,
+        "exact": false,
+        "length": 106
+      },
+      "full": {
+        "nll": 0.0005516725480104662,
+        "first_nll": 0.0009187404592302864,
+        "first_top": true,
+        "exact": false,
+        "length": 118
+      }
+    },
+    {
+      "index": 4214,
+      "n_lines": 7,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": true,
+      "visible_full": true,
+      "none": {
+        "nll": 1.45046868396017,
+        "first_nll": 1.8113679508646499,
+        "first_top": false,
+        "exact": false,
+        "length": 92
+      },
+      "earlier": {
+        "nll": 1.2207177125525488,
+        "first_nll": 3.2790189850122395,
+        "first_top": false,
+        "exact": false,
+        "length": 286
+      },
+      "full": {
+        "nll": 0.002185087724562718,
+        "first_nll": 0.0048853881277738315,
+        "first_top": true,
+        "exact": false,
+        "length": 322
+      }
+    },
+    {
+      "index": 2165,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.306143887090666,
+        "first_nll": 3.6113963483175593,
+        "first_top": false,
+        "exact": false,
+        "length": 66
+      },
+      "earlier": {
+        "nll": 1.3125361252455616,
+        "first_nll": 2.5809929620336653,
+        "first_top": false,
+        "exact": false,
+        "length": 134
+      },
+      "full": {
+        "nll": 0.001121621887691592,
+        "first_nll": 0.0018476790233986286,
+        "first_top": true,
+        "exact": false,
+        "length": 167
+      }
+    },
+    {
+      "index": 996,
+      "n_lines": 7,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.6207162283854486,
+        "first_nll": 2.033275256199571,
+        "first_top": false,
+        "exact": false,
+        "length": 103
+      },
+      "earlier": {
+        "nll": 3.5478318105389426,
+        "first_nll": 0.0015252500471595054,
+        "first_top": true,
+        "exact": false,
+        "length": 253
+      },
+      "full": {
+        "nll": 0.0013920953514735405,
+        "first_nll": 0.000947561066809734,
+        "first_top": true,
+        "exact": false,
+        "length": 285
+      }
+    },
+    {
+      "index": 6656,
+      "n_lines": 4,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.0671274253293213,
+        "first_nll": 1.3161117432608156,
+        "first_top": true,
+        "exact": false,
+        "length": 89
+      },
+      "earlier": {
+        "nll": 2.4363142603297274,
+        "first_nll": 3.655817948434491,
+        "first_top": false,
+        "exact": false,
+        "length": 181
+      },
+      "full": {
+        "nll": 0.0015662948239313105,
+        "first_nll": 0.002105740028062231,
+        "first_top": true,
+        "exact": false,
+        "length": 213
+      }
+    },
+    {
+      "index": 6826,
+      "n_lines": 4,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.7175949778792563,
+        "first_nll": 1.6210122935024585,
+        "first_top": false,
+        "exact": false,
+        "length": 67
+      },
+      "earlier": {
+        "nll": 1.5624879358461943,
+        "first_nll": 2.1535467838774656,
+        "first_top": false,
+        "exact": false,
+        "length": 145
+      },
+      "full": {
+        "nll": 0.002160726363776025,
+        "first_nll": 0.003949680889667497,
+        "first_top": true,
+        "exact": true,
+        "length": 180
+      }
+    },
+    {
+      "index": 5327,
+      "n_lines": 6,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.899278855954812,
+        "first_nll": 3.1703649860860157,
+        "first_top": false,
+        "exact": false,
+        "length": 117
+      },
+      "earlier": {
+        "nll": 1.8374336086794767,
+        "first_nll": 0.07930013854859413,
+        "first_top": true,
+        "exact": false,
+        "length": 303
+      },
+      "full": {
+        "nll": 0.0010894470136889615,
+        "first_nll": 0.0012950285813119135,
+        "first_top": true,
+        "exact": false,
+        "length": 329
+      }
+    },
+    {
+      "index": 2860,
+      "n_lines": 2,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.4622614630657016,
+        "first_nll": 3.4622614630657016,
+        "first_top": false,
+        "exact": false,
+        "length": 77
+      },
+      "earlier": {
+        "nll": 4.407697926027689,
+        "first_nll": 4.407697926027689,
+        "first_top": false,
+        "exact": false,
+        "length": 103
+      },
+      "full": {
+        "nll": 0.023812561248127834,
+        "first_nll": 0.023812561248127834,
+        "first_top": true,
+        "exact": false,
+        "length": 128
+      }
+    },
+    {
+      "index": 6155,
+      "n_lines": 5,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.8020308558807203,
+        "first_nll": 2.8020308558807203,
+        "first_top": false,
+        "exact": false,
+        "length": 70
+      },
+      "earlier": {
+        "nll": 5.352342316256062,
+        "first_nll": 5.352342316256062,
+        "first_top": false,
+        "exact": false,
+        "length": 187
+      },
+      "full": {
+        "nll": 0.005942943805470007,
+        "first_nll": 0.005942943805470007,
+        "first_top": true,
+        "exact": false,
+        "length": 220
+      }
+    },
+    {
+      "index": 6607,
+      "n_lines": 8,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.003878780770353,
+        "first_nll": 0.6547208839841934,
+        "first_top": true,
+        "exact": false,
+        "length": 68
+      },
+      "earlier": {
+        "nll": 5.197021203055713,
+        "first_nll": 7.033963843526049,
+        "first_top": false,
+        "exact": false,
+        "length": 218
+      },
+      "full": {
+        "nll": 0.006183358323801794,
+        "first_nll": 0.011944939179472354,
+        "first_top": true,
+        "exact": false,
+        "length": 241
+      }
+    },
+    {
+      "index": 5438,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.3565298328430098,
+        "first_nll": 3.014674896802626,
+        "first_top": false,
+        "exact": false,
+        "length": 61
+      },
+      "earlier": {
+        "nll": 1.4387020709325364,
+        "first_nll": 2.8734381945939806,
+        "first_top": false,
+        "exact": false,
+        "length": 107
+      },
+      "full": {
+        "nll": 0.0010706047746313519,
+        "first_nll": 0.0018219594917095227,
+        "first_top": true,
+        "exact": false,
+        "length": 135
+      }
+    },
+    {
+      "index": 651,
+      "n_lines": 4,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.8931837112259435,
+        "first_nll": 1.7145205052617156,
+        "first_top": true,
+        "exact": false,
+        "length": 59
+      },
+      "earlier": {
+        "nll": 2.9755436722218107,
+        "first_nll": 2.832727162267642,
+        "first_top": false,
+        "exact": false,
+        "length": 130
+      },
+      "full": {
+        "nll": 0.00104824169681472,
+        "first_nll": 0.002390976280665468,
+        "first_top": true,
+        "exact": false,
+        "length": 166
+      }
+    },
+    {
+      "index": 3108,
+      "n_lines": 4,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.1530330512418088,
+        "first_nll": 4.251566433619693,
+        "first_top": false,
+        "exact": false,
+        "length": 78
+      },
+      "earlier": {
+        "nll": 2.6752145967201573,
+        "first_nll": 4.439747058766892,
+        "first_top": false,
+        "exact": false,
+        "length": 156
+      },
+      "full": {
+        "nll": 0.0004884137108086,
+        "first_nll": 0.0008958775008110886,
+        "first_top": true,
+        "exact": false,
+        "length": 183
+      }
+    },
+    {
+      "index": 1656,
+      "n_lines": 3,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.4499710709989022,
+        "first_nll": 2.64952152475886,
+        "first_top": false,
+        "exact": false,
+        "length": 104
+      },
+      "earlier": {
+        "nll": 2.1879744067313194,
+        "first_nll": 5.472583825939452,
+        "first_top": false,
+        "exact": false,
+        "length": 194
+      },
+      "full": {
+        "nll": 0.002779232752228484,
+        "first_nll": 0.007599544440068748,
+        "first_top": true,
+        "exact": false,
+        "length": 241
+      }
+    },
+    {
+      "index": 5651,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.487354835671241,
+        "first_nll": 1.4625404016149872,
+        "first_top": false,
+        "exact": false,
+        "length": 60
+      },
+      "earlier": {
+        "nll": 1.5972499787988657,
+        "first_nll": 3.1772017204285143,
+        "first_top": false,
+        "exact": false,
+        "length": 122
+      },
+      "full": {
+        "nll": 0.0006463182732229713,
+        "first_nll": 0.0011570014126631334,
+        "first_top": true,
+        "exact": true,
+        "length": 148
+      }
+    },
+    {
+      "index": 6665,
+      "n_lines": 5,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": true,
+      "visible_full": true,
+      "none": {
+        "nll": 3.3849496179254466,
+        "first_nll": 3.3849496179254466,
+        "first_top": false,
+        "exact": false,
+        "length": 53
+      },
+      "earlier": {
+        "nll": 7.650813575743747,
+        "first_nll": 7.650813575743747,
+        "first_top": false,
+        "exact": false,
+        "length": 146
+      },
+      "full": {
+        "nll": 0.004348839298860104,
+        "first_nll": 0.004348839298860104,
+        "first_top": true,
+        "exact": false,
+        "length": 190
+      }
+    },
+    {
+      "index": 4167,
+      "n_lines": 5,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.8863887186796378,
+        "first_nll": 1.9633907792164347,
+        "first_top": false,
+        "exact": false,
+        "length": 142
+      },
+      "earlier": {
+        "nll": 1.6790131261974082,
+        "first_nll": 2.8016131368561528,
+        "first_top": false,
+        "exact": false,
+        "length": 286
+      },
+      "full": {
+        "nll": 0.0046298036719813526,
+        "first_nll": 0.007524128424312613,
+        "first_top": true,
+        "exact": false,
+        "length": 325
+      }
+    },
+    {
+      "index": 4549,
+      "n_lines": 2,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.142387472664373,
+        "first_nll": 3.730606462306567,
+        "first_top": false,
+        "exact": false,
+        "length": 71
+      },
+      "earlier": {
+        "nll": 0.5289484600117527,
+        "first_nll": 1.0561959148691422,
+        "first_top": true,
+        "exact": false,
+        "length": 131
+      },
+      "full": {
+        "nll": 0.0005893804821964875,
+        "first_nll": 0.0010411925158585523,
+        "first_top": true,
+        "exact": false,
+        "length": 169
+      }
+    },
+    {
+      "index": 4078,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.0631292977749944,
+        "first_nll": 2.7896657714438033,
+        "first_top": false,
+        "exact": false,
+        "length": 82
+      },
+      "earlier": {
+        "nll": 3.047599917840758,
+        "first_nll": 2.3873286686936743,
+        "first_top": false,
+        "exact": false,
+        "length": 170
+      },
+      "full": {
+        "nll": 0.0024510703119013395,
+        "first_nll": 0.003026579799910022,
+        "first_top": true,
+        "exact": false,
+        "length": 206
+      }
+    },
+    {
+      "index": 6700,
+      "n_lines": 7,
+      "answer_tokens": 1,
+      "visible_question": true,
+      "visible_earlier": true,
+      "visible_full": true,
+      "none": {
+        "nll": 1.6454168022546258,
+        "first_nll": 1.6454168022546258,
+        "first_top": false,
+        "exact": false,
+        "length": 144
+      },
+      "earlier": {
+        "nll": 1.079784908143491,
+        "first_nll": 1.079784908143491,
+        "first_top": true,
+        "exact": false,
+        "length": 337
+      },
+      "full": {
+        "nll": 0.07425895372335431,
+        "first_nll": 0.07425895372335431,
+        "first_top": true,
+        "exact": false,
+        "length": 365
+      }
+    },
+    {
+      "index": 2357,
+      "n_lines": 5,
+      "answer_tokens": 4,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 0.7993426544109915,
+        "first_nll": 1.934390356278921,
+        "first_top": false,
+        "exact": false,
+        "length": 83
+      },
+      "earlier": {
+        "nll": 1.6384555566104135,
+        "first_nll": 5.02591416878224,
+        "first_top": false,
+        "exact": false,
+        "length": 180
+      },
+      "full": {
+        "nll": 0.0004329346257835691,
+        "first_nll": 0.0010710395357437581,
+        "first_top": true,
+        "exact": true,
+        "length": 224
+      }
+    },
+    {
+      "index": 3819,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.3135856414815854,
+        "first_nll": 3.1756995408262707,
+        "first_top": false,
+        "exact": false,
+        "length": 102
+      },
+      "earlier": {
+        "nll": 4.678463305414368,
+        "first_nll": 6.829510448809352,
+        "first_top": false,
+        "exact": false,
+        "length": 174
+      },
+      "full": {
+        "nll": 0.007029573470590254,
+        "first_nll": 0.012569039726713893,
+        "first_top": true,
+        "exact": false,
+        "length": 211
+      }
+    },
+    {
+      "index": 78,
+      "n_lines": 3,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.724883045453023,
+        "first_nll": 2.724883045453023,
+        "first_top": false,
+        "exact": false,
+        "length": 78
+      },
+      "earlier": {
+        "nll": 6.226075369655835,
+        "first_nll": 6.226075369655835,
+        "first_top": false,
+        "exact": false,
+        "length": 136
+      },
+      "full": {
+        "nll": 0.0012877184781312297,
+        "first_nll": 0.0012877184781312297,
+        "first_top": true,
+        "exact": false,
+        "length": 160
+      }
+    },
+    {
+      "index": 2297,
+      "n_lines": 2,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.4966633060519208,
+        "first_nll": 2.244102695324477,
+        "first_top": false,
+        "exact": false,
+        "length": 54
+      },
+      "earlier": {
+        "nll": 3.0012959064083815,
+        "first_nll": 6.634525582056074,
+        "first_top": false,
+        "exact": false,
+        "length": 79
+      },
+      "full": {
+        "nll": 0.0008820299953303153,
+        "first_nll": 0.0012182942460972953,
+        "first_top": true,
+        "exact": false,
+        "length": 109
+      }
+    },
+    {
+      "index": 3118,
+      "n_lines": 4,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.0274696583931084,
+        "first_nll": 2.7935461310268765,
+        "first_top": false,
+        "exact": false,
+        "length": 115
+      },
+      "earlier": {
+        "nll": 0.25821748783851867,
+        "first_nll": 0.04491768188660126,
+        "first_top": true,
+        "exact": false,
+        "length": 261
+      },
+      "full": {
+        "nll": 0.0010931839356081638,
+        "first_nll": 0.0017672591647458528,
+        "first_top": true,
+        "exact": false,
+        "length": 305
+      }
+    },
+    {
+      "index": 2759,
+      "n_lines": 5,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.6722152016396237,
+        "first_nll": 2.141469621756655,
+        "first_top": false,
+        "exact": false,
+        "length": 104
+      },
+      "earlier": {
+        "nll": 2.236056872991392,
+        "first_nll": 0.09326536515302669,
+        "first_top": true,
+        "exact": false,
+        "length": 251
+      },
+      "full": {
+        "nll": 0.0012954952501771895,
+        "first_nll": 0.0022732567799026073,
+        "first_top": true,
+        "exact": false,
+        "length": 293
+      }
+    },
+    {
+      "index": 5882,
+      "n_lines": 4,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.378182490535478,
+        "first_nll": 1.729885471218721,
+        "first_top": false,
+        "exact": false,
+        "length": 88
+      },
+      "earlier": {
+        "nll": 3.2242030290551043,
+        "first_nll": 4.596750056076845,
+        "first_top": false,
+        "exact": false,
+        "length": 202
+      },
+      "full": {
+        "nll": 0.0018341923700022898,
+        "first_nll": 0.0027818187513768506,
+        "first_top": true,
+        "exact": false,
+        "length": 245
+      }
+    },
+    {
+      "index": 6345,
+      "n_lines": 2,
+      "answer_tokens": 4,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 0.8460376810824466,
+        "first_nll": 1.5516934780075524,
+        "first_top": false,
+        "exact": false,
+        "length": 59
+      },
+      "earlier": {
+        "nll": 1.9770770473175123,
+        "first_nll": 7.054346463700399,
+        "first_top": false,
+        "exact": false,
+        "length": 98
+      },
+      "full": {
+        "nll": 0.0025988986822325704,
+        "first_nll": 0.0019338882828601087,
+        "first_top": true,
+        "exact": false,
+        "length": 143
+      }
+    },
+    {
+      "index": 4533,
+      "n_lines": 4,
+      "answer_tokens": 4,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.212002894317322,
+        "first_nll": 3.3672779555219208,
+        "first_top": false,
+        "exact": false,
+        "length": 72
+      },
+      "earlier": {
+        "nll": 1.9393142603902436,
+        "first_nll": 7.477917255063275,
+        "first_top": false,
+        "exact": false,
+        "length": 166
+      },
+      "full": {
+        "nll": 0.030491367662767527,
+        "first_nll": 0.0023882791859861237,
+        "first_top": true,
+        "exact": false,
+        "length": 211
+      }
+    },
+    {
+      "index": 6705,
+      "n_lines": 5,
+      "answer_tokens": 4,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.3985180392558165,
+        "first_nll": 1.1351231489713534,
+        "first_top": true,
+        "exact": false,
+        "length": 74
+      },
+      "earlier": {
+        "nll": 1.776119343995529,
+        "first_nll": 4.968514999012475,
+        "first_top": false,
+        "exact": false,
+        "length": 174
+      },
+      "full": {
+        "nll": 0.000981558089699104,
+        "first_nll": 0.0020090183177658826,
+        "first_top": true,
+        "exact": false,
+        "length": 204
+      }
+    },
+    {
+      "index": 4243,
+      "n_lines": 2,
+      "answer_tokens": 5,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 0.6725185306349769,
+        "first_nll": 0.09705139863008384,
+        "first_top": true,
+        "exact": false,
+        "length": 58
+      },
+      "earlier": {
+        "nll": 0.24853823470387426,
+        "first_nll": 0.0339468540607881,
+        "first_top": true,
+        "exact": false,
+        "length": 89
+      },
+      "full": {
+        "nll": 0.022341280577553187,
+        "first_nll": 0.0022667448075058055,
+        "first_top": true,
+        "exact": false,
+        "length": 130
+      }
+    },
+    {
+      "index": 7218,
+      "n_lines": 2,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.4754322102292914,
+        "first_nll": 2.4754322102292914,
+        "first_top": false,
+        "exact": false,
+        "length": 80
+      },
+      "earlier": {
+        "nll": 7.223943104519336,
+        "first_nll": 7.223943104519336,
+        "first_top": false,
+        "exact": false,
+        "length": 112
+      },
+      "full": {
+        "nll": 0.004790487706011909,
+        "first_nll": 0.004790487706011909,
+        "first_top": true,
+        "exact": false,
+        "length": 146
+      }
+    },
+    {
+      "index": 4857,
+      "n_lines": 4,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.1074163231796326,
+        "first_nll": 2.0945283782669613,
+        "first_top": false,
+        "exact": false,
+        "length": 72
+      },
+      "earlier": {
+        "nll": 1.7529154422731075,
+        "first_nll": 4.9253664125411944,
+        "first_top": false,
+        "exact": false,
+        "length": 208
+      },
+      "full": {
+        "nll": 0.0007125113180642698,
+        "first_nll": 0.0016309894810156384,
+        "first_top": true,
+        "exact": false,
+        "length": 258
+      }
+    },
+    {
+      "index": 7070,
+      "n_lines": 4,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": true,
+      "visible_full": true,
+      "none": {
+        "nll": 2.557018093041084,
+        "first_nll": 3.20693677233374,
+        "first_top": false,
+        "exact": false,
+        "length": 64
+      },
+      "earlier": {
+        "nll": 0.0037297016082532748,
+        "first_nll": 0.006071484285302883,
+        "first_top": true,
+        "exact": false,
+        "length": 129
+      },
+      "full": {
+        "nll": 0.0011536299413474128,
+        "first_nll": 0.001834915874154801,
+        "first_top": true,
+        "exact": false,
+        "length": 140
+      }
+    },
+    {
+      "index": 3825,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.448856052307513,
+        "first_nll": 2.238792502043231,
+        "first_top": false,
+        "exact": false,
+        "length": 68
+      },
+      "earlier": {
+        "nll": 4.181688915051364,
+        "first_nll": 0.0014290392099675323,
+        "first_top": true,
+        "exact": false,
+        "length": 136
+      },
+      "full": {
+        "nll": 0.0006624653268406503,
+        "first_nll": 0.0005276288535273041,
+        "first_top": true,
+        "exact": false,
+        "length": 170
+      }
+    },
+    {
+      "index": 1780,
+      "n_lines": 5,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.3902927310327797,
+        "first_nll": 3.489070824371149,
+        "first_top": false,
+        "exact": false,
+        "length": 70
+      },
+      "earlier": {
+        "nll": 2.116041311238637,
+        "first_nll": 6.000078401494001,
+        "first_top": false,
+        "exact": false,
+        "length": 207
+      },
+      "full": {
+        "nll": 0.0012420747814125721,
+        "first_nll": 0.0036414961294070074,
+        "first_top": true,
+        "exact": false,
+        "length": 241
+      }
+    },
+    {
+      "index": 2266,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.2022855270818087,
+        "first_nll": 1.0580210751109977,
+        "first_top": true,
+        "exact": false,
+        "length": 61
+      },
+      "earlier": {
+        "nll": 0.38413149189581314,
+        "first_nll": 0.6542747315624776,
+        "first_top": true,
+        "exact": false,
+        "length": 105
+      },
+      "full": {
+        "nll": 0.03377290837238341,
+        "first_nll": 0.06400078426124921,
+        "first_top": true,
+        "exact": false,
+        "length": 133
+      }
+    },
+    {
+      "index": 3239,
+      "n_lines": 2,
+      "answer_tokens": 5,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.3957377551498498,
+        "first_nll": 1.5903253609604189,
+        "first_top": false,
+        "exact": false,
+        "length": 86
+      },
+      "earlier": {
+        "nll": 2.398998190542723,
+        "first_nll": 2.6778120131259886,
+        "first_top": false,
+        "exact": false,
+        "length": 140
+      },
+      "full": {
+        "nll": 0.48433010531192855,
+        "first_nll": 0.0021038828843158953,
+        "first_top": true,
+        "exact": false,
+        "length": 194
+      }
+    },
+    {
+      "index": 4855,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.0605456473783557,
+        "first_nll": 2.0076411142184742,
+        "first_top": false,
+        "exact": false,
+        "length": 82
+      },
+      "earlier": {
+        "nll": 1.8771398525446936,
+        "first_nll": 3.03204114162914,
+        "first_top": false,
+        "exact": false,
+        "length": 155
+      },
+      "full": {
+        "nll": 0.008864794200806485,
+        "first_nll": 0.013933470818969925,
+        "first_top": true,
+        "exact": false,
+        "length": 193
+      }
+    },
+    {
+      "index": 3330,
+      "n_lines": 5,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.9320048924655664,
+        "first_nll": 3.1020566519901687,
+        "first_top": false,
+        "exact": false,
+        "length": 115
+      },
+      "earlier": {
+        "nll": 2.056413243602364,
+        "first_nll": 4.094887317779174,
+        "first_top": false,
+        "exact": false,
+        "length": 237
+      },
+      "full": {
+        "nll": 0.0022885533420935913,
+        "first_nll": 0.003755320675723361,
+        "first_top": true,
+        "exact": false,
+        "length": 271
+      }
+    },
+    {
+      "index": 7441,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.7029920286917553,
+        "first_nll": 1.9853119302350881,
+        "first_top": false,
+        "exact": false,
+        "length": 53
+      },
+      "earlier": {
+        "nll": 4.481784652884508,
+        "first_nll": 4.156249929969413,
+        "first_top": false,
+        "exact": false,
+        "length": 92
+      },
+      "full": {
+        "nll": 0.0012851821427960794,
+        "first_nll": 0.0020332709367503316,
+        "first_top": true,
+        "exact": false,
+        "length": 120
+      }
+    },
+    {
+      "index": 190,
+      "n_lines": 5,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": true,
+      "visible_full": true,
+      "none": {
+        "nll": 2.808490192202986,
+        "first_nll": 2.8795143295884214,
+        "first_top": false,
+        "exact": false,
+        "length": 55
+      },
+      "earlier": {
+        "nll": 0.001537603989070695,
+        "first_nll": 0.0012962273456431153,
+        "first_top": true,
+        "exact": false,
+        "length": 150
+      },
+      "full": {
+        "nll": 0.00031153599145314245,
+        "first_nll": 0.00038013181152353476,
+        "first_top": true,
+        "exact": false,
+        "length": 159
+      }
+    },
+    {
+      "index": 5009,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.2781955794504825,
+        "first_nll": 2.3573245373977163,
+        "first_top": false,
+        "exact": false,
+        "length": 51
+      },
+      "earlier": {
+        "nll": 4.665206358385009,
+        "first_nll": 5.960645740818685,
+        "first_top": false,
+        "exact": false,
+        "length": 98
+      },
+      "full": {
+        "nll": 0.00090229351604324,
+        "first_nll": 0.0016477064176702808,
+        "first_top": true,
+        "exact": false,
+        "length": 132
+      }
+    },
+    {
+      "index": 3210,
+      "n_lines": 4,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.0224216801247845,
+        "first_nll": 3.0224216801247845,
+        "first_top": false,
+        "exact": false,
+        "length": 58
+      },
+      "earlier": {
+        "nll": 0.047487002219115025,
+        "first_nll": 0.047487002219115025,
+        "first_top": true,
+        "exact": false,
+        "length": 134
+      },
+      "full": {
+        "nll": 0.0023902286730033083,
+        "first_nll": 0.0023902286730033083,
+        "first_top": true,
+        "exact": true,
+        "length": 152
+      }
+    },
+    {
+      "index": 5828,
+      "n_lines": 2,
+      "answer_tokens": 2,
+      "visible_question": true,
+      "visible_earlier": true,
+      "visible_full": true,
+      "none": {
+        "nll": 1.3952104139364423,
+        "first_nll": 0.7168014252547992,
+        "first_top": true,
+        "exact": false,
+        "length": 123
+      },
+      "earlier": {
+        "nll": 2.2711873954796644,
+        "first_nll": 1.5979282221758266,
+        "first_top": false,
+        "exact": false,
+        "length": 163
+      },
+      "full": {
+        "nll": 0.0025183297685602707,
+        "first_nll": 0.0032212567435321764,
+        "first_top": true,
+        "exact": false,
+        "length": 195
+      }
+    },
+    {
+      "index": 827,
+      "n_lines": 2,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 0.8432652621155818,
+        "first_nll": 1.799831335230918,
+        "first_top": false,
+        "exact": false,
+        "length": 70
+      },
+      "earlier": {
+        "nll": 1.6189393389950668,
+        "first_nll": 3.9204830336980363,
+        "first_top": false,
+        "exact": false,
+        "length": 111
+      },
+      "full": {
+        "nll": 0.0003944279857841291,
+        "first_nll": 0.0009193204406567835,
+        "first_top": true,
+        "exact": true,
+        "length": 155
+      }
+    },
+    {
+      "index": 5351,
+      "n_lines": 2,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.8555942603276994,
+        "first_nll": 1.0827116745184049,
+        "first_top": true,
+        "exact": false,
+        "length": 116
+      },
+      "earlier": {
+        "nll": 2.2357558403745275,
+        "first_nll": 2.9300011476132184,
+        "first_top": false,
+        "exact": false,
+        "length": 159
+      },
+      "full": {
+        "nll": 0.0011793180983272278,
+        "first_nll": 0.0013177478372227395,
+        "first_top": true,
+        "exact": false,
+        "length": 194
+      }
+    },
+    {
+      "index": 5565,
+      "n_lines": 2,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.650157679543943,
+        "first_nll": 3.237015340968119,
+        "first_top": false,
+        "exact": false,
+        "length": 73
+      },
+      "earlier": {
+        "nll": 3.7210312224840316,
+        "first_nll": 7.368010126745394,
+        "first_top": false,
+        "exact": false,
+        "length": 95
+      },
+      "full": {
+        "nll": 0.0034288102882409502,
+        "first_nll": 0.006453747267965939,
+        "first_top": true,
+        "exact": false,
+        "length": 109
+      }
+    },
+    {
+      "index": 4118,
+      "n_lines": 3,
+      "answer_tokens": 1,
+      "visible_question": true,
+      "visible_earlier": true,
+      "visible_full": true,
+      "none": {
+        "nll": 2.0279419830766017,
+        "first_nll": 2.0279419830766017,
+        "first_top": false,
+        "exact": false,
+        "length": 78
+      },
+      "earlier": {
+        "nll": 2.9362240902339694,
+        "first_nll": 2.9362240902339694,
+        "first_top": false,
+        "exact": false,
+        "length": 129
+      },
+      "full": {
+        "nll": 0.07770337642633882,
+        "first_nll": 0.07770337642633882,
+        "first_top": true,
+        "exact": false,
+        "length": 155
+      }
+    },
+    {
+      "index": 192,
+      "n_lines": 6,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.262295467745623,
+        "first_nll": 2.9942536325120814,
+        "first_top": false,
+        "exact": false,
+        "length": 88
+      },
+      "earlier": {
+        "nll": 2.5125396521209926,
+        "first_nll": 6.707830345557317,
+        "first_top": false,
+        "exact": false,
+        "length": 328
+      },
+      "full": {
+        "nll": 0.0009403383227388857,
+        "first_nll": 0.0022103319215667308,
+        "first_top": true,
+        "exact": false,
+        "length": 374
+      }
+    },
+    {
+      "index": 7171,
+      "n_lines": 3,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 0.9138897529219809,
+        "first_nll": 1.5588844293745152,
+        "first_top": false,
+        "exact": false,
+        "length": 72
+      },
+      "earlier": {
+        "nll": 0.7934706579225425,
+        "first_nll": 2.3581279774348283,
+        "first_top": false,
+        "exact": false,
+        "length": 115
+      },
+      "full": {
+        "nll": 0.0021330392423197105,
+        "first_nll": 0.004769282893051178,
+        "first_top": true,
+        "exact": false,
+        "length": 143
+      }
+    },
+    {
+      "index": 3857,
+      "n_lines": 2,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.1418869209568017,
+        "first_nll": 1.391836133826137,
+        "first_top": true,
+        "exact": false,
+        "length": 83
+      },
+      "earlier": {
+        "nll": 2.571632826507808,
+        "first_nll": 4.4851846628560015,
+        "first_top": false,
+        "exact": false,
+        "length": 96
+      },
+      "full": {
+        "nll": 0.013544327452913807,
+        "first_nll": 0.02648740369520828,
+        "first_top": true,
+        "exact": false,
+        "length": 116
+      }
+    },
+    {
+      "index": 1209,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.8773613693439706,
+        "first_nll": 1.9257025187905141,
+        "first_top": false,
+        "exact": false,
+        "length": 63
+      },
+      "earlier": {
+        "nll": 4.787474274638363,
+        "first_nll": 7.495079320386885,
+        "first_top": false,
+        "exact": false,
+        "length": 109
+      },
+      "full": {
+        "nll": 0.038277724748843035,
+        "first_nll": 0.07568958139917528,
+        "first_top": true,
+        "exact": false,
+        "length": 134
+      }
+    },
+    {
+      "index": 6767,
+      "n_lines": 4,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.4028398319520643,
+        "first_nll": 1.9015001446027067,
+        "first_top": false,
+        "exact": false,
+        "length": 124
+      },
+      "earlier": {
+        "nll": 3.3428217299861016,
+        "first_nll": 1.8190566187107107,
+        "first_top": false,
+        "exact": false,
+        "length": 251
+      },
+      "full": {
+        "nll": 0.0004118819382352486,
+        "first_nll": 0.0005916862085088246,
+        "first_top": true,
+        "exact": false,
+        "length": 298
+      }
+    },
+    {
+      "index": 4761,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.783014038329953,
+        "first_nll": 1.8171485779437233,
+        "first_top": false,
+        "exact": false,
+        "length": 83
+      },
+      "earlier": {
+        "nll": 3.8632820896894824,
+        "first_nll": 5.230208498590776,
+        "first_top": false,
+        "exact": false,
+        "length": 149
+      },
+      "full": {
+        "nll": 0.00042152655083121444,
+        "first_nll": 0.0007016570234446952,
+        "first_top": true,
+        "exact": false,
+        "length": 185
+      }
+    },
+    {
+      "index": 2303,
+      "n_lines": 2,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 0.9908536638694101,
+        "first_nll": 0.9969802525505485,
+        "first_top": true,
+        "exact": false,
+        "length": 82
+      },
+      "earlier": {
+        "nll": 0.8962532943794326,
+        "first_nll": 0.9427934419213216,
+        "first_top": true,
+        "exact": false,
+        "length": 111
+      },
+      "full": {
+        "nll": 0.009068849540984655,
+        "first_nll": 0.0035642860900274454,
+        "first_top": true,
+        "exact": false,
+        "length": 146
+      }
+    },
+    {
+      "index": 3958,
+      "n_lines": 4,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.2387342306424696,
+        "first_nll": 0.36844431436678754,
+        "first_top": true,
+        "exact": false,
+        "length": 89
+      },
+      "earlier": {
+        "nll": 3.5568579748252276,
+        "first_nll": 0.009365820429969867,
+        "first_top": true,
+        "exact": false,
+        "length": 234
+      },
+      "full": {
+        "nll": 0.0023925983094565937,
+        "first_nll": 0.0023748543945860782,
+        "first_top": true,
+        "exact": false,
+        "length": 274
+      }
+    },
+    {
+      "index": 3142,
+      "n_lines": 4,
+      "answer_tokens": 4,
+      "visible_question": true,
+      "visible_earlier": true,
+      "visible_full": true,
+      "none": {
+        "nll": 1.083979548789961,
+        "first_nll": 2.426430572386208,
+        "first_top": false,
+        "exact": false,
+        "length": 83
+      },
+      "earlier": {
+        "nll": 0.35941119255866555,
+        "first_nll": 1.4190418035425798,
+        "first_top": false,
+        "exact": false,
+        "length": 234
+      },
+      "full": {
+        "nll": 0.0008162034290939409,
+        "first_nll": 0.002906611494173761,
+        "first_top": true,
+        "exact": false,
+        "length": 276
+      }
+    },
+    {
+      "index": 5485,
+      "n_lines": 4,
+      "answer_tokens": 5,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.5218046472147782,
+        "first_nll": 2.4402941004074945,
+        "first_top": false,
+        "exact": false,
+        "length": 97
+      },
+      "earlier": {
+        "nll": 1.5228642362044986,
+        "first_nll": 6.813065059565674,
+        "first_top": false,
+        "exact": false,
+        "length": 221
+      },
+      "full": {
+        "nll": 0.012473239511990308,
+        "first_nll": 0.0018543822500015838,
+        "first_top": true,
+        "exact": false,
+        "length": 270
+      }
+    },
+    {
+      "index": 5585,
+      "n_lines": 3,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 2.5045009300088164,
+        "first_nll": 1.8598250278295003,
+        "first_top": false,
+        "exact": false,
+        "length": 104
+      },
+      "earlier": {
+        "nll": 3.6873664569289706,
+        "first_nll": 7.0923673505612435,
+        "first_top": false,
+        "exact": false,
+        "length": 191
+      },
+      "full": {
+        "nll": 0.0021369345300347796,
+        "first_nll": 0.004406679434647182,
+        "first_top": true,
+        "exact": false,
+        "length": 246
+      }
+    },
+    {
+      "index": 5838,
+      "n_lines": 5,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.9199510857203512,
+        "first_nll": 1.9199510857203512,
+        "first_top": false,
+        "exact": false,
+        "length": 64
+      },
+      "earlier": {
+        "nll": 0.14223952539900403,
+        "first_nll": 0.14223952539900403,
+        "first_top": true,
+        "exact": false,
+        "length": 103
+      },
+      "full": {
+        "nll": 0.0034786038544238527,
+        "first_nll": 0.0034786038544238527,
+        "first_top": true,
+        "exact": false,
+        "length": 112
+      }
+    },
+    {
+      "index": 6072,
+      "n_lines": 3,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.876099687007289,
+        "first_nll": 1.3265869188196469,
+        "first_top": false,
+        "exact": false,
+        "length": 60
+      },
+      "earlier": {
+        "nll": 4.04690383667558,
+        "first_nll": 5.092045598892565,
+        "first_top": false,
+        "exact": false,
+        "length": 110
+      },
+      "full": {
+        "nll": 0.0013006016419104369,
+        "first_nll": 0.0017440902685460947,
+        "first_top": true,
+        "exact": false,
+        "length": 146
+      }
+    },
+    {
+      "index": 3985,
+      "n_lines": 4,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.4466493919345886,
+        "first_nll": 1.7557037069633814,
+        "first_top": false,
+        "exact": false,
+        "length": 71
+      },
+      "earlier": {
+        "nll": 2.0682195074702294,
+        "first_nll": 4.107633556421996,
+        "first_top": false,
+        "exact": false,
+        "length": 209
+      },
+      "full": {
+        "nll": 0.0006269529998579325,
+        "first_nll": 0.0011916466713363235,
+        "first_top": true,
+        "exact": false,
+        "length": 246
+      }
+    },
+    {
+      "index": 6068,
+      "n_lines": 4,
+      "answer_tokens": 1,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.0934271802727653,
+        "first_nll": 3.0934271802727653,
+        "first_top": false,
+        "exact": false,
+        "length": 72
+      },
+      "earlier": {
+        "nll": 7.087546314171011,
+        "first_nll": 7.087546314171011,
+        "first_top": false,
+        "exact": false,
+        "length": 170
+      },
+      "full": {
+        "nll": 0.0022188084120751852,
+        "first_nll": 0.0022188084120751852,
+        "first_top": true,
+        "exact": false,
+        "length": 198
+      }
+    },
+    {
+      "index": 7058,
+      "n_lines": 2,
+      "answer_tokens": 2,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 3.0265653801612276,
+        "first_nll": 4.232460763473148,
+        "first_top": false,
+        "exact": false,
+        "length": 78
+      },
+      "earlier": {
+        "nll": 3.0070730910050285,
+        "first_nll": 3.219283820617847,
+        "first_top": false,
+        "exact": false,
+        "length": 104
+      },
+      "full": {
+        "nll": 0.0017196103953398092,
+        "first_nll": 0.0032456960306652856,
+        "first_top": true,
+        "exact": false,
+        "length": 134
+      }
+    },
+    {
+      "index": 1752,
+      "n_lines": 7,
+      "answer_tokens": 3,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.5637766746935646,
+        "first_nll": 1.7581259551968498,
+        "first_top": false,
+        "exact": false,
+        "length": 81
+      },
+      "earlier": {
+        "nll": 2.4606023471865535,
+        "first_nll": 4.024449135213096,
+        "first_top": false,
+        "exact": false,
+        "length": 292
+      },
+      "full": {
+        "nll": 0.0012649410445527826,
+        "first_nll": 0.0032028713472847734,
+        "first_top": true,
+        "exact": false,
+        "length": 329
+      }
+    },
+    {
+      "index": 6479,
+      "n_lines": 3,
+      "answer_tokens": 4,
+      "visible_question": false,
+      "visible_earlier": false,
+      "visible_full": true,
+      "none": {
+        "nll": 1.5875324921721687,
+        "first_nll": 2.637956475603231,
+        "first_top": false,
+        "exact": false,
+        "length": 94
+      },
+      "earlier": {
+        "nll": 3.3062126833457297,
+        "first_nll": 7.8141795589520955,
+        "first_top": false,
+        "exact": false,
+        "length": 171
+      },
+      "full": {
+        "nll": 0.0011029418994284526,
+        "first_nll": 0.0027098118363954172,
+        "first_top": true,
+        "exact": false,
+        "length": 214
+      }
+    }
+  ],
+  "summary": {
+    "all_rows": {
+      "n": 100,
+      "none": {
+        "exact": 0,
+        "mean_nll": 2.079176534365833,
+        "first_top": 17,
+        "first_nll": 2.2030714744637425,
+        "visible": 5
+      },
+      "earlier": {
+        "exact": 0,
+        "mean_nll": 2.6710094760529834,
+        "first_top": 22,
+        "first_nll": 3.8091173014788904,
+        "visible": 10
+      },
+      "full": {
+        "exact": 7,
+        "mean_nll": 0.05266513589927789,
+        "first_top": 99,
+        "first_nll": 0.07913769804382094,
+        "visible": 99
+      }
+    },
+    "without_literal": {
+      "n": 90,
+      "none": {
+        "exact": 0,
+        "mean_nll": 2.082825656883389,
+        "first_top": 16,
+        "first_nll": 2.213690566057665,
+        "visible": 0
+      },
+      "earlier": {
+        "exact": 0,
+        "mean_nll": 2.7601537391174342,
+        "first_top": 18,
+        "first_nll": 3.9975217648096177,
+        "visible": 0
+      },
+      "full": {
+        "exact": 7,
+        "mean_nll": 0.05665383790582948,
+        "first_top": 89,
+        "first_nll": 0.08599399721466305,
+        "visible": 89
+      }
+    },
+    "primary": {
+      "reduction_nats": -0.5918329416871498,
+      "interval95": [
+        -0.8924017493204709,
+        -0.29184801390324466
+      ],
+      "p": 0.00022999770002299976
+    }
+  }
+}

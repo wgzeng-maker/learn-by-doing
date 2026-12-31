@@ -327,6 +327,25 @@ class Probe:
         return info
 
 
+def high_precision(probe):
+    model = probe.model
+    # Use the same weights. Keep projections, RMS and attention computations in double.
+    model.double()
+    probe.projector.double()
+
+    # Qwen3's stock RMSNorm explicitly casts inputs to float32.
+    def rms(layer, x):
+        return (
+            layer.weight
+            * x
+            * torch.rsqrt(x.square().mean(-1, keepdim=True) + layer.variance_epsilon)
+        )
+
+    for layer in model.modules():
+        if layer.__class__.__name__ == "Qwen3RMSNorm":
+            layer.forward = rms.__get__(layer)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("root", type=Path)
@@ -349,23 +368,7 @@ def main():
         args.scale = (w.norm(dim=1).mean() / math.sqrt(w.shape[1])).item()
     probe = Probe(model, tok, args.scale, args.slots)
     if args.double:
-        # Use the same weights. Keep projections, RMS and attention computations in double.
-        model.double()
-        probe.projector.double()
-
-        # Qwen3's stock RMSNorm explicitly casts inputs to float32.
-        def rms(layer, x):
-            return (
-                layer.weight
-                * x
-                * torch.rsqrt(
-                    x.square().mean(-1, keepdim=True) + layer.variance_epsilon
-                )
-            )
-
-        for layer in model.modules():
-            if layer.__class__.__name__ == "Qwen3RMSNorm":
-                layer.forward = rms.__get__(layer)
+        high_precision(probe)
 
     weights = [
         (p, p._version) for p in [*model.parameters(), *probe.projector.parameters()]
