@@ -1,40 +1,43 @@
 # Multi-agent work log
 
-[Research desk](README.md) · [Decision records and task IDs](desk.json) · [Handoff checklist](../latent-training/handoff.md) · [Revision history](https://github.com/wgzeng-maker/learn-by-doing/commits/main/research/delegation.md)
+[Research desk](README.md) · [Source records](desk.json) · [Handoff checklist](../latent-training/handoff.md) · [History](https://github.com/wgzeng-maker/learn-by-doing/commits/main/research/desk.json)
 
-Weiguo sets direction. Codex is the primary research lead and engineering lead. Codex chooses assignments, resolves disagreements and owns the integrated recommendation.
+Weiguo sets direction. Codex leads research and engineering and reviews the integrated recommendation.
 
-## How we choose a model
+## Model choice
 
-Before delegating, assess difficulty, scientific promise, consequences of an error and cost. Record the choice while the outcome is still unknown.
+Assess difficulty, promise, error cost and compute before delegating. Reassess if the stakes change. Preserve the earlier model and link any follow-up.
 
-| Assignment | Current preference |
-|---|---|
-| Challenging **or** especially promising, including pivotal scientific reviews | Astra 6.3, the flagship |
-| Bounded checks, routine engineering and early exploration with limited evidence of promise | Sol 6.2 |
+- **Astra 6.3** · Challenging or especially promising work, including reviews that could change the research direction.
+- **Sol 6.2** · Bounded engineering, early exploration and routine checks with clear acceptance tests.
 
-Reassess when new evidence changes the stakes. Record the handoff and reason for any escalation or substitution. Preserve the actual model used on earlier entries when preferences change.
+## Assignments
 
-## Phase one · Retrospective through 2026-12-31
+The retrospective entries reconstruct earlier work. Three Sol agents produced five component reports and two reviews before this policy. Their exact starting revisions, dates and agent costs were unrecorded. Codex edited the reports.
 
-Weiguo explicitly requested Sol 6.2 for the original component audits. These assignments preceded the two-model policy. Three Sol agents produced five reports and two follow-up reviews. Codex edited the reports and reconciled their recommendations. The IDs below also appear on the work board.
-
-| Task and decision | Agent · model | Evidence and disposition |
-|---|---|---|
-| W05 · D01 | Data · Sol 6.2 | [Label coverage](../latent-training/data.md) varied by output. Kept sparse supervision as a possible explanation. |
-| W06 · D01 | Architecture · Sol 6.2 | [Gradient paths](../latent-training/feedback.md) allow the model to bypass a vector. Proposed a swap test. No causal claim yet. |
-| W07 · D01 | Optimization · Sol 6.2 | [Clipping and adapter audit](../latent-training/optimizer.md) found clipping on every model step. Its effect on learning remains open. |
-| W08 · D02 | Data · Sol 6.2 | [Curriculum review](../latent-training/schedule.md) found differing reset schedules. Specify optimizer state in the protocol. |
-| W09 · D01 | Architecture · Sol 6.2 | [Evaluation review](../latent-training/evaluation.md) confirmed both arms used silent inputs. Test task competence before comparing speed. |
-| Review of D01 and D02 | Optimization · Sol 6.2 | Recomputed [pilot statistics](../latent-training/evidence.md). Codex clarified reader gradients and added pause and deletion controls to the proposed comparison. |
-| W10 · D02 | Data · Sol 6.2 | Reviewed the research desk. Codex added [checks](check.py) for task scope, dependencies, run authorization and pilot grouping. Checking actual optimizer settings against the protocol remains manual. |
-
-**Lead decision.** Pause the tested auxiliary recipe. The written baseline remains a proposal. W01–W04 are planned work, with no model assignments committed. No training budget was spent on these reviews. Agent usage costs were not recorded.
-
-## Next handoff
-
-Append a dated entry when work starts. Update it after review, including stopped investigations.
-
-| Task and decision | Agent and actual model | Why this model, budget and scope | Evidence, reviewer and outcome |
+| Task | Agent and model | Status | Evidence and disposition |
 |---|---|---|---|
-| Work ID and decision ID | Role and version | Difficulty, promise, risk and cost cap | Source link, challenge, decision and any escalation |
+| [W12 · D02](../research/reviews/W12.md) | Workflow reviewer · Sol 6.2 | Reviewed | Accepted. Keep eligible tasks unassigned, name the assigner and verify the reviewed protocol before a training run. |
+| [W11 · D02](../latent-training/evidence.md) | Optimization · Sol 6.2 | Reviewed | The reviewer reproduced the pilot scores. Codex clarified which losses reached the model and added pause and deletion controls to the proposal. |
+| [W10 · D02](../research/check.py) | Data · Sol 6.2 | Reviewed | The reviewer identified three risks. Codex added checks for scope, run authorization and evaluation grouping. Matching actual optimizer settings to the plan still requires a human or agent review. |
+| [W09 · D01](../latent-training/evaluation.md) | Architecture · Sol 6.2 | Reviewed | Both main arms already used silent inputs. This pilot cannot tell us whether silent reasoning beats written reasoning. |
+| [W08 · D02](../latent-training/schedule.md) | Data · Sol 6.2 | Reviewed | The paper and one released configuration differ on reset frequency. Record the actual optimizer reset rule. |
+| [W07 · D01](../latent-training/optimizer.md) | Optimization · Sol 6.2 | Reviewed | Model gradients exceeded the cap on 512 of 512 updates. This observation cannot tell us whether clipping hurt learning. |
+| [W06 · D01](../latent-training/feedback.md) | Architecture · Sol 6.2 | Reviewed | Attention allows access to the original rules. A correct answer alone cannot establish use of a particular vector. |
+| [W05 · D01](../latent-training/data.md) | Data · Sol 6.2 | Reviewed | The median relationship output saw only five to seven labeled families per run. More targets per puzzle did not guarantee enough practice. |
+
+## Assignment details
+
+Codex assigned and reviewed the retrospective entries. The team used no training budget for these reviews.
+
+### H12 · W12 · Check the handoff from GitHub to the desk
+
+2026-12-31 · Reviewed · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/2f2128bde3e44e8726fb3231bd26ad2f81bb3003)
+
+Codex assigned Sol 6.2 (Workflow reviewer). Bounded record check with a clear answer in GitHub. No change to the research design.
+
+**Scope and cost** · One read-only review. No training or paid infrastructure. Agent cost unrecorded.
+
+**Reviewer** · Codex · Finished 2026-12-31
+
+[How to update these records](README.md#updating-the-desk)

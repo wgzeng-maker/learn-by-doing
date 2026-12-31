@@ -2,7 +2,7 @@
 
 [Current question and decision log](README.md)
 
-**Lead before work starts.** Write one question, the comparison that answers it, a budget and what would change the decision. Assess each task and record the chosen model in the [multi-agent work log](../research/delegation.md). Give each a separate file and a neighboring component to check.
+**Lead before work starts.** Write one question, the comparison that answers it, a budget and what would change the decision. Assess each task and record the chosen model [before delegation](../research/records.md). Give each a separate file and a neighboring component to check.
 
 **Specialist report · aim for 150 words**
 

@@ -1,8 +1,14 @@
 # Research desk
 
-[Multi-agent work log and model policy](delegation.md) · [Project vision](../README.md) · [Training notebook](../latent-training/README.md) · [Current records](desk.json) · [History](https://github.com/wgzeng-maker/learn-by-doing/commits/main/research/desk.json)
+[Multi-agent work log and model policy](delegation.md) · [Why delegate?](multi-agent.md) · [Project vision](../README.md) · [Training notebook](../latent-training/README.md) · [Current records](desk.json) · [History](https://github.com/wgzeng-maker/learn-by-doing/commits/main/research/desk.json)
 
 **The open question is whether the model can solve the puzzles in writing before we hide any step.** The pilot did not establish that latent feedback helps. It tested two extra lessons. [See the evidence](../latent-training/evidence.md).
+
+## Owner briefing
+
+The overview states what changed, why it matters, the lead’s recommendation and the next checkpoint. Weiguo can redirect, pause or ask for evidence. Routine implementation details belong in the linked reports. Update the briefing revision when the recommendation or owner decision changes. Label attention as None, Optional or Needed.
+
+The private desk can hold directions until the next work session. They do not launch jobs. If the owner requests a change in scope or resources, confirm its meaning in the project conversation before treating it as authorization. Keep private directions off GitHub.
 
 ## Who owns what?
 
@@ -16,16 +22,23 @@
 ## From question to decision
 
 1. **Choose.** Put one question in focus. Record the originator, alternatives, evidence, what could change our minds and the next decision. Park interesting tangents with a reason to return.
-2. **Design.** The research lead states the hypothesis, nearest published alternative, fair baseline and falsifying outcome. The engineering lead costs the test and identifies dependencies. Record each assignment and model choice in the [work log](delegation.md). Ask the affected specialists for [short reviews](../latent-training/handoff.md).
+2. **Design.** The research lead states the hypothesis, nearest published alternative, fair baseline and falsifying outcome. The engineering lead costs the test and identifies dependencies. Record each assignment and model choice in [desk.json](desk.json). Ask the affected specialists for [short reviews](../latent-training/handoff.md).
 3. **Review.** A reviewer challenges the strongest claim. Document the answer, split, checkpoint, targets, actual schedule, optimizer state, uncertainty method, cap and stop rule in the linked protocol. Resolve disagreements before training. A preference alone never starts a run.
 4. **Run and check.** Link the protocol revision, scripts and logs. Compare planned and actual settings. Record failures, compute used, paired results, significance and limits. A second calculation checks the headline.
 5. **Close.** Update the record and source note together. State what changed, why and when to reopen. Give Weiguo a brief update covering the finding, the next decision and any blocker.
 
 ## Updating the desk
 
-The dashboard reads [desk.json](desk.json) on load. This file owns the current status and dependencies. Source notes explain the reasoning. Git keeps earlier versions. Keep stable IDs and update the date on each handoff. No private notes, credentials or unpublished customer data belong here.
+1. Read the focus decision and its prerequisites. A planned role is a suggestion. The lead chooses when to assign work. An active review gives no permission to run training.
+2. Edit [desk.json](desk.json) and the relevant source note. Update the UTC date. Keep work IDs stable. For specialist assignments, add an entry to `handoffs` before starting. See [the field guide](records.md).
+3. Run the following from the repository root. The first command regenerates the [work log](delegation.md) from the same records the dashboard reads. The others check consistency and exercise failure cases.
 
-- At the start of a work session read the focus decision and its dependencies. Pick the first unblocked item. Owners on planned items are proposed assignments.
-- Each task names a decision, owner, source and change it could trigger. Mark work active only when it starts. Only an approved decision with a reviewed protocol and budget can support running training.
-- Before publishing, run `python research/check.py` from the repository root and `python latent-training/check.py` when updating scores. The first checks references, workflow and pilot values. The second requires NumPy. Neither test can judge scientific merit.
-- Update after meaningful work or a change of course. There is no background agent or calendar commitment. The dashboard shows its last loaded revision and indicates when it falls back to the bundled record.
+```sh
+python research/check.py --write
+python research/check.py
+python -B research/test_desk.py
+```
+
+For score changes, run `python latent-training/check.py` with NumPy. Review the diff and publish the related files together. These checks validate records. They cannot approve spending, prevent external jobs or judge scientific merit.
+
+The owner’s private dashboard reads the public record on load and manual refresh. It displays the loaded revision and warns if it has to use a saved copy. No background process runs. Keep all private notes, credentials and unpublished customer data out of the repository.

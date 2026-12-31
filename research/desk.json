@@ -55,7 +55,8 @@
       "area": "Research",
       "needs": [],
       "source": "latent-training/options.md",
-      "action": "Require both feasible layouts before revealing either clue. Check the student’s own output with a solver. Record what would defeat the hypothesis."
+      "action": "Proposed scope only. Define how to check both feasible layouts before revealing either clue. Specify a falsifying outcome. No training or spend.",
+      "execution": "Lead"
     },
     {
       "id": "W02",
@@ -68,7 +69,8 @@
         "W01"
       ],
       "source": "latent-training/data.md",
-      "action": "Verify demonstrations use only the early rules. Group edits, mirrored puzzles and all continuations together before drawing fresh development families."
+      "action": "Verify demonstrations use only the early rules. Group edits, mirrored puzzles and all continuations together before drawing fresh development families.",
+      "execution": "Specialist"
     },
     {
       "id": "W03",
@@ -81,7 +83,8 @@
         "W01"
       ],
       "source": "latent-training/evaluation.md",
-      "action": "Set the minimum useful gain in complete families. Estimate uncertainty, training time and evaluation cost. Record the CPU estimate and any measured GPU alternative."
+      "action": "Set the minimum useful gain in complete families. Estimate uncertainty, training time and evaluation cost. Record the CPU estimate and any measured GPU alternative.",
+      "execution": "Specialist"
     },
     {
       "id": "W04",
@@ -95,7 +98,8 @@
         "W03"
       ],
       "source": "latent-training/handoff.md",
-      "action": "Fix the two training arms, budget, actual learning rates and stop rule. Ask a separate reviewer to find the strongest confound. Record the decision before a run."
+      "action": "Fix the two training arms, budget, actual learning rates and stop rule. Ask a separate reviewer to find the strongest confound. Record the decision before a run.",
+      "execution": "Lead"
     },
     {
       "id": "W05",
@@ -106,7 +110,8 @@
       "area": "Data",
       "needs": [],
       "source": "latent-training/data.md",
-      "action": "The median relationship output saw only five to seven labeled families per run. More targets per puzzle did not guarantee enough practice."
+      "action": "The median relationship output saw only five to seven labeled families per run. More targets per puzzle did not guarantee enough practice.",
+      "execution": "Specialist"
     },
     {
       "id": "W06",
@@ -117,7 +122,8 @@
       "area": "Architecture",
       "needs": [],
       "source": "latent-training/feedback.md",
-      "action": "The model can read earlier rules from attention. A correct answer alone cannot establish that the model used a particular vector."
+      "action": "Attention allows access to the original rules. A correct answer alone cannot establish use of a particular vector.",
+      "execution": "Specialist"
     },
     {
       "id": "W07",
@@ -128,7 +134,8 @@
       "area": "Optimization",
       "needs": [],
       "source": "latent-training/optimizer.md",
-      "action": "Model gradients exceeded the cap on 512 of 512 updates. This observation cannot tell us whether clipping hurt learning."
+      "action": "Model gradients exceeded the cap on 512 of 512 updates. This observation cannot tell us whether clipping hurt learning.",
+      "execution": "Specialist"
     },
     {
       "id": "W08",
@@ -139,7 +146,8 @@
       "area": "Schedule",
       "needs": [],
       "source": "latent-training/schedule.md",
-      "action": "The published Coconut description and a released configuration differ on reset frequency. Specify exactly when optimizer history is cleared."
+      "action": "The paper and one released configuration differ on reset frequency. Record the actual optimizer reset rule.",
+      "execution": "Specialist"
     },
     {
       "id": "W09",
@@ -150,7 +158,8 @@
       "area": "Evaluation",
       "needs": [],
       "source": "latent-training/evaluation.md",
-      "action": "Both main arms already used silent inputs. This pilot cannot tell us whether silent reasoning beats written reasoning."
+      "action": "Both main arms already used silent inputs. This pilot cannot tell us whether silent reasoning beats written reasoning.",
+      "execution": "Specialist"
     },
     {
       "id": "W10",
@@ -160,8 +169,9 @@
       "title": "Review the multi-agent workflow",
       "area": "Research management",
       "needs": [],
-      "source": "research/delegation.md",
-      "action": "Reviewers flagged decision drift, settings that can change during a run and repeated evaluation examples. The work log records model choices and review outcomes."
+      "source": "research/check.py",
+      "action": "The reviewer identified three risks. Codex added checks for scope, run authorization and evaluation grouping. Matching actual optimizer settings to the plan still requires a human or agent review.",
+      "execution": "Specialist"
     },
     {
       "id": "W11",
@@ -170,24 +180,24 @@
       "owner": "Optimization specialist",
       "title": "Recheck the pilot and challenge the comparison",
       "area": "Peer review",
-      "needs": [
-        "W07"
-      ],
+      "needs": [],
       "source": "latent-training/evidence.md",
-      "action": "The reviewer reproduced the pilot scores and flagged two controls. Codex clarified how losses reached the model and added pause and deletion comparisons to the proposal."
+      "action": "The reviewer reproduced the pilot scores. Codex clarified which losses reached the model and added pause and deletion controls to the proposal.",
+      "execution": "Specialist"
     },
     {
       "id": "W12",
       "decision": "D02",
-      "state": "Active",
-      "owner": "Review specialist",
+      "state": "Reviewed",
+      "owner": "Workflow reviewer",
       "title": "Check the handoff from GitHub to the desk",
       "area": "Research management",
       "needs": [
         "W10"
       ],
-      "source": "research/delegation.md",
-      "action": "Check how a new specialist takes over the next proposed comparison and which fields can still be misread."
+      "source": "research/reviews/W12.md",
+      "action": "Check how a new specialist would interpret the next proposed comparison and what work is authorized.",
+      "execution": "Specialist"
     }
   ],
   "experiments": [
@@ -269,6 +279,41 @@
       "url": "https://github.com/facebookresearch/coconut/blob/27273cb8cca4bb763c041a63b036d0c3b7cbbb48/run.py#L242-L319",
       "source": "latent-training/schedule.md",
       "why": "Check the exact optimizer reset cadence against the paper. A released configuration need not reproduce the published run."
+    },
+    {
+      "title": "How we built our multi-agent research system",
+      "area": "Anthropic · Delegation",
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "source": "research/multi-agent.md",
+      "why": "A lead sets a bounded question and combines reports. Parallel discovery can be expensive when agents depend on one another."
+    },
+    {
+      "title": "Orchestrating multiple agents",
+      "area": "OpenAI · Ownership",
+      "url": "https://openai.github.io/openai-agents-python/multi_agent/",
+      "source": "research/multi-agent.md",
+      "why": "Codex retains ownership of the recommendation while specialists return specific checks."
+    },
+    {
+      "title": "Subagents",
+      "area": "OpenAI · Coordination",
+      "url": "https://learn.chatgpt.com/docs/agent-configuration/subagents",
+      "source": "research/multi-agent.md",
+      "why": "Split independent reviews. Give each writer a distinct artifact to avoid competing edits."
+    },
+    {
+      "title": "Why Do Multi-Agent LLM Systems Fail?",
+      "area": "Cemri et al. · Verification",
+      "url": "https://arxiv.org/abs/2503.13657v3",
+      "source": "research/multi-agent.md",
+      "why": "Test real failure cases. A review that checks only whether code runs can miss an invalid comparison."
+    },
+    {
+      "title": "Towards a Science of Scaling Agent Systems",
+      "area": "Kim et al. · Task structure",
+      "url": "https://arxiv.org/abs/2512.08296v3",
+      "source": "research/multi-agent.md",
+      "why": "The usefulness of more agents depends on the task. Keep sequential design decisions with one lead."
     }
   ],
   "routing": {
@@ -287,80 +332,140 @@
       "agent": "Data",
       "model": "Sol 6.2",
       "basis": "Retrospective",
-      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
-      "budget": "No training. Agent cost unrecorded.",
+      "reason": "Sol was requested for this audit series before the routing policy.",
+      "budget": "No training for this review. Agent cost unrecorded.",
       "reviewer": "Codex",
-      "outcome": "The median relationship output saw only five to seven labeled families per run. More targets per puzzle did not guarantee enough practice."
+      "outcome": "The median relationship output saw only five to seven labeled families per run. More targets per puzzle did not guarantee enough practice.",
+      "assignedBy": "Codex",
+      "id": "H05",
+      "state": "Reviewed",
+      "result": "latent-training/data.md"
     },
     {
       "task": "W06",
       "agent": "Architecture",
       "model": "Sol 6.2",
       "basis": "Retrospective",
-      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
-      "budget": "No training. Agent cost unrecorded.",
+      "reason": "Sol was requested for this audit series before the routing policy.",
+      "budget": "No training for this review. Agent cost unrecorded.",
       "reviewer": "Codex",
-      "outcome": "The model can read earlier rules from attention. A correct answer alone cannot establish that the model used a particular vector."
+      "outcome": "Attention allows access to the original rules. A correct answer alone cannot establish use of a particular vector.",
+      "assignedBy": "Codex",
+      "id": "H06",
+      "state": "Reviewed",
+      "result": "latent-training/feedback.md"
     },
     {
       "task": "W07",
       "agent": "Optimization",
       "model": "Sol 6.2",
       "basis": "Retrospective",
-      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
-      "budget": "No training. Agent cost unrecorded.",
+      "reason": "Sol was requested for this audit series before the routing policy.",
+      "budget": "No training for this review. Agent cost unrecorded.",
       "reviewer": "Codex",
-      "outcome": "Model gradients exceeded the cap on 512 of 512 updates. This observation cannot tell us whether clipping hurt learning."
+      "outcome": "Model gradients exceeded the cap on 512 of 512 updates. This observation cannot tell us whether clipping hurt learning.",
+      "assignedBy": "Codex",
+      "id": "H07",
+      "state": "Reviewed",
+      "result": "latent-training/optimizer.md"
     },
     {
       "task": "W08",
       "agent": "Data",
       "model": "Sol 6.2",
       "basis": "Retrospective",
-      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
-      "budget": "No training. Agent cost unrecorded.",
+      "reason": "Sol was requested for this audit series before the routing policy.",
+      "budget": "No training for this review. Agent cost unrecorded.",
       "reviewer": "Codex",
-      "outcome": "The published Coconut description and a released configuration differ on reset frequency. Specify exactly when optimizer history is cleared."
+      "outcome": "The paper and one released configuration differ on reset frequency. Record the actual optimizer reset rule.",
+      "assignedBy": "Codex",
+      "id": "H08",
+      "state": "Reviewed",
+      "result": "latent-training/schedule.md"
     },
     {
       "task": "W09",
       "agent": "Architecture",
       "model": "Sol 6.2",
       "basis": "Retrospective",
-      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
-      "budget": "No training. Agent cost unrecorded.",
+      "reason": "Sol was requested for this audit series before the routing policy.",
+      "budget": "No training for this review. Agent cost unrecorded.",
       "reviewer": "Codex",
-      "outcome": "Both main arms already used silent inputs. This pilot cannot tell us whether silent reasoning beats written reasoning."
+      "outcome": "Both main arms already used silent inputs. This pilot cannot tell us whether silent reasoning beats written reasoning.",
+      "assignedBy": "Codex",
+      "id": "H09",
+      "state": "Reviewed",
+      "result": "latent-training/evaluation.md"
     },
     {
       "task": "W10",
       "agent": "Data",
       "model": "Sol 6.2",
       "basis": "Retrospective",
-      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
-      "budget": "No training. Agent cost unrecorded.",
+      "reason": "Sol was requested for this audit series before the routing policy.",
+      "budget": "No training for this review. Agent cost unrecorded.",
       "reviewer": "Codex",
-      "outcome": "Reviewers flagged decision drift, settings that can change during a run and repeated evaluation examples. The work log records model choices and review outcomes."
+      "outcome": "The reviewer identified three risks. Codex added checks for scope, run authorization and evaluation grouping. Matching actual optimizer settings to the plan still requires a human or agent review.",
+      "assignedBy": "Codex",
+      "id": "H10",
+      "state": "Reviewed",
+      "result": "research/check.py"
     },
     {
       "task": "W11",
       "agent": "Optimization",
       "model": "Sol 6.2",
       "basis": "Retrospective",
-      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
-      "budget": "No training. Agent cost unrecorded.",
+      "reason": "Sol was requested for this audit series before the routing policy.",
+      "budget": "No training for this review. Agent cost unrecorded.",
       "reviewer": "Codex",
-      "outcome": "The reviewer reproduced the pilot scores and flagged two controls. Codex clarified how losses reached the model and added pause and deletion comparisons to the proposal."
+      "outcome": "The reviewer reproduced the pilot scores. Codex clarified which losses reached the model and added pause and deletion controls to the proposal.",
+      "assignedBy": "Codex",
+      "id": "H11",
+      "state": "Reviewed",
+      "result": "latent-training/evidence.md"
     },
     {
       "task": "W12",
-      "agent": "Review",
+      "agent": "Workflow reviewer",
       "model": "Sol 6.2",
       "basis": "Standard",
       "reason": "Bounded record check with a clear answer in GitHub. No change to the research design.",
-      "budget": "One read-only review, no training or paid compute.",
+      "budget": "One read-only review. No training or paid infrastructure. Agent cost unrecorded.",
       "started": "2026-12-31",
-      "reviewer": "Codex"
+      "reviewer": "Codex",
+      "assignedBy": "Codex",
+      "id": "H12",
+      "state": "Reviewed",
+      "result": "research/reviews/W12.md",
+      "finished": "2026-12-31",
+      "revision": "2f2128bde3e44e8726fb3231bd26ad2f81bb3003",
+      "outcome": "Accepted. Keep eligible tasks unassigned, name the assigner and verify the reviewed protocol before a training run."
     }
-  ]
+  ],
+  "briefing": {
+    "decision": "D02",
+    "revision": 1,
+    "attention": "Optional",
+    "change": "Two extra lessons corrected zero mistakes in the pilot. Both models already used silent steps.",
+    "impact": "We still don’t know whether the model can solve these puzzles when it can write out its work.",
+    "recommendation": "Check the written solution first. That gives us a fair starting point for testing a silent step.",
+    "checkpoint": "A proposed comparison with a clear pass condition, estimated cost and a reason to stop.",
+    "ask": "Stay with the written baseline or change which idea we investigate first.",
+    "evidence": "E02",
+    "options": [
+      {
+        "title": "Scope the baseline",
+        "text": "Draft the written baseline comparison, including a cost estimate and a stopping rule. Bring it back before training."
+      },
+      {
+        "title": "Challenge the plan",
+        "text": "Challenge the written baseline against the strongest alternative and tell me what evidence would change your recommendation."
+      },
+      {
+        "title": "Pause",
+        "text": "Pause work on this decision until we discuss it."
+      }
+    ]
+  }
 }
