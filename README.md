@@ -6,6 +6,8 @@ I can work with the same AI agent for six months, run hundreds of experiments wi
 
 I think that’s the biggest bottleneck in getting an agent to develop real expertise on the job.
 
+[Research desk · Team roles, active question and experiment records](research/README.md)
+
 [How this project took shape · research decisions and who did what](research-decisions.md)
 
 [Engineering note · How should the model switch between latent reasoning and words?](latent-switching.md)

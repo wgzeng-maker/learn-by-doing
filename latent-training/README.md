@@ -26,6 +26,6 @@ If the written version struggles too, check the task and training budget. If it 
 
 ## How we run the project
 
-Weiguo sets the research direction. Codex leads engineering, reconciles the reports and maintains this decision log. Sol agents investigate individual components and review each other’s assumptions.
+Weiguo sets the research direction. Codex leads research and engineering, reconciles the reports and maintains the [research desk](../research/README.md). Sol agents investigate individual components and review each other’s assumptions.
 
-For each proposed change, use [the handoff](handoff.md). Keep one decision active. A component report can suggest a test. Only the decision log records what we chose and why. Keep [learned switching](../latent-switching.md), reinforcement learning and long-term memory updates open for later.
+For each proposed change, use [the handoff](handoff.md). Keep one decision active. A component report can suggest a test. The desk tracks status and this log explains each choice. Keep [learned switching](../latent-switching.md), reinforcement learning and long-term memory updates open for later.
