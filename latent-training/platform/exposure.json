@@ -1,0 +1,13 @@
+{
+  "n": 7370,
+  "question": 407,
+  "full": 7354,
+  "prior": 862,
+  "with_question": 7355,
+  "prior_with_question": 903,
+  "new_in_last_line": 6452,
+  "last_line_calc": 6755,
+  "prior_calc": 390,
+  "prior_nonempty": 7370,
+  "prior_one_line": 1942
+}

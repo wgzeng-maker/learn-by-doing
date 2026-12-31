@@ -1,0 +1,44 @@
+# Reproducing the feasibility checks
+
+Run from this directory in a clean Python 3.12 Linux environment. The reference machine is CPU-only with four CPU cores worth of quota and a 16 GiB memory limit. Allow several hours for generation. Run checks sequentially on a small machine. The double-precision probe needs about 9 GiB on its own. No code here updates model weights.
+
+```sh
+python -m venv .venv
+. .venv/bin/activate
+pip install -r requirements.txt
+export TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=4
+python -m unittest test_platform
+python sources.py local --fetch
+python data_audit.py local/train.jsonl > local/audit.json
+diff audit.json local/audit.json
+python exposure.py local/train.jsonl > local/exposure.json
+diff exposure.json local/exposure.json
+python verify_decode.py local local/decode_check.json
+```
+
+[sources.py](sources.py) checks SHA-256 hashes of the original GSM8K training file and Qwen3-0.6B checkpoint, tokenization and generation files. The [frozen protocol](https://github.com/wgzeng-maker/learn-by-doing/blob/6fe395e42408c4f925fd09ac968ecd8cac550eff/latent-training/platform/protocol.md) defines the split and decision rules. Different CPUs, library versions or batch sizes can change the sampled sequence even at a fixed seed.
+
+## Text generation
+
+```sh
+python -u screen.py local local/paired --batch 16
+python results.py --batches local/paired --results local
+python results.py --results local
+```
+
+Use a fresh output folder. If interrupted with exactly the same settings, the program skips completed batches after checking their question IDs. Alternating which mode is run first reduces systematic order effects. The generator retains only numbers, lengths, stop reasons, tag counts and timings. The CPU optimization changes the memory layout of the same float32 weights, uses preallocated key/value buffers and groups attention heads for incremental decoding. [Verification](decode_check.json) compares the stock unpadded model at 24 positions, across two modes, three lengths and four fixed continuations including the first prediction. All 24 top choices agreed. This small check cannot guarantee identical long sampled paths.
+
+The initial running process formatted whole numbers ending in zero in scientific notation. Its preliminary string equality flag could mark 4E+1 different from 40. Unit tests caught this during generation. The saved numeric values support rescoring without changing any sampling. [results.py](results.py) recomputes every score from the numeric columns and ignores the preliminary flag. The checked-in generator uses the corrected formatter as well.
+
+## Training mechanics
+
+```sh
+python gradient_probe.py local local/unscaled.json
+python gradient_probe.py local local/double.json --double --distill-only --count 1
+python gradient_probe.py local local/short.json --slots 2 --distill-only
+python gradient_probe.py local local/matched.json --match-scale --distill-only
+```
+
+Run each command separately. The first and fourth **exit with an error after recording the results** on the reference machine. This is intentional. They failed the 0.5% engineering check. The data in [mechanics.md](mechanics.md) include every row. Numeric tolerances and time measurements may vary on another machine. Use the two-step reference for the initial backward check. Use the same thread count and seed when reproducing.
+
+The probes use the ordinary, differentiable Qwen cache, separate from generation optimizations. They never sample a token between the silent inputs. They verify tensor version counters to guard against in-place updates. Each pass uses a single unpadded example. No loss from a diagnostic is an accuracy estimate.

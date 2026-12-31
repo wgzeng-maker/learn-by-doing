@@ -1,0 +1,192 @@
+{
+  "slots": 2,
+  "matched": false,
+  "scale": 1.0,
+  "double": false,
+  "threads": 2,
+  "adapter_params": 1146880,
+  "projector_params": 2101248,
+  "rows": [
+    {
+      "index": 0,
+      "prefix": 48,
+      "lines": 2,
+      "teacher_s": 20.763,
+      "distill_s": 4.884,
+      "distill_recompute_s": 16.429,
+      "teacher": {
+        "loss": 1.7963662147521973,
+        "adapter_grad": 0.5594042539596558,
+        "future_prefix_error": 1.1132920857562043e-06,
+        "teacher_boundary": 109,
+        "student_boundary": 56,
+        "boundary_token": 220,
+        "targets": 65
+      },
+      "student": {
+        "loss": 0.14588624238967896,
+        "adapter_grad": 0.0725197046995163,
+        "projector_grad": 1.0854244232177734,
+        "source_grad": 0.004619565326720476,
+        "slot_grads": [
+          0.018706995993852615,
+          0.003640294773504138
+        ],
+        "student_ce": 6.153836727142334,
+        "student_ce_adapter_grad": 12.316468238830566,
+        "student_ce_projector_grad": 215.7702178955078,
+        "student_ce_slot_grads": [
+          3.8186559677124023,
+          0.7060869932174683
+        ],
+        "layer_count": 29,
+        "embedding_term": 0.0,
+        "targets": 9,
+        "slot_rms": 0.9999943375587463
+      },
+      "student_logit_error": 6.524862238220161e-06,
+      "slot_error": [
+        6.4941453121989946e-06,
+        2.4579155886407074e-05
+      ],
+      "slot_grad_error": [
+        9.87667266390336e-05,
+        0.0001174012302835133
+      ],
+      "parameter_grad_error": [
+        6.045069001089521e-05,
+        0.0001039817534655237,
+        6.402257200977183e-05,
+        7.95122015637472e-05
+      ],
+      "slot_grad_cosine": [
+        0.9999998807907104,
+        0.9999998211860657
+      ],
+      "student_grad_error": 0.0001174012302835133,
+      "matching_loss_diff": 1.6391277313232422e-07,
+      "match_pass": true
+    },
+    {
+      "index": 1,
+      "prefix": 40,
+      "lines": 2,
+      "teacher_s": 18.217,
+      "distill_s": 11.264,
+      "distill_recompute_s": 8.557,
+      "teacher": {
+        "loss": 2.093233823776245,
+        "adapter_grad": 0.771292507648468,
+        "future_prefix_error": 0.0,
+        "teacher_boundary": 106,
+        "student_boundary": 48,
+        "boundary_token": 220,
+        "targets": 70
+      },
+      "student": {
+        "loss": 0.14727148413658142,
+        "adapter_grad": 0.33537986874580383,
+        "projector_grad": 6.305037021636963,
+        "source_grad": 0.027292968705296516,
+        "slot_grads": [
+          0.11488461494445801,
+          0.019169881939888
+        ],
+        "student_ce": 6.728551864624023,
+        "student_ce_adapter_grad": 12.190957069396973,
+        "student_ce_projector_grad": 240.60009765625,
+        "student_ce_slot_grads": [
+          4.148205280303955,
+          0.754587709903717
+        ],
+        "layer_count": 29,
+        "embedding_term": 0.0,
+        "targets": 9,
+        "slot_rms": 0.9999942183494568
+      },
+      "student_logit_error": 1.975690516096408e-05,
+      "slot_error": [
+        3.2274276143261134e-06,
+        2.1799721652606493e-05
+      ],
+      "slot_grad_error": [
+        0.00021374925350363302,
+        0.00017883862278572448
+      ],
+      "parameter_grad_error": [
+        0.00023722344582844963,
+        0.00022163428371874727,
+        0.00033521949164032024,
+        0.0004894349198275853
+      ],
+      "slot_grad_cosine": [
+        1.0,
+        1.0
+      ],
+      "student_grad_error": 0.00021374925350363302,
+      "matching_loss_diff": 4.470348358154297e-07,
+      "match_pass": true
+    },
+    {
+      "index": 2,
+      "prefix": 70,
+      "lines": 3,
+      "teacher_s": 10.364,
+      "distill_s": 6.249,
+      "distill_recompute_s": 10.491,
+      "teacher": {
+        "loss": 1.4888097047805786,
+        "adapter_grad": 0.46994855999946594,
+        "future_prefix_error": 1.4964327488972855e-06,
+        "teacher_boundary": 173,
+        "student_boundary": 78,
+        "boundary_token": 220,
+        "targets": 106
+      },
+      "student": {
+        "loss": 0.1242101788520813,
+        "adapter_grad": 0.03566631302237511,
+        "projector_grad": 0.3703758418560028,
+        "source_grad": 0.001522973645478487,
+        "slot_grads": [
+          0.006397560704499483,
+          0.0016898325411602855
+        ],
+        "student_ce": 7.728754997253418,
+        "student_ce_adapter_grad": 14.761226654052734,
+        "student_ce_projector_grad": 259.8017883300781,
+        "student_ce_slot_grads": [
+          4.523517608642578,
+          1.0018315315246582
+        ],
+        "layer_count": 29,
+        "embedding_term": 0.0,
+        "targets": 8,
+        "slot_rms": 0.9999940991401672
+      },
+      "student_logit_error": 3.854737616008719e-06,
+      "slot_error": [
+        3.5581488968980597e-06,
+        1.6378295383412677e-05
+      ],
+      "slot_grad_error": [
+        0.00011267386174876295,
+        6.663910337775991e-05
+      ],
+      "parameter_grad_error": [
+        5.8067158206332907e-05,
+        0.00010888961557408568,
+        7.747265616470015e-05,
+        8.830588864900855e-05
+      ],
+      "slot_grad_cosine": [
+        0.9999999403953552,
+        1.0
+      ],
+      "student_grad_error": 0.00011267386174876295,
+      "matching_loss_diff": 2.9802322387695312e-08,
+      "match_pass": true
+    }
+  ],
+  "peak_rss_kib": 4869596
+}

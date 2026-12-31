@@ -22,7 +22,7 @@ Freeze the 100 before using the screen, and exclude the three candidates through
 The [audit script](data_audit.py) uses only the Python standard library and reports aggregate counts plus input and split fingerprints. The source file is [GSM8K train.jsonl at the pinned upstream revision](https://github.com/openai/grade-school-math/blob/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/train.jsonl).
 
 ```sh
-python -B latent-training/platform/data_audit.py /workspace/phase1-screen/train.jsonl
+python -B data_audit.py local/train.jsonl
 ```
 
 Input SHA-256 is `17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465`. The sorted development indices serialized as compact JSON hash to `48c106b7d2a6b3c337fd6ae8f0b3cf4b5f77ab651a1b4c901dc4d9faaaf10de3`.
