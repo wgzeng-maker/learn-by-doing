@@ -34,13 +34,33 @@ class Controller(unittest.TestCase):
 
     def test_all_mixed_paths_match_cutoff(self):
         for valid in itertools.product([23, 24], repeat=4):
-            report = {a: mock_scores(q, 0) for a, q in zip(ARMS, valid, strict=True)}
+            report = {a: mock_scores(q, 12) for a, q in zip(ARMS, valid, strict=True)}
             for done in [0, 1]:
                 x = advance(State("mixed", 2, 2, done), report)
                 expected = (
                     "full" if min(valid) >= 24 else ("stopped" if done else "mixed")
                 )
                 self.assertEqual(x.phase, expected)
+
+    def test_mixed_cannot_pass_by_format_alone(self):
+        original = State("mixed", 2, 2)
+        for counts in itertools.product([0, 11, 12], repeat=4):
+            r = {arm: mock_scores(24, c) for arm, c in zip(ARMS, counts, strict=True)}
+            state = advance(original, r)
+            self.assertEqual(state.phase == "full", min(counts) >= 12)
+        r = {
+            "written": mock_scores(30, 18),
+            "feedback": mock_scores(23, 4),
+            "pause": mock_scores(26, 13),
+            "omit": mock_scores(25, 12),
+        }
+        retry = advance(original, r)
+        self.assertEqual(retry.phase, "mixed")
+        r["feedback"] = mock_scores(24, 4)
+        stop = advance(retry, r)
+        self.assertEqual((stop.phase, stop.aggregate_updates), ("stopped", 320))
+        r["feedback"] = mock_scores(24, 12)
+        self.assertEqual(advance(retry, r).phase, "full")
 
     def test_scenarios_roundtrip(self):
         self.assertEqual(scenarios(), json.loads(json.dumps(scenarios())))

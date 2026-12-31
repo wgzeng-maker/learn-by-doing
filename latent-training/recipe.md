@@ -8,7 +8,7 @@
 | **Stage 1 · Supervised practice** | Gradually remove written work and let the model use its own vectors. | Does that help beyond giving it extra time to compute? |
 | **Stage 2 · Reinforcement learning** | Let the model try different strategies and learn from the outcomes. | Which starting point leads to better answers for the same budget? |
 
-[Step 1 results](platform/README.md) · [Engineering settings and open-source references](recipe-settings.md) · [Research desk](../research/README.md)
+[Step 1 results](platform/README.md) · [Full schedule and implementation](recipe-settings.md) · [Stage 2](recipe-settings.md#stage-2-implementation-plan) · [Research desk](../research/README.md)
 
 **Status.** Step 1 prepares for Stage 1. We have tested the wiring. The schedule below is a proposal. No weights have changed in this study.
 
@@ -29,7 +29,7 @@ The error on the first digit, **3**, can teach both silent steps. We never speci
 The program checks **32 separate problems** after each pass through 128 practice problems. The final 128 comparison problems stay sealed.
 
 1. Start removing written work after two consecutive checks with at least 28 valid responses and 16 correct worked solutions. Stop if the third pass ends without meeting that rule.
-2. At the halfway point, require at least 24 valid responses from each version. If any falls short, everyone repeats once. Stop if the format still breaks.
+2. At the halfway point, require at least 24 valid responses and 12 correct equations from each version. If any falls short, everyone repeats once. Stop if any version misses either target again.
 3. Finish one matched pass and compare all four versions on fresh problems.
 
 These thresholds are suggestions. [See the schedule in code](platform/pace.py) or [step through a simulated run](recipe-settings.md#what-controls-the-pace). We track training losses throughout. A drop in average loss can simply mean we removed difficult words from the target, so it cannot decide when to advance on its own.
@@ -42,6 +42,6 @@ These thresholds are suggestions. [See the schedule in code](platform/pace.py) o
 
 ## What would change our minds?
 
-Give the same RL procedure three starting points. One gets written practice, one gets latent practice, and one skips task-specific practice. Compare at equal RL budgets, then include the cost of preparation. If latent practice saves no compute and produces no better answers, revisit it.
+First give the model one real choice, **skip the silent block or take two steps**. Then give the same RL procedure three starting points. One gets written practice, one gets latent practice, and one skips task-specific practice. Compare at equal RL budgets, then include the cost of preparation. If latent practice saves no compute and produces no better answers, revisit it.
 
 [Training settings, losses and Stage 2 design](recipe-settings.md) · [Five ways to teach a silent step](options.md)

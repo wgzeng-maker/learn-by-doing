@@ -235,7 +235,7 @@
       "consecutive": 2,
       "mixed": 2,
       "full": 0,
-      "reason": "Format requirement missed twice"
+      "reason": "Mixed readiness missed twice"
     },
     "steps": [
       {
@@ -307,7 +307,7 @@
           ]
         },
         "next": "stopped",
-        "reason": "Format requirement missed twice",
+        "reason": "Mixed readiness missed twice",
         "updates": 320
       }
     ]

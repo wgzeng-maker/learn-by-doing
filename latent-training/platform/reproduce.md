@@ -105,3 +105,13 @@ python verify_signature.py
 ```
 
 The probe reuses the five wiring examples, stores only numerical checks, and verifies that zero offsets leave the scores unchanged. The verification script reconstructs the magnitudes of the combined gradients from the recorded lengths and angles beside the script. To verify a fresh run, substitute the new JSON in a separate copy of the directory. [Interpretation and limits](signature.md).
+
+## Proposed RL pilot
+
+```sh
+python rl_plan.py local/train.jsonl
+python verify_rl_split.py local/train.jsonl
+python -m unittest test_rl_plan
+```
+
+The first two commands reconstruct the proposed rows and check the stage boundary without loading any model weights. The unit tests use synthetic actions, rewards and a single scalar logit to check the group loss and route probabilities. See [the full schedule](../recipe-settings.md) for unimplemented steps. No RL training or model deployment follows from these checks.

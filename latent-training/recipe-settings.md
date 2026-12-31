@@ -1,8 +1,22 @@
-# Engineering notes for the silent reasoning recipe
+# Training schedule and implementation plan
 
 [Plain-English recipe](recipe.md) · [Working example](platform/first-step.md) · [Source and reproduction steps](platform/reproduce.md)
 
 **Status.** We have run inference and backward checks only. The numbers marked proposed are starting choices for a small experiment. No result establishes that they are optimal. A run requires a separate reviewed protocol and budget.
+
+[Stage 1 settings](#what-we-would-train) · [When to advance](#what-controls-the-pace) · [Stage 2 implementation plan](#stage-2-implementation-plan) · [References](#open-implementations-to-learn-from)
+
+## Schedule at a glance
+
+| Stage | Practice | Trigger for the next step | Total optimizer budget across versions |
+|---|---|---|---:|
+| Step 1 · Feasibility | Inference and gradient checks only | Confirm the checkpoint, verify targets, price the proposed run and obtain review | 0 |
+| Stage 1A · Written | 128 problems per pass, one version | Pass two readiness checks in a row in at most three passes | 64 or 96 on success |
+| Stage 1B · Mixed | Four versions. Change half of each batch in the three short versions | Check correctness and format in every version. At most one repeat | 128 or 256 |
+| Stage 1C · Full transition | One pass in each version | Save once and score all four on the same fresh questions | 128 |
+| Stage 2 · RL pilot | Three starts. Four questions per batch, eight samples each | First pass the no-update replay check. Evaluate saved checkpoints only after all runs | Up to 48 |
+
+**Total for a complete proposed trial** is 320–480 supervised updates across the branches, then up to 48 RL updates. Each successful Stage 1 branch experiences 128–192 updates including shared practice. Stage 2 requires its own decision and budget.
 
 ## What we would train
 
@@ -32,10 +46,12 @@ The **curriculum** chooses what the model is asked to do. The **learning-rate sc
 | Decision | Observable rule | Reason |
 |---|---|---|
 | Begin the transition | Two successive written checks with at least 28 valid responses and 16 correct two-equation solutions, out of 32. Give it at most three passes. | Avoid treating inability to write the required format as a failed silent step. |
-| Increase the switched fraction from 50% to 100% | Require at least 24 valid responses from each version. Repeat the mixed pass once for everyone if needed. Stop if any version still fails. | Keep budgets paired. The control cannot quietly get more updates. This rule checks for collapse of the format, not mastery. |
+| Increase the switched fraction from 50% to 100% | Require at least 24 valid responses and 12 correct final equations from each version, out of 32. Repeat the mixed pass once for everyone if needed. Stop if any version still fails. | Keep budgets paired. The control cannot quietly get more updates. An answer can be perfectly formatted and still be wrong. |
 | End supervised comparison | Exactly one pass at the final setting. Lock the checkpoint and score the comparison cases once. | Keep the 128 comparison questions out of all adaptive decisions. |
 
-**Example with simulated scores.** The first written check gives 27 valid responses and 16 correct solutions. Repeat. The next two give 28 valid and 16 correct each. Start the 50% mix. One version now gives only 23 valid responses, so all four repeat that pass. If all reach 24, complete the final transition. If any version misses the threshold again, stop. [Try the schedule](platform/pace.py) · [Four simulated histories](platform/pace-examples.json) · [Machine-readable settings](platform/recipe.json)
+**Example with simulated scores.** The first written check gives 27 valid responses and 16 correct solutions. Repeat. The next two give 28 valid and 16 correct each. Start the 50% mix. One version now gives only 23 valid responses, so all four repeat that pass. If all reach 24 valid and 12 correct, complete the final transition. If any version misses the threshold again, stop. [Try the schedule](platform/pace.py) · [Four simulated histories](platform/pace-examples.json) · [Machine-readable settings](platform/recipe.json)
+
+The [schedule review](platform/pace-review.md) found that the original rule would accept zero correct answers. We added a 12-answer floor, tested the counterexample and kept the same schedule across all versions. This makes the outcome conditional on the weakest version passing. Keep all stopped runs in the record.
 
 The controller checks that all readiness rows are present and rejects practice or comparison IDs. It changes the fraction of examples with abbreviated work. It never changes the numbers of silent steps within a single solution. Its tests exercise the proposed decisions, with no model or optimizer.
 
@@ -45,15 +61,61 @@ Two to three written passes are shared. One to two mixed passes and one final pa
 
 **Decision rule under consideration.** Require correct arithmetic, expected first operand and final answer in the last equation. For written readiness require both reference calculations, including the first operation and result, with equivalent operand order allowed for addition and multiplication. Also report the weaker answer-only score, the reversed-order sensitivity, each error type, disagreements per pair, paired 95% intervals and exact tests with correction for two comparisons. One run cannot measure between-run uncertainty. [Sample-size limitations](platform/first-step.md#what-could-this-size-detect).
 
-## Stage 2 needs its own implementation
+## Stage 2 implementation plan
 
-A final correctness score is discrete. It supplies no ordinary derivative through the sampled answer. In a GRPO-style run we could sample several attempts per problem, verify the answers and use differences in reward to change the probabilities of the sampled actions. If all attempts receive the same reward, that group supplies no relative preference.
+**Question.** After the same amount of RL, does the checkpoint that practiced silent reasoning solve more new problems? The first test gives the model one choice before its answer. It can skip the silent block or take both steps. It cannot yet choose between different silent calculations of the same length. [Why sampling answers alone falls short](platform/rl-transfer-review.md).
 
-- With **deterministic feedback**, recompute the two continuous steps inside the graph when evaluating probabilities of sampled text. Gradients of later token log probabilities can then reach those steps. Do not assign a fictitious sampling probability to a deterministic vector or a forced marker.
-- With **learned switching**, sample the mode decision too, record its probability and the allowed actions, and include it when recomputing the policy. Exclude forced exits. Under a hard cap, reserve room for an actual answer.
-- If the silent path and prefix are fixed, sampling only the answer does not explore different silent paths for the same problem. A later test needs a stochastic mode or duration decision, a varied preceding token history, or an explicitly modeled stochastic latent action. Otherwise keep the claim limited to improving answer behavior through a fixed computation.
-- Start with a common task reward and position cap. Avoid an automatic bonus for using latent steps. A length penalty could reward abandoning hard problems. Report correctness, coverage and elapsed time at several budgets.
-- Compare the same RL implementation from a written-only checkpoint, a supervised latent checkpoint and a checkpoint without task practice. Make the same latent actions available to each one. Measure results before RL and at matched RL budgets, then count all pretraining-for-the-task and rollout costs. Keep any reward for an exact intermediate calculation out of the final transfer test.
+**Implementation status.** We have [a proposed split, budget and group-relative loss function](platform/rl_plan.py) and [synthetic tests](platform/test_rl_plan.py). The Qwen sampling loop, replay engine and RL optimizer are future work. These are proposed settings. No RL results exist.
+
+### From the supervised checkpoint to the final test
+
+| When | What the software does | Bound |
+|---|---|---|
+| Initialize | Load each of three starting points with the same available actions. Reset optimizer state for RL. | Original checkpoint, continued written branch and feedback branch |
+| Check first | Sample eight attempts on each of four separate questions per starting point. Test reward diversity, action logs and replay. | 96 attempts in total, zero updates |
+| Collect | Freeze a snapshot of the current policy. For each of four questions sample eight independent attempts. | 32 attempts per update |
+| Update | Compute relative rewards within each question. Recompute sampled action probabilities and their gradients at the same weights. Apply a single combined update. | 16 batches per starting point, each practice question used once |
+| Save | Save the model before RL, halfway through and at the end. No tuning against the held-out scores. | Updates 0, 8 and 16 |
+| Evaluate | After all runs finish, test both routes for each saved checkpoint. Compare expected scores for the learned choices. | 64 held-out problems, 1,152 answer decodes across nine checkpoints |
+
+The training budget is **1,536 sampled attempts** across three starting points. Count 48 planned update opportunities. If a batch provides zero signal, skip the optimizer step and log the missed opportunity. Keep the same data budget. End a failed precheck without starting the comparison.
+
+### One attempt, in order
+
+1. Feed the question and a fixed instruction to answer with one positive integer. Append the same opening marker. The model sees no worked example, intermediate answer or operator.
+2. A new linear head reads the last 1,024 numbers and returns two scores. Initialize its weights and biases to zero. Normalize with softmax and sample **skip** or **take two**, initially a fair coin. This head adds 2,050 trainable parameters. The controller owns the markers. It never samples an exit in this version.
+3. For **take two**, reuse the last hidden vector as input twice in succession. For **skip**, directly supply the closing marker. In both cases close the block once and supply the two newlines. Do not clear the cache.
+4. Sample the answer at temperature 1.0 with no top-k or top-p filter. The first token may be 1–9. After that allow digits 0–9 and EOS. Use the same renormalized distribution during replay. Stop after 12 answer tokens including EOS. A missing EOS counts as a failure. A hard limit has no sampled stop action.
+5. Reward a stopped exact integer answer with 1 and every other outcome with 0. Record the sampled route, tokens, action masks, log probabilities, lengths, reward and latency. There is no bonus for using a silent step or for matching the reference solution.
+
+The restricted decoder removes much of the formatting burden. It is also a strong hint about the task. This pilot only measures positive-integer questions.
+
+### From eight attempts to one gradient
+
+Compute each attempt's reward minus its group mean, divided by the population standard deviation plus 10⁻⁸. A group of equal rewards contributes zero. Multiply that relative reward by the sum of the log probabilities of the sampled gate and answer actions. Minimize the negative average over all 32 attempts. Treat the relative rewards as constants. Average the four question losses equally.
+
+This is an on-policy, group-relative policy gradient. One pass per batch, no PPO ratio clipping, no reference-model penalty and no replay across updates. It is a minimal baseline inspired by GRPO. If clipping or a reference model is added, record it as a changed recipe and include its compute.
+
+Rebuild both continuous steps with gradients during replay. A deterministic vector and a supplied marker have no policy log probability. A later sampled token can still depend on them. Backpropagate through that dependency. Each attempt must reproduce its original action log probabilities within 0.001 in float32 before any update. Abort on a nonfinite value, invalid mask or larger mismatch.
+
+**Proposed optimizer.** Train the query/value adapters and gate. Keep the base frozen, dropout off and the mode signature absent. Use fresh AdamW for each starting point, betas 0.9 and 0.999, epsilon 10⁻⁸, zero weight decay, gradient norm limit 1 and a two-update ramp to 0.00001. Accumulate each attempt's contribution before clipping once. Use seed 1508 and preserve the question order and random streams across starts. Record saturation of the gate, policy entropy, clipped gradients, attempts with a completion, mixed-reward groups and emitted tokens.
+
+### Reasons to stop before spending on RL
+
+- The same input and fixed route should give the same vectors before sampling an answer. A sampled gate permits two routes, yet the vectors remain deterministic on the long route.
+- If a starting point has no mixed-reward groups in the four-question check, stop for diagnosis. Four questions can easily miss a signal. Do not declare the starting point ineffective.
+- On a mixed group that takes the silent route, detach the two feedback inputs and replay. The logits should stay fixed. Compare the full adapter gradient with and without that path. If the difference is within numerical repeat noise, investigate before crediting learning to the vectors.
+- A failed gate check, invalid replay or training instability blocks the run. Keep failures and spent compute in the report.
+
+### What the held-out score means
+
+[Proposed indices](platform/rl-plan.json) use 4 precheck, 64 practice and 64 transfer questions from GSM8K training data. None is a Stage 1 example. In **62 of 64** RL practice questions, at least one arithmetic fact also appeared in supervised practice. Both trained branches get the same questions. The base checkpoint has no such practice. The new transfer set avoids all those facts, including inverses. A [separate verifier](platform/verify_rl_split.py) checks the rows and arithmetic.
+
+In transfer, the source solution uses the first calculation as the **right** operand of the next expression. For addition and multiplication the operands can swap. For the 35 subtraction or division cases, order matters. The method of selection is exploratory, and the checkpoint may have seen the public dataset. No official test answers were used.
+
+At evaluation, force each route once and generate greedy digits. If the model would choose the silent route with probability 0.7 and only that route is correct, score 0.7. Averaging these scores gives the expected accuracy of the sampled gate with greedy answers. This avoids a coin flip at evaluation. Report both forced-route accuracies too. If they tie, inspect whether the gate makes any useful choices.
+
+The primary pilot comparison is feedback versus written initialization after batch 16. Report the paired mean difference and a 95% question bootstrap interval. Also report both starting scores and improvement from each start. The base comparison and halfway results are descriptive. This single-seed check can guide a larger trial. It cannot establish a reproducible gain across training runs. Report matched attempt counts, total wall time, answer tokens, silent passes and preparation costs. Equal sample counts need not cost the same.
 
 ## Open implementations to learn from
 

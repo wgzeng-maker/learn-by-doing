@@ -33,6 +33,13 @@ def validate():
         raise ValueError("Bad accumulation schedule")
     if not 0 < SCHEDULE["mixed"]["switched_per_batch"] < BATCH:
         raise ValueError("Bad switched fraction")
+    if not (
+        0
+        < SCHEDULE["mixed"]["correct_per_arm"]
+        <= SCHEDULE["mixed"]["valid_per_arm"]
+        <= N
+    ):
+        raise ValueError("Bad readiness thresholds")
     if SCHEDULE["full"]["passes"] != 1:
         raise ValueError("Schedule supports one final pass")
 
@@ -140,7 +147,10 @@ def advance(state, results):
         return State("warmup", w, run, reason="Repeat written practice")
     rule = SCHEDULE["mixed"]
     m = state.mixed + 1
-    if all(v[0] >= rule["valid_per_arm"] for v in counts.values()):
+    if all(
+        valid >= rule["valid_per_arm"] and correct >= rule["correct_per_arm"]
+        for valid, correct in counts.values()
+    ):
         return State(
             "full",
             state.written,
@@ -154,7 +164,7 @@ def advance(state, results):
             state.written,
             state.consecutive,
             m,
-            reason="Format requirement missed twice",
+            reason="Mixed readiness missed twice",
         )
     return State(
         "mixed",

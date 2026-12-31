@@ -296,10 +296,10 @@
       "needs": [
         "W18"
       ],
-      "source": "latent-training/recipe-settings.md",
+      "source": "latent-training/platform/rl-transfer-review.md",
       "action": "Trace one sample through a fixed latent block. Identify what has a policy gradient and propose a cheap test of genuine exploration.",
       "execution": "Specialist",
-      "state": "Active"
+      "state": "Reviewed"
     },
     {
       "id": "W20",
@@ -310,10 +310,10 @@
       "needs": [
         "W18"
       ],
-      "source": "latent-training/recipe-settings.md",
+      "source": "latent-training/platform/pace-review.md",
       "action": "Try to break the proposed readiness rules with synthetic results. Identify one minimal change and an exact test.",
       "execution": "Specialist",
-      "state": "Active"
+      "state": "Reviewed"
     }
   ],
   "experiments": [
@@ -682,8 +682,11 @@
       "revision": "223160e37d1102ceb29fb98d2eb4b22a8ac2bca3",
       "assignedBy": "Codex",
       "started": "2026-12-31",
-      "state": "Active",
-      "reviewer": "Codex"
+      "state": "Reviewed",
+      "reviewer": "Codex",
+      "result": "latent-training/platform/rl-transfer-review.md",
+      "finished": "2026-12-31",
+      "outcome": "Identical deterministic prefixes can vary the sampled answer while leaving all silent vectors fixed. Added a common skip-or-take choice, an explicit replay check and a synthetic gate-gradient test. No models or spend. Agent cost unrecorded."
     },
     {
       "id": "H20",
@@ -696,17 +699,20 @@
       "revision": "223160e37d1102ceb29fb98d2eb4b22a8ac2bca3",
       "assignedBy": "Codex",
       "started": "2026-12-31",
-      "state": "Active",
-      "reviewer": "Codex"
+      "state": "Reviewed",
+      "reviewer": "Codex",
+      "result": "latent-training/platform/pace-review.md",
+      "finished": "2026-12-31",
+      "outcome": "Reproduced promotion on format alone even with zero correct. Added the proposed 12-of-32 floor to the shared rule, retained paired exposures and added a regression test. This cutoff is provisional. No models or spend. Agent cost unrecorded."
     }
   ],
   "briefing": {
     "decision": "D05",
-    "revision": 3,
+    "revision": 4,
     "attention": "None",
-    "change": "The error on the first digit reached both silent steps on five examples. The training recipe now separates supervised practice from RL.",
-    "impact": "This verifies the training path. We still need to test whether practice supplies a better starting point for RL.",
-    "recommendation": "Use scheduled markers, measure practice on separate questions and test the learned mode signature separately.",
+    "change": "The new implementation plan covers supervised practice and an RL pilot. Two reviews changed the training schedule and what the model can choose.",
+    "impact": "The earlier rule could advance on formatting alone. Sampling answers after the same silent computation would not explore different routes.",
+    "recommendation": "Require both correct and well-formed answers before advancing. In the proposed RL pilot let every version choose to skip or take two silent steps.",
     "checkpoint": "Finish the paired Qwen screen and estimate the cost of the controlled training comparison.",
     "ask": "No decision needed while the screen runs.",
     "evidence": "E05",
