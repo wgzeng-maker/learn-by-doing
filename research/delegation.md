@@ -17,6 +17,7 @@ The retrospective entries reconstruct earlier work. Three Sol agents produced fi
 
 | Task | Agent and model | Status | Evidence and disposition |
 |---|---|---|---|
+| [W17 · D05](../latent-training/platform/review.md) | Independent reviewer · Astra 6.3 | Reviewed | The review prompted separate first-token scores, a gradient breakdown by target type and a higher-precision check of the worst case. Keep matching and teacher supervision separate. No training or spend. Agent cost unrecorded. |
 | [W15 · D05](../latent-training/platform/distillation.md) | Distillation specialist · Sol 6.2 | Reviewed | Check actual token boundaries and isolate the gradient from matching teacher representations before the answer. |
 | [W14 · D05](../latent-training/platform/curriculum.md) | Curriculum specialist · Sol 6.2 | Reviewed | Fix the stage schedule in advance. The released optimizer reset differs from the paper. Compare direct feedback with a pause and a detached path. |
 | [W13 · D05](../latent-training/platform/data.md) | Data specialist · Sol 6.2 | Reviewed | Reserve 100 rows and exclude three similar questions. All 7,473 targets parsed. Calculator checks do not prove the full rationale. |
@@ -32,6 +33,16 @@ The retrospective entries reconstruct earlier work. Three Sol agents produced fi
 ## Assignment details
 
 Codex assigned and reviewed the retrospective entries. The team used no training budget for these reviews.
+
+### H17 · W17 · Challenge the gradient checks and teacher comparison
+
+2026-12-31 · Reviewed · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/f36af7a8fa74f3dec76b8a263b5c683d480a764f)
+
+Codex assigned Astra 6.3 (Independent reviewer). A bad read of numerical or teacher evidence could steer the entire training plan. Independent analysis of the new checks requires cross-method judgment.
+
+**Scope and cost** · One focused review, up to 15 minutes. No model runs, downloads or spending.
+
+**Reviewer** · Codex · Finished 2026-12-31
 
 ### H15 · W15 · Audit the CODI implementation
 

@@ -17,3 +17,9 @@ Measure the average negative log probability per token of the gold integer, aver
 Also report the number of rows where each gold token and the following EOS are the top choices. This equals exact greedy completion of the specified sequence. Show how often the gold number already appears and repeat the descriptive summaries on rows where it does not occur in the question or earlier lines. Record all three conditions and failures.
 
 Different lengths and the fixed template matter. This checks whether a supplied worked prefix enables a stronger answer prediction in this setup. It cannot establish that the model could generate the steps, that hidden matching helps students, or that any effect comes from arithmetic instead of extra context. No significance claim for secondary comparisons.
+
+## Additional summary requested by the independent reviewer
+
+Before collecting teacher predictions, the [reviewer](review.md) recommended reporting first-answer-token log loss and top-1 counts. This position is precisely where the hidden states would be matched and has no earlier gold digits in its answer field. These measures are exploratory. They do not replace the primary test.
+
+See also the [gradient breakdown plan](balance-plan.md) for a separate set of training candidates.

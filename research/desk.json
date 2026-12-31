@@ -256,6 +256,22 @@
       "action": "Evaluate the two modes and estimate cost without updating weights.",
       "execution": "Lead",
       "state": "Active"
+    },
+    {
+      "id": "W17",
+      "owner": "Independent reviewer",
+      "decision": "D05",
+      "title": "Challenge the gradient checks and teacher comparison",
+      "area": "Methods review",
+      "needs": [
+        "W13",
+        "W14",
+        "W15"
+      ],
+      "source": "latent-training/platform/review.md",
+      "action": "Find implementation errors and confounds that would change the proposed training comparison.",
+      "execution": "Specialist",
+      "state": "Reviewed"
     }
   ],
   "experiments": [
@@ -550,6 +566,23 @@
       "result": "latent-training/platform/distillation.md",
       "outcome": "Check actual token boundaries and isolate the gradient from matching teacher representations before the answer.",
       "finished": "2026-12-31"
+    },
+    {
+      "id": "H17",
+      "task": "W17",
+      "agent": "Independent reviewer",
+      "model": "Astra 6.3",
+      "basis": "Flagship",
+      "reason": "A bad read of numerical or teacher evidence could steer the entire training plan. Independent analysis of the new checks requires cross-method judgment.",
+      "budget": "One focused review, up to 15 minutes. No model runs, downloads or spending.",
+      "revision": "f36af7a8fa74f3dec76b8a263b5c683d480a764f",
+      "assignedBy": "Codex",
+      "started": "2026-12-31",
+      "state": "Reviewed",
+      "reviewer": "Codex",
+      "finished": "2026-12-31",
+      "result": "latent-training/platform/review.md",
+      "outcome": "The review prompted separate first-token scores, a gradient breakdown by target type and a higher-precision check of the worst case. Keep matching and teacher supervision separate. No training or spend. Agent cost unrecorded."
     }
   ],
   "briefing": {
