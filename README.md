@@ -14,6 +14,8 @@ I think that’s the biggest bottleneck in getting an agent to develop real expe
 
 [Training notebook · What we tested and what to try next](latent-training/README.md)
 
+[Training recipe · How we plan to teach a silent step](latent-training/recipe.md)
+
 ## Why I care about learning by doing
 
 I’ve spent a lot of days and nights auditing the work of AI agents and debating with them. Sometimes it takes us hours to figure out why an idea that sounded so promising in the first place probably won’t work.

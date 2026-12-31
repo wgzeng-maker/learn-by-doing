@@ -1,6 +1,6 @@
 # Can we teach a model to use a silent step?
 
-**[Phase 1 · Pretrained model screen](platform/README.md)**
+**[Training recipe](recipe.md) · [Step 1 · Pretrained model screen](platform/README.md)**
 
 Earlier puzzle pilot. Can a model work out which possibilities belong together, keep that information in a hidden vector, then use a later clue to answer correctly?
 

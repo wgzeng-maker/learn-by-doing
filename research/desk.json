@@ -272,9 +272,38 @@
       "action": "Find implementation errors and confounds that would change the proposed training comparison.",
       "execution": "Specialist",
       "state": "Reviewed"
+    },
+    {
+      "id": "W18",
+      "owner": "Codex",
+      "decision": "D05",
+      "title": "Write the proposed training recipe and test its inputs",
+      "area": "Recipe",
+      "needs": [
+        "W17"
+      ],
+      "source": "latent-training/recipe.md",
+      "action": "Check that the missing value is scored before the solution appears. Document the adaptive schedule, mode markers and the RL comparison.",
+      "execution": "Lead",
+      "state": "Reviewed"
     }
   ],
   "experiments": [
+    {
+      "id": "E05",
+      "decision": "D05",
+      "title": "Scoring the missing number",
+      "status": "Software check passed",
+      "scope": "Five separate examples and four input formats",
+      "cost": "197 seconds on two shared CPU threads after model loading",
+      "source": "latent-training/platform/first-step.md",
+      "question": "Can the very first digit teach both silent steps before any answer is supplied?",
+      "result": "The first digit sent a nonzero gradient to both vectors in all five examples. The first prediction agreed with a separate solution-free calculation in all 20 checks.",
+      "estimate": "5/5 gradient checks",
+      "interval": "No interval for this implementation check.",
+      "test": "The maximum relative gradient discrepancy between cached and recomputed paths was 0.0057%.",
+      "limit": "No learning was measured. Two fixed pauses can also support calculation."
+    },
     {
       "id": "E04",
       "decision": "D05",
@@ -288,7 +317,7 @@
       "estimate": "+52 percentage points",
       "interval": "+42 to +62 percentage points",
       "test": "Paired 95% bootstrap interval stratified by operation. Exact paired p = 6.1 × 10⁻¹⁵ for supplying the expression versus earlier lines only.",
-      "limit": "The changed operator conflicts with the story. Only the expression test improved significantly. No student was trained."
+      "limit": "The significance test covers the supplied expression versus earlier lines. Swapping the operator contradicts the story. No student was trained."
     },
     {
       "id": "E03",
@@ -617,14 +646,14 @@
   ],
   "briefing": {
     "decision": "D05",
-    "revision": 2,
+    "revision": 3,
     "attention": "None",
-    "change": "Two silent steps passed the gradient checks. Our proposed teacher failed a separate test of following the final operation.",
-    "impact": "A student might imitate an incomplete calculation or spend its initial effort on the answer format.",
-    "recommendation": "Keep the two-step curriculum as the first candidate. Hold the current teacher out of training.",
+    "change": "The error on the first digit reached both silent steps on five examples. The training recipe now separates supervised practice from RL.",
+    "impact": "This verifies the training path. We still need to test whether practice supplies a better starting point for RL.",
+    "recommendation": "Use scheduled markers, measure practice on separate questions and test the learned mode signature separately.",
     "checkpoint": "Finish the paired Qwen screen and estimate the cost of the controlled training comparison.",
     "ask": "No decision needed while the screen runs.",
-    "evidence": "E04",
+    "evidence": "E05",
     "options": [
       {
         "title": "Challenge the comparison",

@@ -74,3 +74,16 @@ python verify_diagnostics.py
 ```
 
 The generation sample, the 100 teacher diagnostics, the eight new gradient checks, the ten timing rows and the 100 equation cases have distinct roles. Keep them out of future efficacy testing. The alternative format check deliberately reuses the teacher examples. The equation test requires 50 eligible additions and 50 eligible subtractions from 938 candidates. The program stops if the candidate counts change. [verify_diagnostics.py](verify_diagnostics.py) independently recomputes the relevant counts, observed paired differences and gradient ratios from the result files, without a model.
+
+## First use of a missing result
+
+```sh
+python -m unittest test_platform test_followup
+python transition_audit.py local/train.jsonl > local/transition.json
+diff transition.json local/transition.json
+python transition_probe.py local local/transition_check.json --threads 2
+python verify_transition.py local/train.jsonl
+python sizing.py
+```
+
+The probe runs only on the five designated wiring examples. It checks the first prediction against a cache-free, solution-free forward pass and takes gradients without stepping an optimizer. The independent check reads the published results beside the script. To check a new measurement, put it in a separate copy of this directory in place of `transition_check.json`. The sizing calculation uses hypothetical response probabilities. It makes no measurement of a trained model.

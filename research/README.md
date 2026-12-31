@@ -2,7 +2,7 @@
 
 [Multi-agent work log and model policy](delegation.md) · [Why delegate?](multi-agent.md) · [Project vision](../README.md) · [Training notebook](../latent-training/README.md) · [Current records](desk.json) · [History](https://github.com/wgzeng-maker/learn-by-doing/commits/main/research/desk.json)
 
-**[Phase 1](../latent-training/platform/README.md) checks a pretrained math model before we invest in training a teacher.** The pilot did not establish that latent feedback helps. It tested two extra lessons. [See the evidence](../latent-training/evidence.md).
+[Training recipe](../latent-training/recipe.md) · **[Step 1](../latent-training/platform/README.md) checks a pretrained math model before we invest in training a teacher.** The pilot did not establish that latent feedback helps. It tested two extra lessons. [See the evidence](../latent-training/evidence.md).
 
 ## Owner briefing
 

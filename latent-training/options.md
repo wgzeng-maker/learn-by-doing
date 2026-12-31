@@ -2,7 +2,7 @@
 
 [Back to the decision log](README.md)
 
-The purpose of phase one is to give the model a useful starting point before reinforcement learning. The five ideas change different parts of training and can be combined.
+The purpose of Stage 1 is to give the model a useful starting point before reinforcement learning. The five ideas change different parts of training and can be combined.
 
 | Approach | What changes? | What would we need to check? |
 |---|---|---|

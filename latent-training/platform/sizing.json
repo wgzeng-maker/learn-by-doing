@@ -1,0 +1,97 @@
+{
+  "n": 128,
+  "alpha_per_test": 0.025,
+  "floor": 0.1,
+  "cases": [
+    {
+      "disagreement": 0.2,
+      "advantage": 0,
+      "significant_gain": 0.007611,
+      "significant_gain_over_floor": 0.005802
+    },
+    {
+      "disagreement": 0.2,
+      "advantage": 0.05,
+      "significant_gain": 0.121037,
+      "significant_gain_over_floor": 0.102875
+    },
+    {
+      "disagreement": 0.2,
+      "advantage": 0.1,
+      "significant_gain": 0.564566,
+      "significant_gain_over_floor": 0.510187
+    },
+    {
+      "disagreement": 0.2,
+      "advantage": 0.15,
+      "significant_gain": 0.957441,
+      "significant_gain_over_floor": 0.922073
+    },
+    {
+      "disagreement": 0.2,
+      "advantage": 0.2,
+      "significant_gain": 0.999999,
+      "significant_gain_over_floor": 0.999089
+    },
+    {
+      "disagreement": 0.3,
+      "advantage": 0,
+      "significant_gain": 0.008481,
+      "significant_gain_over_floor": 0.008467
+    },
+    {
+      "disagreement": 0.3,
+      "advantage": 0.05,
+      "significant_gain": 0.086454,
+      "significant_gain_over_floor": 0.086381
+    },
+    {
+      "disagreement": 0.3,
+      "advantage": 0.1,
+      "significant_gain": 0.378844,
+      "significant_gain_over_floor": 0.378627
+    },
+    {
+      "disagreement": 0.3,
+      "advantage": 0.15,
+      "significant_gain": 0.792146,
+      "significant_gain_over_floor": 0.791806
+    },
+    {
+      "disagreement": 0.3,
+      "advantage": 0.2,
+      "significant_gain": 0.980735,
+      "significant_gain_over_floor": 0.980509
+    },
+    {
+      "disagreement": 0.4,
+      "advantage": 0,
+      "significant_gain": 0.008836,
+      "significant_gain_over_floor": 0.008836
+    },
+    {
+      "disagreement": 0.4,
+      "advantage": 0.05,
+      "significant_gain": 0.069031,
+      "significant_gain_over_floor": 0.069031
+    },
+    {
+      "disagreement": 0.4,
+      "advantage": 0.1,
+      "significant_gain": 0.280733,
+      "significant_gain_over_floor": 0.280733
+    },
+    {
+      "disagreement": 0.4,
+      "advantage": 0.15,
+      "significant_gain": 0.637537,
+      "significant_gain_over_floor": 0.637537
+    },
+    {
+      "disagreement": 0.4,
+      "advantage": 0.2,
+      "significant_gain": 0.909487,
+      "significant_gain_over_floor": 0.909487
+    }
+  ]
+}
