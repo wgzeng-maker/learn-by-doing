@@ -10,6 +10,8 @@ I think that’s the biggest bottleneck in getting an agent to develop real expe
 
 [Engineering note · How should the model switch between latent reasoning and words?](latent-switching.md)
 
+[Training notebook · What we tested and what to try next](latent-training/README.md)
+
 ## Why I care about learning by doing
 
 I’ve spent a lot of days and nights auditing the work of AI agents and debating with them. Sometimes it takes us hours to figure out why an idea that sounded so promising in the first place probably won’t work.
