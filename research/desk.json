@@ -5,54 +5,362 @@
   "focus": "D02",
   "decisions": [
     {
-      "id": "D02", "status": "Proposed", "title": "Can the model solve it in words first?",
-      "owner": "Codex", "source": "latent-training/options.md",
+      "id": "D02",
+      "status": "Proposed",
+      "title": "Can the model solve it in words first?",
+      "owner": "Codex",
+      "source": "latent-training/options.md",
       "reason": "Both pilot models struggled. A written solution gives us a way to find out whether the model can learn the task before we ask it to solve any of it silently.",
       "next": "Compare a model that writes both possible layouts before the clue with one that answers directly. Check all four answers on fresh puzzles.",
       "revisit": "If writing helps, replace one step with a vector, a pause or nothing. If both models struggle, revisit the task and budget first."
     },
     {
-      "id": "D01", "status": "Paused", "title": "Pause the two extra lessons",
-      "owner": "Codex", "source": "latent-training/evidence.md",
+      "id": "D01",
+      "status": "Paused",
+      "title": "Pause the two extra lessons",
+      "owner": "Codex",
+      "source": "latent-training/evidence.md",
       "reason": "At 16 updates, adding two intermediate predictions corrected no mistakes. The measured effect fell short of our threshold for a larger run.",
       "next": "Keep the pilot as a reference. Avoid spending more on this version.",
       "revisit": "Reopen if a working written solution or stronger coverage gives us a specific reason to expect a different outcome."
     },
     {
-      "id": "D03", "status": "Deferred", "title": "When should the model switch modes?",
-      "owner": "Weiguo & Codex", "source": "latent-switching.md",
+      "id": "D03",
+      "status": "Deferred",
+      "title": "When should the model switch modes?",
+      "owner": "Weiguo & Codex",
+      "source": "latent-switching.md",
       "reason": "Weiguo prefers D, finishing one more step before each switch. All four designs remain open. The pilot used a fixed schedule.",
       "next": "Hold the mode markers fixed while testing the first silent step.",
       "revisit": "Compare switching rules once silent feedback earns its place against a pause or removing the step."
     },
     {
-      "id": "D04", "status": "Deferred", "title": "Can several solutions teach one silent step?",
-      "owner": "Weiguo", "source": "latent-training/options.md",
+      "id": "D04",
+      "status": "Deferred",
+      "title": "Can several solutions teach one silent step?",
+      "owner": "Weiguo",
+      "source": "latent-training/options.md",
       "reason": "Weiguo proposed combining several verified solution paths. We still need to check novelty and determine which states are comparable.",
       "next": "Price a single written teacher first. Compare diverse paths with repeating one path at matched teacher cost.",
       "revisit": "Revisit when one verified teacher can solve fresh examples."
     }
   ],
   "work": [
-    {"id":"W01","decision":"D02","state":"Planned","owner":"Codex","title":"Define a passing written solution","area":"Research","needs":[],"source":"latent-training/options.md","action":"Require both feasible layouts before revealing either clue. Check the student’s own output with a solver. Record what would defeat the hypothesis."},
-    {"id":"W02","decision":"D02","state":"Planned","owner":"Sol · Data","title":"Check answer leakage and data splits","area":"Data","needs":["W01"],"source":"latent-training/data.md","action":"Verify demonstrations use only the early rules. Group edits, mirrored puzzles and all continuations together before drawing fresh development families."},
-    {"id":"W03","decision":"D02","state":"Planned","owner":"Sol · Evaluation","title":"Size the comparison and cap its cost","area":"Evaluation","needs":["W01"],"source":"latent-training/evaluation.md","action":"Set the minimum useful gain in complete families. Estimate uncertainty, training time and evaluation cost. Record the CPU estimate and any measured GPU alternative."},
-    {"id":"W04","decision":"D02","state":"Planned","owner":"Codex","title":"Review the experiment before training","area":"Engineering","needs":["W02","W03"],"source":"latent-training/handoff.md","action":"Fix the two training arms, budget, actual learning rates and stop rule. Ask a separate reviewer to find the strongest confound. Record the decision before a run."},
-    {"id":"W05","decision":"D01","state":"Reviewed","owner":"Sol · Data","title":"Audit the supervision each output receives","area":"Data","needs":[],"source":"latent-training/data.md","action":"The median relationship output saw only five to seven labeled families per run. More targets per puzzle did not guarantee enough practice."},
-    {"id":"W06","decision":"D01","state":"Reviewed","owner":"Sol · Architecture","title":"Trace possible routes around the silent steps","area":"Architecture","needs":[],"source":"latent-training/feedback.md","action":"The model can read earlier rules from attention. A correct answer alone cannot establish that the model used a particular vector."},
-    {"id":"W07","decision":"D01","state":"Reviewed","owner":"Sol · Optimization","title":"Check clipping, decay and warmup","area":"Optimization","needs":[],"source":"latent-training/optimizer.md","action":"Model gradients exceeded the cap on 512 of 512 updates. This observation cannot tell us whether clipping hurt learning."},
-    {"id":"W08","decision":"D02","state":"Reviewed","owner":"Sol · Data","title":"Compare curriculum reset schedules","area":"Schedule","needs":[],"source":"latent-training/schedule.md","action":"The published Coconut description and a released configuration differ on reset frequency. Specify exactly when optimizer history is cleared."},
-    {"id":"W09","decision":"D01","state":"Reviewed","owner":"Sol · Architecture","title":"Check what the pilot actually compared","area":"Evaluation","needs":[],"source":"latent-training/evaluation.md","action":"Both main arms already used silent inputs. This pilot cannot tell us whether silent reasoning beats written reasoning."},
-    {"id":"W10","decision":"D02","state":"Reviewed","owner":"Sol · Data","title":"Review the multi-agent workflow","area":"Research management","needs":[],"source":"research/delegation.md","action":"Reviewers flagged decision drift, settings that can change during a run and repeated evaluation examples. The work log records model choices and review outcomes."}
+    {
+      "id": "W01",
+      "decision": "D02",
+      "state": "Planned",
+      "owner": "Codex",
+      "title": "Define a passing written solution",
+      "area": "Research",
+      "needs": [],
+      "source": "latent-training/options.md",
+      "action": "Require both feasible layouts before revealing either clue. Check the student’s own output with a solver. Record what would defeat the hypothesis."
+    },
+    {
+      "id": "W02",
+      "decision": "D02",
+      "state": "Planned",
+      "owner": "Data specialist",
+      "title": "Check answer leakage and data splits",
+      "area": "Data",
+      "needs": [
+        "W01"
+      ],
+      "source": "latent-training/data.md",
+      "action": "Verify demonstrations use only the early rules. Group edits, mirrored puzzles and all continuations together before drawing fresh development families."
+    },
+    {
+      "id": "W03",
+      "decision": "D02",
+      "state": "Planned",
+      "owner": "Evaluation specialist",
+      "title": "Size the comparison and cap its cost",
+      "area": "Evaluation",
+      "needs": [
+        "W01"
+      ],
+      "source": "latent-training/evaluation.md",
+      "action": "Set the minimum useful gain in complete families. Estimate uncertainty, training time and evaluation cost. Record the CPU estimate and any measured GPU alternative."
+    },
+    {
+      "id": "W04",
+      "decision": "D02",
+      "state": "Planned",
+      "owner": "Codex",
+      "title": "Review the experiment before training",
+      "area": "Engineering",
+      "needs": [
+        "W02",
+        "W03"
+      ],
+      "source": "latent-training/handoff.md",
+      "action": "Fix the two training arms, budget, actual learning rates and stop rule. Ask a separate reviewer to find the strongest confound. Record the decision before a run."
+    },
+    {
+      "id": "W05",
+      "decision": "D01",
+      "state": "Reviewed",
+      "owner": "Data specialist",
+      "title": "Audit the supervision each output receives",
+      "area": "Data",
+      "needs": [],
+      "source": "latent-training/data.md",
+      "action": "The median relationship output saw only five to seven labeled families per run. More targets per puzzle did not guarantee enough practice."
+    },
+    {
+      "id": "W06",
+      "decision": "D01",
+      "state": "Reviewed",
+      "owner": "Architecture specialist",
+      "title": "Trace possible routes around the silent steps",
+      "area": "Architecture",
+      "needs": [],
+      "source": "latent-training/feedback.md",
+      "action": "The model can read earlier rules from attention. A correct answer alone cannot establish that the model used a particular vector."
+    },
+    {
+      "id": "W07",
+      "decision": "D01",
+      "state": "Reviewed",
+      "owner": "Optimization specialist",
+      "title": "Check clipping, decay and warmup",
+      "area": "Optimization",
+      "needs": [],
+      "source": "latent-training/optimizer.md",
+      "action": "Model gradients exceeded the cap on 512 of 512 updates. This observation cannot tell us whether clipping hurt learning."
+    },
+    {
+      "id": "W08",
+      "decision": "D02",
+      "state": "Reviewed",
+      "owner": "Data specialist",
+      "title": "Compare curriculum reset schedules",
+      "area": "Schedule",
+      "needs": [],
+      "source": "latent-training/schedule.md",
+      "action": "The published Coconut description and a released configuration differ on reset frequency. Specify exactly when optimizer history is cleared."
+    },
+    {
+      "id": "W09",
+      "decision": "D01",
+      "state": "Reviewed",
+      "owner": "Architecture specialist",
+      "title": "Check what the pilot actually compared",
+      "area": "Evaluation",
+      "needs": [],
+      "source": "latent-training/evaluation.md",
+      "action": "Both main arms already used silent inputs. This pilot cannot tell us whether silent reasoning beats written reasoning."
+    },
+    {
+      "id": "W10",
+      "decision": "D02",
+      "state": "Reviewed",
+      "owner": "Data specialist",
+      "title": "Review the multi-agent workflow",
+      "area": "Research management",
+      "needs": [],
+      "source": "research/delegation.md",
+      "action": "Reviewers flagged decision drift, settings that can change during a run and repeated evaluation examples. The work log records model choices and review outcomes."
+    },
+    {
+      "id": "W11",
+      "decision": "D02",
+      "state": "Reviewed",
+      "owner": "Optimization specialist",
+      "title": "Recheck the pilot and challenge the comparison",
+      "area": "Peer review",
+      "needs": [
+        "W07"
+      ],
+      "source": "latent-training/evidence.md",
+      "action": "The reviewer reproduced the pilot scores and flagged two controls. Codex clarified how losses reached the model and added pause and deletion comparisons to the proposal."
+    },
+    {
+      "id": "W12",
+      "decision": "D02",
+      "state": "Active",
+      "owner": "Review specialist",
+      "title": "Check the handoff from GitHub to the desk",
+      "area": "Research management",
+      "needs": [
+        "W10"
+      ],
+      "source": "research/delegation.md",
+      "action": "Check how a new specialist takes over the next proposed comparison and which fields can still be misread."
+    }
   ],
   "experiments": [
-    {"id":"E02","decision":"D01","title":"Two silent steps","status":"Inconclusive","scope":"8 paired runs · 32 shared puzzle families","cost":"6.36 summed CPU run hours","source":"latent-training/evidence.md","question":"Do extra lessons about locations and pairings improve answers?","result":"Four predictions changed. None corrected a mistake. Neither method solved a complete family.","estimate":"0.000155 nats","interval":"−0.000532 to +0.000948 nats","test":"Paired 95% bootstrap interval. Two-sided sign test p = 0.727. The 1,024 predictions cover 128 distinct questions.","limit":"The comparison isolates the extra lessons at 16 updates. Both models used silent feedback.","seeds":[73,84,95,106,117,128,139,150],"gains":[0.00168669,-0.00007190,-0.00024389,-0.00072140,-0.00129214,0.00162198,-0.00007273,0.00032958]},
-    {"id":"E01","title":"Six corridors","status":"Inconclusive","scope":"12 matched simulated courses","cost":"Compute time unrecorded","source":"experiment.md","question":"Can a robot fix one skill without harming five others?","result":"On the changed route, speed error averaged 8.33 mm/s with the full system and 9.01 with the simpler controller.","estimate":"−0.68 mm/s","interval":"−2.09 to +0.72 mm/s","test":"Paired 95% interval across courses. The difference in damage to other skills also included zero.","limit":"The supplied speed correction made learning easier. We could not confidently rank the two controllers."}
+    {
+      "id": "E02",
+      "decision": "D01",
+      "title": "Two silent steps",
+      "status": "Inconclusive",
+      "scope": "8 paired runs · 32 shared puzzle families",
+      "cost": "6.36 summed CPU run hours",
+      "source": "latent-training/evidence.md",
+      "question": "Do extra lessons about locations and pairings improve answers?",
+      "result": "Four predictions changed. None corrected a mistake. Neither method solved a complete family.",
+      "estimate": "0.000155 nats",
+      "interval": "−0.000532 to +0.000948 nats",
+      "test": "Paired 95% bootstrap interval. Two-sided sign test p = 0.727. The 1,024 predictions cover 128 distinct questions.",
+      "limit": "The comparison isolates the extra lessons at 16 updates. Both models used silent feedback.",
+      "seeds": [
+        73,
+        84,
+        95,
+        106,
+        117,
+        128,
+        139,
+        150
+      ],
+      "gains": [
+        0.00168669,
+        -7.19e-05,
+        -0.00024389,
+        -0.0007214,
+        -0.00129214,
+        0.00162198,
+        -7.273e-05,
+        0.00032958
+      ]
+    },
+    {
+      "id": "E01",
+      "title": "Six corridors",
+      "status": "Inconclusive",
+      "scope": "12 matched simulated courses",
+      "cost": "Compute time unrecorded",
+      "source": "experiment.md",
+      "question": "Can a robot fix one skill without harming five others?",
+      "result": "On the changed route, speed error averaged 8.33 mm/s with the full system and 9.01 with the simpler controller.",
+      "estimate": "−0.68 mm/s",
+      "interval": "−2.09 to +0.72 mm/s",
+      "test": "Paired 95% interval across courses. The difference in damage to other skills also included zero.",
+      "limit": "The supplied speed correction made learning easier. We could not confidently rank the two controllers."
+    }
   ],
-  "reading":[
-    {"title":"Coconut","area":"Training schedule","url":"https://arxiv.org/abs/2412.06769","source":"latent-training/schedule.md","why":"Gradually replace written steps. Check whether the curriculum itself explains gains before crediting continuous feedback."},
-    {"title":"CODI","area":"Supervision","url":"https://arxiv.org/abs/2502.21074","source":"latent-training/options.md","why":"Match internal states to a written solution. First verify that the written path can do the work."},
-    {"title":"LoRA+","area":"Optimizer","url":"https://proceedings.mlr.press/v235/hayou24a.html","source":"latent-training/optimizer.md","why":"Separate learning rates for the two adapter factors may matter. We have yet to test that change here."},
-    {"title":"Coconut training loop","area":"Implementation","url":"https://github.com/facebookresearch/coconut/blob/27273cb8cca4bb763c041a63b036d0c3b7cbbb48/run.py#L242-L319","source":"latent-training/schedule.md","why":"Check the exact optimizer reset cadence against the paper. A released configuration need not reproduce the published run."}
+  "reading": [
+    {
+      "title": "Coconut",
+      "area": "Training schedule",
+      "url": "https://arxiv.org/abs/2412.06769",
+      "source": "latent-training/schedule.md",
+      "why": "Gradually replace written steps. Check whether the curriculum itself explains gains before crediting continuous feedback."
+    },
+    {
+      "title": "CODI",
+      "area": "Supervision",
+      "url": "https://arxiv.org/abs/2502.21074",
+      "source": "latent-training/options.md",
+      "why": "Match internal states to a written solution. First verify that the written path can do the work."
+    },
+    {
+      "title": "LoRA+",
+      "area": "Optimizer",
+      "url": "https://proceedings.mlr.press/v235/hayou24a.html",
+      "source": "latent-training/optimizer.md",
+      "why": "Separate learning rates for the two adapter factors may matter. We have yet to test that change here."
+    },
+    {
+      "title": "Coconut training loop",
+      "area": "Implementation",
+      "url": "https://github.com/facebookresearch/coconut/blob/27273cb8cca4bb763c041a63b036d0c3b7cbbb48/run.py#L242-L319",
+      "source": "latent-training/schedule.md",
+      "why": "Check the exact optimizer reset cadence against the paper. A released configuration need not reproduce the published run."
+    }
+  ],
+  "routing": {
+    "flagship": {
+      "model": "Astra 6.3",
+      "use": "Challenging or especially promising work, including reviews that could change the research direction."
+    },
+    "standard": {
+      "model": "Sol 6.2",
+      "use": "Bounded engineering, early exploration and routine checks with clear acceptance tests."
+    }
+  },
+  "handoffs": [
+    {
+      "task": "W05",
+      "agent": "Data",
+      "model": "Sol 6.2",
+      "basis": "Retrospective",
+      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
+      "budget": "No training. Agent cost unrecorded.",
+      "reviewer": "Codex",
+      "outcome": "The median relationship output saw only five to seven labeled families per run. More targets per puzzle did not guarantee enough practice."
+    },
+    {
+      "task": "W06",
+      "agent": "Architecture",
+      "model": "Sol 6.2",
+      "basis": "Retrospective",
+      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
+      "budget": "No training. Agent cost unrecorded.",
+      "reviewer": "Codex",
+      "outcome": "The model can read earlier rules from attention. A correct answer alone cannot establish that the model used a particular vector."
+    },
+    {
+      "task": "W07",
+      "agent": "Optimization",
+      "model": "Sol 6.2",
+      "basis": "Retrospective",
+      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
+      "budget": "No training. Agent cost unrecorded.",
+      "reviewer": "Codex",
+      "outcome": "Model gradients exceeded the cap on 512 of 512 updates. This observation cannot tell us whether clipping hurt learning."
+    },
+    {
+      "task": "W08",
+      "agent": "Data",
+      "model": "Sol 6.2",
+      "basis": "Retrospective",
+      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
+      "budget": "No training. Agent cost unrecorded.",
+      "reviewer": "Codex",
+      "outcome": "The published Coconut description and a released configuration differ on reset frequency. Specify exactly when optimizer history is cleared."
+    },
+    {
+      "task": "W09",
+      "agent": "Architecture",
+      "model": "Sol 6.2",
+      "basis": "Retrospective",
+      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
+      "budget": "No training. Agent cost unrecorded.",
+      "reviewer": "Codex",
+      "outcome": "Both main arms already used silent inputs. This pilot cannot tell us whether silent reasoning beats written reasoning."
+    },
+    {
+      "task": "W10",
+      "agent": "Data",
+      "model": "Sol 6.2",
+      "basis": "Retrospective",
+      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
+      "budget": "No training. Agent cost unrecorded.",
+      "reviewer": "Codex",
+      "outcome": "Reviewers flagged decision drift, settings that can change during a run and repeated evaluation examples. The work log records model choices and review outcomes."
+    },
+    {
+      "task": "W11",
+      "agent": "Optimization",
+      "model": "Sol 6.2",
+      "basis": "Retrospective",
+      "reason": "Weiguo selected Sol for the component audit. This work predates the routing policy.",
+      "budget": "No training. Agent cost unrecorded.",
+      "reviewer": "Codex",
+      "outcome": "The reviewer reproduced the pilot scores and flagged two controls. Codex clarified how losses reached the model and added pause and deletion comparisons to the proposal."
+    },
+    {
+      "task": "W12",
+      "agent": "Review",
+      "model": "Sol 6.2",
+      "basis": "Standard",
+      "reason": "Bounded record check with a clear answer in GitHub. No change to the research design.",
+      "budget": "One read-only review, no training or paid compute.",
+      "started": "2026-12-31",
+      "reviewer": "Codex"
+    }
   ]
 }
