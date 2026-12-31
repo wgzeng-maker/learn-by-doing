@@ -276,6 +276,36 @@
   ],
   "experiments": [
     {
+      "id": "E04",
+      "decision": "D05",
+      "title": "Finish the equation",
+      "status": "Below threshold",
+      "scope": "100 fresh questions · 50 additions and 50 subtractions",
+      "cost": "18.9 minutes of shared CPU wall time for the four conditions",
+      "source": "latent-training/platform/equation-results.md",
+      "question": "Can the teacher finish a supplied equation and follow a change of operator?",
+      "result": "The teacher rose from 31 to 83 correct with the expression supplied. It got both versions right on 44 questions, below the required 70.",
+      "estimate": "+52 percentage points",
+      "interval": "+42 to +62 percentage points",
+      "test": "Paired 95% bootstrap interval stratified by operation. Exact paired p = 6.1 × 10⁻¹⁵ for supplying the expression versus earlier lines only.",
+      "limit": "The changed operator conflicts with the story. Only the expression test improved significantly. No student was trained."
+    },
+    {
+      "id": "E03",
+      "decision": "D05",
+      "title": "What did the teacher see?",
+      "status": "Higher loss",
+      "scope": "100 training candidates set aside for teacher diagnostics",
+      "cost": "10.5 minutes of shared CPU wall time for the planned three conditions",
+      "source": "latent-training/platform/teacher-results.md",
+      "question": "Does supplying all but the last solution line help the model predict the final number?",
+      "result": "The correct answer received lower probability on average. The teacher often gave an intermediate number when asked to finish.",
+      "estimate": "+0.592 nats of loss per numeric token",
+      "interval": "+0.292 to +0.892 nats",
+      "test": "Paired 95% bootstrap interval. Two-sided sign-flip p = 0.00023. Higher loss is worse.",
+      "limit": "A frozen model with a supplied answer prefix. The format and the earlier solution steps can both affect the result."
+    },
+    {
       "id": "E02",
       "decision": "D01",
       "title": "Two silent steps",
@@ -587,14 +617,14 @@
   ],
   "briefing": {
     "decision": "D05",
-    "revision": 1,
+    "revision": 2,
     "attention": "None",
-    "change": "Both earlier pilot variants struggled. We are checking an existing math reasoner first.",
-    "impact": "A usable pretrained model could save us the cost of training a teacher.",
-    "recommendation": "Check a small Qwen model and GSM8K before choosing a training method.",
-    "checkpoint": "Paired accuracy, compatibility with both methods and a cost estimate.",
-    "ask": "No decision needed during the feasibility check.",
-    "evidence": "E02",
+    "change": "Two silent steps passed the gradient checks. Our proposed teacher failed a separate test of following the final operation.",
+    "impact": "A student might imitate an incomplete calculation or spend its initial effort on the answer format.",
+    "recommendation": "Keep the two-step curriculum as the first candidate. Hold the current teacher out of training.",
+    "checkpoint": "Finish the paired Qwen screen and estimate the cost of the controlled training comparison.",
+    "ask": "No decision needed while the screen runs.",
+    "evidence": "E04",
     "options": [
       {
         "title": "Challenge the comparison",

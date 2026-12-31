@@ -27,6 +27,6 @@ On 76 questions the last retained line has an integer calculator result whose fi
 
 For the intermediate number there were 35 gains and zero losses, two-sided paired exact p = 5.82 × 10⁻¹¹. The strong association in this selected subset supports the concern about incomplete calculations. It cannot distinguish copying from a misunderstanding of what comes next. Both paired tests are exploratory, unadjusted and use the same data that motivated the follow-up.
 
-These are **teacher inputs**. The model has been given parts of a correct solution. These counts cannot be interpreted as open-ended math accuracy, or as evidence of learning. [Next check](equation-plan.md) asks what happens when we preserve the operation but withhold its result.
+These are **teacher inputs**. The model has been given parts of a correct solution. These counts cannot be interpreted as open-ended math accuracy, or as evidence of learning. [The next check](equation-results.md) asks what happens when we preserve the operation but withhold its result.
 
 [Follow-up design](format-plan.md) · [Code](format_check.py) · [Per-question outcomes](formats.json) · [Teacher results](teacher-results.md)

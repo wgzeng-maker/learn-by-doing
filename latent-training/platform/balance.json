@@ -1,0 +1,573 @@
+{
+  "seed": 702,
+  "slots": 2,
+  "threads": 2,
+  "rows": [
+    {
+      "index": 587,
+      "prefix_tokens": 6,
+      "answer_tokens": 2,
+      "losses": {
+        "prefix": 3.8329896926879883,
+        "number": 0.7175086140632629,
+        "eos": 1.766379952430725,
+        "full": 6.316878318786621,
+        "masked": 7.451665878295898,
+        "match": 0.152616485953331
+      },
+      "metrics": {
+        "adapters": {
+          "l2": {
+            "prefix": 47.57353210449219,
+            "number": 1.4754905700683594,
+            "eos": 13.305290222167969,
+            "full": 45.67302703857422,
+            "masked": 39.397430419921875,
+            "match": 1.303576946258545
+          },
+          "sum_error": 6.134905788628049e-06,
+          "prefix_vs_tail": 3.6225919417323227,
+          "prefix_tail_cosine": -0.2798432473242118,
+          "all_vs_masked_cosine": -0.003955788456550938,
+          "match_vs_masked": 0.03308786721276555,
+          "match20_vs_masked": 0.6617573442553109,
+          "match_masked_cosine": 0.10832706507387488,
+          "combined20_vs_masked_cosine": 0.8522348330470514,
+          "masked_cache_error": 4.9046150018495874e-05,
+          "match_cache_error": 5.721805151118231e-05
+        },
+        "projector": {
+          "l2": {
+            "prefix": 479.1953125,
+            "number": 9.74719524383545,
+            "eos": 100.25162506103516,
+            "full": 432.1047668457031,
+            "masked": 297.69061279296875,
+            "match": 7.973540782928467
+          },
+          "sum_error": 3.7311835970441512e-06,
+          "prefix_vs_tail": 4.829118013102392,
+          "prefix_tail_cosine": -0.554714533623883,
+          "all_vs_masked_cosine": -0.3855144152100813,
+          "match_vs_masked": 0.026784656419360217,
+          "match20_vs_masked": 0.5356931283872043,
+          "match_masked_cosine": -0.2655527201737894,
+          "combined20_vs_masked_cosine": 0.8566977642223581,
+          "masked_cache_error": 5.944690160257084e-05,
+          "match_cache_error": 7.64061758409753e-05
+        }
+      },
+      "passed": true,
+      "seconds": 54.496
+    },
+    {
+      "index": 5453,
+      "prefix_tokens": 6,
+      "answer_tokens": 3,
+      "losses": {
+        "prefix": 3.52246356010437,
+        "number": 0.9375637173652649,
+        "eos": 1.6186037063598633,
+        "full": 6.078631401062012,
+        "masked": 6.390418529510498,
+        "match": 0.11397998780012131
+      },
+      "metrics": {
+        "adapters": {
+          "l2": {
+            "prefix": 42.77834701538086,
+            "number": 2.1403238773345947,
+            "eos": 6.283120155334473,
+            "full": 43.69459915161133,
+            "masked": 17.33452606201172,
+            "match": 0.22857965528964996
+          },
+          "sum_error": 4.363373945229558e-06,
+          "prefix_vs_tail": 6.169514683326905,
+          "prefix_tail_cosine": 0.052495782632307336,
+          "all_vs_masked_cosine": 0.21008268106461941,
+          "match_vs_masked": 0.013186380433589003,
+          "match20_vs_masked": 0.2637276086717801,
+          "match_masked_cosine": -0.16655877105880632,
+          "combined20_vs_masked_cosine": 0.9649436802282318,
+          "masked_cache_error": 0.00011748559633642035,
+          "match_cache_error": 3.0229330096655378e-05
+        },
+        "projector": {
+          "l2": {
+            "prefix": 330.92633056640625,
+            "number": 6.653943061828613,
+            "eos": 40.7824821472168,
+            "full": 336.3534240722656,
+            "masked": 108.07638549804688,
+            "match": 1.1915024518966675
+          },
+          "sum_error": 3.731302379854931e-06,
+          "prefix_vs_tail": 7.654805751378565,
+          "prefix_tail_cosine": 0.06119275128521149,
+          "all_vs_masked_cosine": 0.18873388837794705,
+          "match_vs_masked": 0.011024632683688335,
+          "match20_vs_masked": 0.2204926536737667,
+          "match_masked_cosine": 0.004033163510212121,
+          "combined20_vs_masked_cosine": 0.9765838793960623,
+          "masked_cache_error": 0.00012021376066405774,
+          "match_cache_error": 3.6636223061200844e-05
+        }
+      },
+      "passed": true,
+      "seconds": 45.126
+    },
+    {
+      "index": 6910,
+      "prefix_tokens": 6,
+      "answer_tokens": 3,
+      "losses": {
+        "prefix": 3.567824602127075,
+        "number": 0.3246636986732483,
+        "eos": 1.5358198881149292,
+        "full": 5.428308486938477,
+        "masked": 4.651208877563477,
+        "match": 0.12804758548736572
+      },
+      "metrics": {
+        "adapters": {
+          "l2": {
+            "prefix": 30.680273056030273,
+            "number": 2.3024332523345947,
+            "eos": 6.367753028869629,
+            "full": 29.1763973236084,
+            "masked": 17.71648406982422,
+            "match": 0.4851101040840149
+          },
+          "sum_error": 4.803624246293994e-06,
+          "prefix_vs_tail": 4.329344632573723,
+          "prefix_tail_cosine": -0.3225008628907736,
+          "all_vs_masked_cosine": -0.09623394486600406,
+          "match_vs_masked": 0.027381849704043906,
+          "match20_vs_masked": 0.5476369940808782,
+          "match_masked_cosine": -0.473765658498725,
+          "combined20_vs_masked_cosine": 0.8379652928341325,
+          "masked_cache_error": 3.121159948248557e-05,
+          "match_cache_error": 2.0153875690250244e-05
+        },
+        "projector": {
+          "l2": {
+            "prefix": 291.67218017578125,
+            "number": 15.235215187072754,
+            "eos": 40.66651916503906,
+            "full": 276.85223388671875,
+            "masked": 117.54735565185547,
+            "match": 3.190080165863037
+          },
+          "sum_error": 4.103760674004514e-06,
+          "prefix_vs_tail": 6.203304362175736,
+          "prefix_tail_cosine": -0.38781458668361046,
+          "all_vs_masked_cosine": -0.23874377105087552,
+          "match_vs_masked": 0.027138680816531684,
+          "match20_vs_masked": 0.5427736163306337,
+          "match_masked_cosine": -0.5738051351417219,
+          "combined20_vs_masked_cosine": 0.8401225972955968,
+          "masked_cache_error": 4.125572523156751e-05,
+          "match_cache_error": 2.369739674793973e-05
+        }
+      },
+      "passed": true,
+      "seconds": 29.17
+    },
+    {
+      "index": 820,
+      "prefix_tokens": 6,
+      "answer_tokens": 2,
+      "losses": {
+        "prefix": 4.122373104095459,
+        "number": 0.4049857556819916,
+        "eos": 1.7756208181381226,
+        "full": 6.302978992462158,
+        "masked": 6.541819095611572,
+        "match": 0.10786599665880203
+      },
+      "metrics": {
+        "adapters": {
+          "l2": {
+            "prefix": 64.2397232055664,
+            "number": 1.279581904411316,
+            "eos": 8.65378189086914,
+            "full": 67.83155822753906,
+            "masked": 26.811325073242188,
+            "match": 0.24655242264270782
+          },
+          "sum_error": 4.872474274293083e-06,
+          "prefix_vs_tail": 7.18795432762233,
+          "prefix_tail_cosine": 0.34356130527797174,
+          "all_vs_masked_cosine": 0.45712351161626597,
+          "match_vs_masked": 0.009195831312670487,
+          "match20_vs_masked": 0.18391662625340974,
+          "match_masked_cosine": 0.13101016637876378,
+          "combined20_vs_masked_cosine": 0.9845177788742839,
+          "masked_cache_error": 0.00015059345568468893,
+          "match_cache_error": 8.079558542442889e-05
+        },
+        "projector": {
+          "l2": {
+            "prefix": 527.93603515625,
+            "number": 5.061015605926514,
+            "eos": 59.673004150390625,
+            "full": 562.5958862304688,
+            "masked": 187.16598510742188,
+            "match": 1.5754284858703613
+          },
+          "sum_error": 4.109093198944143e-06,
+          "prefix_vs_tail": 8.462026305206752,
+          "prefix_tail_cosine": 0.5147749595404492,
+          "all_vs_masked_cosine": 0.5939498181590463,
+          "match_vs_masked": 0.008417279907811034,
+          "match20_vs_masked": 0.1683455981562207,
+          "match_masked_cosine": 0.17098469852598058,
+          "combined20_vs_masked_cosine": 0.9872507588856527,
+          "masked_cache_error": 0.00015014492464226082,
+          "match_cache_error": 8.70241392856474e-05
+        }
+      },
+      "passed": true,
+      "seconds": 36.498
+    },
+    {
+      "index": 2991,
+      "prefix_tokens": 6,
+      "answer_tokens": 2,
+      "losses": {
+        "prefix": 4.320248603820801,
+        "number": 0.7530847191810608,
+        "eos": 1.2013264894485474,
+        "full": 6.274660110473633,
+        "masked": 5.86323356628418,
+        "match": 0.1366698145866394
+      },
+      "metrics": {
+        "adapters": {
+          "l2": {
+            "prefix": 41.404640197753906,
+            "number": 3.8843281269073486,
+            "eos": 13.445584297180176,
+            "full": 47.42241287231445,
+            "masked": 44.564056396484375,
+            "match": 0.3036121129989624
+          },
+          "sum_error": 3.0634479109016896e-06,
+          "prefix_vs_tail": 2.787314253305978,
+          "prefix_tail_cosine": 0.25516095053812393,
+          "all_vs_masked_cosine": 0.536023976178233,
+          "match_vs_masked": 0.006812937096608515,
+          "match20_vs_masked": 0.1362587419321703,
+          "match_masked_cosine": -0.06174776093551909,
+          "combined20_vs_masked_cosine": 0.9907250817005526,
+          "masked_cache_error": 5.638764311432529e-05,
+          "match_cache_error": 4.6053977541213525e-05
+        },
+        "projector": {
+          "l2": {
+            "prefix": 388.69976806640625,
+            "number": 27.90374183654785,
+            "eos": 117.69950866699219,
+            "full": 460.7217712402344,
+            "masked": 366.5031433105469,
+            "match": 2.316178560256958
+          },
+          "sum_error": 2.38080066443391e-06,
+          "prefix_vs_tail": 3.1816934857152566,
+          "prefix_tail_cosine": 0.4870040248581561,
+          "all_vs_masked_cosine": 0.6760370014418553,
+          "match_vs_masked": 0.006319669019303348,
+          "match20_vs_masked": 0.12639338038606696,
+          "match_masked_cosine": -0.05722841635626219,
+          "combined20_vs_masked_cosine": 0.9920183681415722,
+          "masked_cache_error": 4.665615149507858e-05,
+          "match_cache_error": 5.0254249055402024e-05
+        }
+      },
+      "passed": true,
+      "seconds": 23.699
+    },
+    {
+      "index": 4705,
+      "prefix_tokens": 6,
+      "answer_tokens": 2,
+      "losses": {
+        "prefix": 3.822707176208496,
+        "number": 0.21309636533260345,
+        "eos": 1.6503387689590454,
+        "full": 5.686142921447754,
+        "masked": 5.590305328369141,
+        "match": 0.1306382566690445
+      },
+      "metrics": {
+        "adapters": {
+          "l2": {
+            "prefix": 61.444087982177734,
+            "number": 1.1590787172317505,
+            "eos": 8.136825561523438,
+            "full": 62.639892578125,
+            "masked": 24.91037368774414,
+            "match": 0.18575730919837952
+          },
+          "sum_error": 2.890810287568421e-06,
+          "prefix_vs_tail": 7.399831763524384,
+          "prefix_tail_cosine": 0.0778424974878527,
+          "all_vs_masked_cosine": 0.20891475563378767,
+          "match_vs_masked": 0.0074570261982770565,
+          "match20_vs_masked": 0.14914052396554114,
+          "match_masked_cosine": 0.2953526105715312,
+          "combined20_vs_masked_cosine": 0.9908152500634895,
+          "masked_cache_error": 6.37338279214579e-05,
+          "match_cache_error": 3.223742094205317e-05
+        },
+        "projector": {
+          "l2": {
+            "prefix": 500.7314453125,
+            "number": 10.331238746643066,
+            "eos": 49.09298324584961,
+            "full": 515.52099609375,
+            "masked": 147.77980041503906,
+            "match": 1.0196541547775269
+          },
+          "sum_error": 2.3400098387466883e-06,
+          "prefix_vs_tail": 10.165023512625574,
+          "prefix_tail_cosine": 0.2554932856185783,
+          "all_vs_masked_cosine": 0.34371647267026373,
+          "match_vs_masked": 0.006899820895100898,
+          "match20_vs_masked": 0.13799641790201794,
+          "match_masked_cosine": 0.2843297338836899,
+          "combined20_vs_masked_cosine": 0.9919940592292085,
+          "masked_cache_error": 9.165285444977768e-05,
+          "match_cache_error": 5.193943057340125e-05
+        }
+      },
+      "passed": true,
+      "seconds": 29.581
+    },
+    {
+      "index": 5078,
+      "prefix_tokens": 6,
+      "answer_tokens": 1,
+      "losses": {
+        "prefix": 4.488130569458008,
+        "number": 0.45828598737716675,
+        "eos": 1.6044824123382568,
+        "full": 6.550899505615234,
+        "masked": 8.251073837280273,
+        "match": 0.1399717628955841
+      },
+      "metrics": {
+        "adapters": {
+          "l2": {
+            "prefix": 40.10136032104492,
+            "number": 0.8735865950584412,
+            "eos": 10.57328987121582,
+            "full": 38.41475296020508,
+            "masked": 41.8221321105957,
+            "match": 0.24374811351299286
+          },
+          "sum_error": 3.6200090782063323e-06,
+          "prefix_vs_tail": 3.8354227830329846,
+          "prefix_tail_cosine": -0.2882819872506748,
+          "all_vs_masked_cosine": -0.028765478458370325,
+          "match_vs_masked": 0.005828208683106304,
+          "match20_vs_masked": 0.11656417366212608,
+          "match_masked_cosine": 0.1965139844177522,
+          "combined20_vs_masked_cosine": 0.993815670686439,
+          "masked_cache_error": 0.0001476612362459474,
+          "match_cache_error": 4.88425117618607e-05
+        },
+        "projector": {
+          "l2": {
+            "prefix": 306.05181884765625,
+            "number": 5.51967716217041,
+            "eos": 76.70399475097656,
+            "full": 281.0205383300781,
+            "masked": 303.7744445800781,
+            "match": 0.977055549621582
+          },
+          "sum_error": 4.918446788086702e-06,
+          "prefix_vs_tail": 4.029987295664231,
+          "prefix_tail_cosine": -0.4402018123632952,
+          "all_vs_masked_cosine": -0.2091687406465056,
+          "match_vs_masked": 0.003216384943019853,
+          "match20_vs_masked": 0.06432769886039706,
+          "match_masked_cosine": -0.06016158809255004,
+          "combined20_vs_masked_cosine": 0.9979289685850717,
+          "masked_cache_error": 0.00015961982224485175,
+          "match_cache_error": 8.797296676479961e-05
+        }
+      },
+      "passed": true,
+      "seconds": 45.213
+    },
+    {
+      "index": 6641,
+      "prefix_tokens": 6,
+      "answer_tokens": 1,
+      "losses": {
+        "prefix": 3.3689489364624023,
+        "number": 0.3403730094432831,
+        "eos": 1.897619366645813,
+        "full": 5.606941223144531,
+        "masked": 8.951969146728516,
+        "match": 0.11127307265996933
+      },
+      "metrics": {
+        "adapters": {
+          "l2": {
+            "prefix": 40.46820831298828,
+            "number": 0.8194980621337891,
+            "eos": 7.494156360626221,
+            "full": 45.73147964477539,
+            "masked": 28.74885368347168,
+            "match": 0.20758378505706787
+          },
+          "sum_error": 4.335951450956279e-06,
+          "prefix_vs_tail": 5.630579063116263,
+          "prefix_tail_cosine": 0.6911243740537747,
+          "all_vs_masked_cosine": 0.7687440577033737,
+          "match_vs_masked": 0.007220593465833114,
+          "match20_vs_masked": 0.14441186931666228,
+          "match_masked_cosine": -0.01666951613648755,
+          "combined20_vs_masked_cosine": 0.9896865688280106,
+          "masked_cache_error": 5.891321104223003e-05,
+          "match_cache_error": 2.0835889510213624e-05
+        },
+        "projector": {
+          "l2": {
+            "prefix": 370.44256591796875,
+            "number": 3.8599467277526855,
+            "eos": 58.8358154296875,
+            "full": 414.48211669921875,
+            "masked": 229.2286834716797,
+            "match": 0.8412624597549438
+          },
+          "sum_error": 3.6499710443924924e-06,
+          "prefix_vs_tail": 6.4641521192235,
+          "prefix_tail_cosine": 0.7369178460207615,
+          "all_vs_masked_cosine": 0.7968712739615718,
+          "match_vs_masked": 0.0036699702978439806,
+          "match20_vs_masked": 0.07339940595687962,
+          "match_masked_cosine": -0.07533556207198965,
+          "combined20_vs_masked_cosine": 0.9973025539322413,
+          "masked_cache_error": 6.11770928328917e-05,
+          "match_cache_error": 3.5822579227600884e-05
+        }
+      },
+      "passed": true,
+      "seconds": 57.9
+    }
+  ],
+  "batches": [
+    {
+      "indices": [
+        587,
+        5453,
+        6910,
+        820
+      ],
+      "metrics": {
+        "adapters": {
+          "l2": {
+            "prefix": 24.517045974731445,
+            "number": 0.9817118048667908,
+            "eos": 5.114434242248535,
+            "full": 25.632400512695312,
+            "masked": 15.077077865600586,
+            "match": 0.35375601053237915
+          },
+          "sum_error": 4.256313344151224e-06,
+          "prefix_vs_tail": 4.5613562004528,
+          "prefix_tail_cosine": 0.10261704522250244,
+          "all_vs_masked_cosine": 0.3095436446328542,
+          "match_vs_masked": 0.023463167974976,
+          "match20_vs_masked": 0.46926335949951997,
+          "match_masked_cosine": -0.02668680630991198,
+          "combined20_vs_masked_cosine": 0.9032586604415918,
+          "masked_cache_error": 6.0314973349606656e-05,
+          "match_cache_error": 4.802227355099363e-05
+        },
+        "projector": {
+          "l2": {
+            "prefix": 199.0411834716797,
+            "number": 5.144059658050537,
+            "eos": 33.197139739990234,
+            "full": 194.06724548339844,
+            "masked": 102.0368423461914,
+            "match": 2.36749005317688
+          },
+          "sum_error": 4.052631017698419e-06,
+          "prefix_vs_tail": 5.578338482696951,
+          "prefix_tail_cosine": -0.22732989153261962,
+          "all_vs_masked_cosine": -0.03997071894155582,
+          "match_vs_masked": 0.023202306135115792,
+          "match20_vs_masked": 0.4640461227023159,
+          "match_masked_cosine": -0.4060228753847482,
+          "combined20_vs_masked_cosine": 0.886298519762741,
+          "masked_cache_error": 8.264356856895284e-05,
+          "match_cache_error": 6.535717216531094e-05
+        }
+      },
+      "passed": true
+    },
+    {
+      "indices": [
+        2991,
+        4705,
+        5078,
+        6641
+      ],
+      "metrics": {
+        "adapters": {
+          "l2": {
+            "prefix": 25.23150062561035,
+            "number": 1.1598100662231445,
+            "eos": 6.315328121185303,
+            "full": 26.759164810180664,
+            "masked": 22.45849609375,
+            "match": 0.14491932094097137
+          },
+          "sum_error": 3.1690394688098805e-06,
+          "prefix_vs_tail": 3.7933583832872353,
+          "prefix_tail_cosine": 0.10482830111592073,
+          "all_vs_masked_cosine": 0.3492946135298639,
+          "match_vs_masked": 0.006452761589022924,
+          "match20_vs_masked": 0.12905523178045847,
+          "match_masked_cosine": -0.044927106649160026,
+          "combined20_vs_masked_cosine": 0.9916963342180978,
+          "masked_cache_error": 6.0294658708071374e-05,
+          "match_cache_error": 3.173126538441656e-05
+        },
+        "projector": {
+          "l2": {
+            "prefix": 221.4909210205078,
+            "number": 8.898248672485352,
+            "eos": 44.197166442871094,
+            "full": 239.08702087402344,
+            "masked": 153.46815490722656,
+            "match": 0.72590172290802
+          },
+          "sum_error": 3.2093931047219826e-06,
+          "prefix_vs_tail": 4.822541405737313,
+          "prefix_tail_cosine": 0.2945969774678186,
+          "all_vs_masked_cosine": 0.459081412585136,
+          "match_vs_masked": 0.004729982733856654,
+          "match20_vs_masked": 0.09459965467713309,
+          "match_masked_cosine": -0.14961382916023108,
+          "combined20_vs_masked_cosine": 0.9955293750314835,
+          "masked_cache_error": 7.633175142331922e-05,
+          "match_cache_error": 6.132056517069829e-05
+        }
+      },
+      "passed": true
+    }
+  ],
+  "parameter_counts": {
+    "adapters": 1146880,
+    "projector": 2101248
+  },
+  "seconds": 322.36,
+  "peak_rss_kib": 4865924
+}

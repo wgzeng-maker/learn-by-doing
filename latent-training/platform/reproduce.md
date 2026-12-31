@@ -64,3 +64,13 @@ python balance.py local local/balance.json
 ```
 
 The formatting check reruns the original predictions plus alternative prefixes. It checks the original first-token hits, exact completions and loss against the original teacher measurements. The precision check asks how the two float32 computations compare with one shared higher-precision calculation. The balance check uses a different initialization and new questions. The [plan](balance-plan.md) specifies how to interpret the output.
+
+## Withholding the result of the last calculation
+
+```sh
+python equation_check.py --root local --file local/equations.json
+python equation_check.py
+python verify_diagnostics.py
+```
+
+The generation sample, the 100 teacher diagnostics, the eight new gradient checks, the ten timing rows and the 100 equation cases have distinct roles. Keep them out of future efficacy testing. The alternative format check deliberately reuses the teacher examples. The equation test requires 50 eligible additions and 50 eligible subtractions from 938 candidates. The program stops if the candidate counts change. [verify_diagnostics.py](verify_diagnostics.py) independently recomputes the relevant counts, observed paired differences and gradient ratios from the result files, without a model.

@@ -41,6 +41,6 @@ The first reporting attempt treated a matrix as a vector without flattening it a
 
 ## How to use the finding
 
-Keep the uncached reference. Start any next check at two steps. Validate on fresh training rows and another initialization using the actual teacher format before making a training choice. If six steps matter later, retest their gradients in the exact precision and implementation planned for deployment.
+Keep the uncached reference. Start any next check at two steps. We repeated that check on [eight fresh rows at a second initialization](balance-results.md). Any future change to the teacher format or precision needs its own check. If six steps matter later, retest their gradients in the exact precision and implementation planned for deployment.
 
 These are Qwen adaptations, with existing think markers, the original GSM8K line breaks, rank-8 zero-output adapters on query and value projections, and one random projector initialization. The base checkpoint stayed fixed. There were no optimizer steps. [Probe code](gradient_probe.py) · [Reproduce](reproduce.md)
