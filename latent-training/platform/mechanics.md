@@ -33,6 +33,12 @@ The six-step mismatch concerns the agreement of two calculation methods. Neither
 
 With six projected inputs, the first slot's matching gradient norm was 923–3,219 times the last one's. Multiplying each projected input by the average RMS size of a vocabulary embedding (0.02895) reduced this ratio to 26–61. A smaller discrepancy does not tell us whether that change helps learning. The two-step raw and projected checks use different objectives. They cannot rank the two training methods.
 
+## Independent review of the worst case
+
+The [reviewer](review.md) flagged a limitation of the higher-precision check. We first tested row 0, while the largest sampled parameter discrepancy occurred on row 1. On row 1 the two float32 results for the student answer loss at the first projector matrix differed by 23.96%. Against one common higher-precision recomputation, the cached relative discrepancy was 18.19% and full recomputation differed by 8.31%. Their cosines to that reference were 0.9843 and 0.9976 respectively. Recomputing alone does not solve this particular problem.
+
+The first reporting attempt treated a matrix as a vector without flattening it and raised a shape error. We fixed the summary calculation, reran the probe and verified that the float32 comparison reproduced the earlier discrepancy. [Precision check](precision.py) · [Measurements](precision.json)
+
 ## How to use the finding
 
 Keep the uncached reference. Start any next check at two steps. Validate on fresh training rows and another initialization using the actual teacher format before making a training choice. If six steps matter later, retest their gradients in the exact precision and implementation planned for deployment.

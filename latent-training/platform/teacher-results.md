@@ -22,7 +22,7 @@ We ran three versions of the same 100 questions through a frozen Qwen3-0.6B. The
 
 The first-token count moved the other way. Sixteen questions became correct and 11 became incorrect, a statistically inconclusive difference (exploratory two-sided exact paired p = 0.442). The model can place the correct token first a little more often and still be much more confident when wrong. Among the 90 questions with no detected answer number in the question or earlier lines, first-token hits were 16 and 18. Average answer-token loss was 2.083 and 2.760 respectively.
 
-**The last column demands an immediate stop.** For each token we supplied the preceding correct tokens, so matching all top choices including the end token is equivalent to greedy decoding the exact expected sequence. A unit, punctuation or extra sentence fails this check. It is stricter than numeric accuracy. [Follow-up question](format-plan.md)
+**The last column demands an immediate stop.** For each token we supplied the preceding correct tokens, so matching all top choices including the end token is equivalent to greedy decoding the exact expected sequence. A unit, punctuation or extra sentence fails this check. It is stricter than numeric accuracy. [See how the answer format changed the result](format-results.md).
 
 ## What this changes
 

@@ -1,0 +1,74 @@
+{
+  "index": 1,
+  "seed": 701,
+  "slots": 6,
+  "threads": 2,
+  "between_float32": {
+    "match_adapter": {
+      "relative": 0.04914330933293051,
+      "cosine": 0.9987975810176262,
+      "norm_ratio": 0.9953810478544075
+    },
+    "match_projector": {
+      "relative": 0.053419795263810875,
+      "cosine": 0.9986540338856793,
+      "norm_ratio": 0.9858652136775936
+    },
+    "answer_adapter": {
+      "relative": 0.22321743369540437,
+      "cosine": 0.9789561517236449,
+      "norm_ratio": 0.8885063330221593
+    },
+    "answer_projector": {
+      "relative": 0.2396324529079349,
+      "cosine": 0.9736241708551441,
+      "norm_ratio": 0.9003593187079736
+    }
+  },
+  "cached_vs_reference": {
+    "match_adapter": {
+      "relative": 0.031908621453386715,
+      "cosine": 0.9995315374081924,
+      "norm_ratio": 0.9905063284554064
+    },
+    "match_projector": {
+      "relative": 0.03912973807958321,
+      "cosine": 0.9993339764757747,
+      "norm_ratio": 0.9852083635285495
+    },
+    "answer_adapter": {
+      "relative": 0.16421770202095504,
+      "cosine": 0.9889795767570976,
+      "norm_ratio": 0.9179298976607687
+    },
+    "answer_projector": {
+      "relative": 0.181942147221728,
+      "cosine": 0.9843424347627854,
+      "norm_ratio": 0.9392539239155061
+    }
+  },
+  "recomputed_vs_reference": {
+    "match_adapter": {
+      "relative": 0.03068860892525825,
+      "cosine": 0.9995388381441529,
+      "norm_ratio": 0.9951026600219999
+    },
+    "match_projector": {
+      "relative": 0.029501414088269222,
+      "cosine": 0.9995647652568269,
+      "norm_ratio": 0.9993337322993741
+    },
+    "answer_adapter": {
+      "relative": 0.07415913881725456,
+      "cosine": 0.9978691041656831,
+      "norm_ratio": 1.0331157624262828
+    },
+    "answer_projector": {
+      "relative": 0.08305663407149752,
+      "cosine": 0.9975880668094588,
+      "norm_ratio": 1.0431989811171685
+    }
+  },
+  "seconds": 119.607,
+  "peak_rss_kib": 8294108
+}

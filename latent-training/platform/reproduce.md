@@ -53,3 +53,14 @@ python crosscheck.py --only gradients
 ```
 
 The first command collects three predictions per diagnostic question and calculates the planned comparison. The second checks the published summary using the recorded predictions. The last two use independent Python code to recompute the observed loss difference, counts and gradient pass flags. Sign conventions differ in the JSON and the prose. A negative reduction in loss is a positive increase of the same size.
+
+## Follow-ups after independent review
+
+```sh
+python format_check.py --root local --out local/formats.json
+python format_check.py
+python precision.py local local/precision.json
+python balance.py local local/balance.json
+```
+
+The formatting check reruns the original predictions plus alternative prefixes. It checks the original first-token hits, exact completions and loss against the original teacher measurements. The precision check asks how the two float32 computations compare with one shared higher-precision calculation. The balance check uses a different initialization and new questions. The [plan](balance-plan.md) specifies how to interpret the output.

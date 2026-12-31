@@ -89,7 +89,7 @@ def gradients(terms, params, what):
 
 def cosine(a, b):
     # Double-precision accumulation for summary statistics only.
-    return F.cosine_similarity(a.double(), b.double(), dim=0).item()
+    return F.cosine_similarity(a.flatten().double(), b.flatten().double(), dim=0).item()
 
 
 def metrics(terms, ref):
