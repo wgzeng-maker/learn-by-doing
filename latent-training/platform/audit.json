@@ -1,0 +1,76 @@
+{
+  "rows": 7473,
+  "eval_rows": 100,
+  "training_pool_rows_after_exclusions": 7370,
+  "parsing": {
+    "parsed_rows": 7473,
+    "blank_rationale_lines": 4,
+    "steps": 26720,
+    "unannotated_steps": 3004,
+    "multi_annotation_steps": 0,
+    "annotation_values_missing_from_prose_line": 80,
+    "calculator_annotations": 23716,
+    "nonexact_annotations": 0,
+    "rows_with_nonexact_annotations": 0,
+    "terminal_steps_with_annotations": 6867,
+    "rows_with_annotations": 7378,
+    "last_annotation_matches_final": 7001,
+    "parsed_eval_rows": 100,
+    "eval_rows_with_nonexact_annotations": 0,
+    "parse_failures": 0
+  },
+  "step_counts": {
+    "2": 1961,
+    "3": 2149,
+    "4": 1659,
+    "5": 955,
+    "6": 419,
+    "7": 227,
+    "8": 90,
+    "9": 13
+  },
+  "duplicates": {
+    "exact_rows": {
+      "groups": 0,
+      "rows_in_groups": 0,
+      "crossing_groups": 0,
+      "crossing_eval_rows": 0,
+      "crossing_train_rows": 0,
+      "eval_eval_pairs": 0
+    },
+    "exact_questions": {
+      "groups": 0,
+      "rows_in_groups": 0,
+      "crossing_groups": 0,
+      "crossing_eval_rows": 0,
+      "crossing_train_rows": 0,
+      "eval_eval_pairs": 0
+    },
+    "format_normalized_questions": {
+      "groups": 0,
+      "rows_in_groups": 0,
+      "crossing_groups": 0,
+      "crossing_eval_rows": 0,
+      "crossing_train_rows": 0,
+      "eval_eval_pairs": 0
+    },
+    "numeric_templates": {
+      "groups": 1,
+      "rows_in_groups": 2,
+      "crossing_groups": 0,
+      "crossing_eval_rows": 0,
+      "crossing_train_rows": 0,
+      "eval_eval_pairs": 0
+    },
+    "near_templates": {
+      "crossing_pairs_at_0.30": 0,
+      "minimum_jaccard": "1/5",
+      "crossing_pairs": 3,
+      "crossing_eval_rows": 3,
+      "crossing_train_rows": 3,
+      "eval_eval_pairs": 0
+    }
+  },
+  "input_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "sorted_eval_indices_sha256": "48c106b7d2a6b3c337fd6ae8f0b3cf4b5f77ab651a1b4c901dc4d9faaaf10de3"
+}

@@ -1,0 +1,6 @@
+# CPU wheel index for PyTorch
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+transformers==4.57.3
+tokenizers==0.22.2
+numpy==2.5.5

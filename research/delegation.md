@@ -17,6 +17,9 @@ The retrospective entries reconstruct earlier work. Three Sol agents produced fi
 
 | Task | Agent and model | Status | Evidence and disposition |
 |---|---|---|---|
+| [W15 · D05](../latent-training/platform/distillation.md) | Distillation specialist · Sol 6.2 | Reviewed | Check actual token boundaries and isolate the gradient from matching teacher representations before the answer. |
+| [W14 · D05](../latent-training/platform/curriculum.md) | Curriculum specialist · Sol 6.2 | Reviewed | Fix the stage schedule in advance. The released optimizer reset differs from the paper. Compare direct feedback with a pause and a detached path. |
+| [W13 · D05](../latent-training/platform/data.md) | Data specialist · Sol 6.2 | Reviewed | Reserve 100 rows and exclude three similar questions. All 7,473 targets parsed. Calculator checks do not prove the full rationale. |
 | [W12 · D02](../research/reviews/W12.md) | Workflow reviewer · Sol 6.2 | Reviewed | Accepted. Keep eligible tasks unassigned, name the assigner and verify the reviewed protocol before a training run. |
 | [W11 · D02](../latent-training/evidence.md) | Optimization · Sol 6.2 | Reviewed | The reviewer reproduced the pilot scores. Codex clarified which losses reached the model and added pause and deletion controls to the proposal. |
 | [W10 · D02](../research/check.py) | Data · Sol 6.2 | Reviewed | The reviewer identified three risks. Codex added checks for scope, run authorization and evaluation grouping. Matching actual optimizer settings to the plan still requires a human or agent review. |
@@ -29,6 +32,36 @@ The retrospective entries reconstruct earlier work. Three Sol agents produced fi
 ## Assignment details
 
 Codex assigned and reviewed the retrospective entries. The team used no training budget for these reviews.
+
+### H15 · W15 · Audit the CODI implementation
+
+2026-12-31 · Reviewed · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/c1648508772728d1a5cefcd6bb55470ef5aba1ce)
+
+Codex assigned Sol 6.2 (Distillation specialist). Trace targets and gradient paths through a published implementation.
+
+**Scope and cost** · One bounded report, up to 15 minutes. No model runs or purchases.
+
+**Reviewer** · Codex · Finished 2026-12-31
+
+### H14 · W14 · Audit the Coconut implementation
+
+2026-12-31 · Reviewed · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/c1648508772728d1a5cefcd6bb55470ef5aba1ce)
+
+Codex assigned Sol 6.2 (Curriculum specialist). Check one published implementation against its stated schedule.
+
+**Scope and cost** · One bounded report, up to 15 minutes. No model runs or purchases.
+
+**Reviewer** · Codex · Finished 2026-12-31
+
+### H13 · W13 · Check GSM8K demonstrations
+
+2026-12-31 · Reviewed · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/c1648508772728d1a5cefcd6bb55470ef5aba1ce)
+
+Codex assigned Sol 6.2 (Data specialist). A bounded audit of the training split, step boundaries and duplicates.
+
+**Scope and cost** · One bounded report, up to 15 minutes. No model runs or purchases.
+
+**Reviewer** · Codex · Finished 2026-12-31
 
 ### H12 · W12 · Check the handoff from GitHub to the desk
 

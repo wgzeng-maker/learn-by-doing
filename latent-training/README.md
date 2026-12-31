@@ -1,6 +1,8 @@
 # Can we teach a model to use a silent step?
 
-**Phase one · Pilot complete. Next decision open.** Can a model work out which possibilities belong together, keep that information in a hidden vector, then use a later clue to answer correctly?
+**[Phase 1 · Pretrained model screen](platform/README.md)**
+
+Earlier puzzle pilot. Can a model work out which possibilities belong together, keep that information in a hidden vector, then use a later clue to answer correctly?
 
 Imagine two puzzles. In both, the fish and dessert could each be in house 1 or 3. In one puzzle they go together. In the other they go in opposite houses. Now we reveal that the fish is in house 1. **Which house has the dessert?** Remembering the two possible numbers alone is useless.
 
@@ -10,7 +12,7 @@ This is one small part of [learning from experience](../README.md). Before we tr
 
 **Pause the two extra lessons at this budget.** Across eight training runs, adding lessons about locations and pairings corrected zero mistakes. The difference in answer loss was statistically inconclusive. Both models already had silent steps. [See the comparison and check the numbers](evidence.md).
 
-**Recommended next step, pending discussion.** Teach the model to write both possible layouts before it sees the last clue. Can it do that on new puzzles and get all four answers right more often than a model trained to give answers directly?
+**Deferred puzzle proposal.** Teach the model to write both possible layouts before it sees the last clue. Can it do that on new puzzles and get all four answers right more often than a model trained to give answers directly?
 
 If the written version struggles too, check the task and training budget. If it works, replace one written step with a vector, a learned pause or nothing. Keep access to the original rules identical. [Compare the five training options](options.md).
 

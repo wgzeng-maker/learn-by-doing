@@ -2,11 +2,21 @@
   "version": 1,
   "updated": "2026-12-31",
   "mission": "Can an agent turn useful experience into lasting expertise, correct a bad lesson and keep its other skills?",
-  "focus": "D02",
+  "focus": "D05",
   "decisions": [
     {
+      "id": "D05",
+      "status": "Approved",
+      "title": "Can we use a pretrained reasoner?",
+      "owner": "Codex",
+      "source": "latent-training/platform/README.md",
+      "reason": "Weiguo proposed checking an existing checkpoint before training a teacher. Phase 1 covers local feasibility only.",
+      "next": "Check Qwen3 on GSM8K, then test gradients and estimate costs for both methods.",
+      "revisit": "Reconsider the platform if the model cannot answer reliably, traces cannot be checked or backpropagation fails."
+    },
+    {
       "id": "D02",
-      "status": "Proposed",
+      "status": "Deferred",
       "title": "Can the model solve it in words first?",
       "owner": "Codex",
       "source": "latent-training/options.md",
@@ -198,6 +208,54 @@
       "source": "research/reviews/W12.md",
       "action": "Check how a new specialist would interpret the next proposed comparison and what work is authorized.",
       "execution": "Specialist"
+    },
+    {
+      "id": "W13",
+      "owner": "Data specialist",
+      "decision": "D05",
+      "title": "Check GSM8K demonstrations",
+      "area": "Feasibility",
+      "needs": [],
+      "source": "latent-training/platform/data.md",
+      "action": "A bounded audit of the training split, step boundaries and duplicates.",
+      "execution": "Specialist",
+      "state": "Reviewed"
+    },
+    {
+      "id": "W14",
+      "owner": "Curriculum specialist",
+      "decision": "D05",
+      "title": "Audit the Coconut implementation",
+      "area": "Feasibility",
+      "needs": [],
+      "source": "latent-training/platform/curriculum.md",
+      "action": "Check one published implementation against its stated schedule.",
+      "execution": "Specialist",
+      "state": "Reviewed"
+    },
+    {
+      "id": "W15",
+      "owner": "Distillation specialist",
+      "decision": "D05",
+      "title": "Audit the CODI implementation",
+      "area": "Feasibility",
+      "needs": [],
+      "source": "latent-training/platform/distillation.md",
+      "action": "Trace targets and gradient paths through a published implementation.",
+      "execution": "Specialist",
+      "state": "Reviewed"
+    },
+    {
+      "id": "W16",
+      "owner": "Codex",
+      "decision": "D05",
+      "title": "Check the pretrained model and both gradient paths",
+      "area": "Feasibility",
+      "needs": [],
+      "source": "latent-training/platform/README.md",
+      "action": "Evaluate the two modes and estimate cost without updating weights.",
+      "execution": "Lead",
+      "state": "Active"
     }
   ],
   "experiments": [
@@ -441,30 +499,77 @@
       "finished": "2026-12-31",
       "revision": "2f2128bde3e44e8726fb3231bd26ad2f81bb3003",
       "outcome": "Accepted. Keep eligible tasks unassigned, name the assigner and verify the reviewed protocol before a training run."
+    },
+    {
+      "id": "H13",
+      "task": "W13",
+      "agent": "Data specialist",
+      "model": "Sol 6.2",
+      "basis": "Standard",
+      "reason": "A bounded audit of the training split, step boundaries and duplicates.",
+      "budget": "One bounded report, up to 15 minutes. No model runs or purchases.",
+      "revision": "c1648508772728d1a5cefcd6bb55470ef5aba1ce",
+      "assignedBy": "Codex",
+      "started": "2026-12-31",
+      "reviewer": "Codex",
+      "state": "Reviewed",
+      "result": "latent-training/platform/data.md",
+      "outcome": "Reserve 100 rows and exclude three similar questions. All 7,473 targets parsed. Calculator checks do not prove the full rationale.",
+      "finished": "2026-12-31"
+    },
+    {
+      "id": "H14",
+      "task": "W14",
+      "agent": "Curriculum specialist",
+      "model": "Sol 6.2",
+      "basis": "Standard",
+      "reason": "Check one published implementation against its stated schedule.",
+      "budget": "One bounded report, up to 15 minutes. No model runs or purchases.",
+      "revision": "c1648508772728d1a5cefcd6bb55470ef5aba1ce",
+      "assignedBy": "Codex",
+      "started": "2026-12-31",
+      "reviewer": "Codex",
+      "state": "Reviewed",
+      "result": "latent-training/platform/curriculum.md",
+      "outcome": "Fix the stage schedule in advance. The released optimizer reset differs from the paper. Compare direct feedback with a pause and a detached path.",
+      "finished": "2026-12-31"
+    },
+    {
+      "id": "H15",
+      "task": "W15",
+      "agent": "Distillation specialist",
+      "model": "Sol 6.2",
+      "basis": "Standard",
+      "reason": "Trace targets and gradient paths through a published implementation.",
+      "budget": "One bounded report, up to 15 minutes. No model runs or purchases.",
+      "revision": "c1648508772728d1a5cefcd6bb55470ef5aba1ce",
+      "assignedBy": "Codex",
+      "started": "2026-12-31",
+      "reviewer": "Codex",
+      "state": "Reviewed",
+      "result": "latent-training/platform/distillation.md",
+      "outcome": "Check actual token boundaries and isolate the gradient from matching teacher representations before the answer.",
+      "finished": "2026-12-31"
     }
   ],
   "briefing": {
-    "decision": "D02",
+    "decision": "D05",
     "revision": 1,
-    "attention": "Optional",
-    "change": "Two extra lessons corrected zero mistakes in the pilot. Both models already used silent steps.",
-    "impact": "We still don’t know whether the model can solve these puzzles when it can write out its work.",
-    "recommendation": "Check the written solution first. That gives us a fair starting point for testing a silent step.",
-    "checkpoint": "A proposed comparison with a clear pass condition, estimated cost and a reason to stop.",
-    "ask": "Stay with the written baseline or change which idea we investigate first.",
+    "attention": "None",
+    "change": "Both earlier pilot variants struggled. We are checking an existing math reasoner first.",
+    "impact": "A usable pretrained model could save us the cost of training a teacher.",
+    "recommendation": "Check a small Qwen model and GSM8K before choosing a training method.",
+    "checkpoint": "Paired accuracy, compatibility with both methods and a cost estimate.",
+    "ask": "No decision needed during the feasibility check.",
     "evidence": "E02",
     "options": [
       {
-        "title": "Scope the baseline",
-        "text": "Draft the written baseline comparison, including a cost estimate and a stopping rule. Bring it back before training."
-      },
-      {
-        "title": "Challenge the plan",
-        "text": "Challenge the written baseline against the strongest alternative and tell me what evidence would change your recommendation."
+        "title": "Challenge the comparison",
+        "text": "Check whether the measured difference is caused by the output format."
       },
       {
         "title": "Pause",
-        "text": "Pause work on this decision until we discuss it."
+        "text": "Pause the study for discussion."
       }
     ]
   }

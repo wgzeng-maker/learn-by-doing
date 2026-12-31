@@ -138,7 +138,14 @@ class DeskTest(unittest.TestCase):
         self.assertIn('Sol 6.2', markdown(self.data))
 
     def test_past_model_survives_policy_change(self):
-        before = json.loads(record.read_text())
+        # A completed fixture keeps this history test independent of live assignments.
+        self.first['state'] = 'Reviewed'
+        handoff = self.assign()
+        handoff.update(state='Reviewed', result='latent-training/evidence.md',
+                       finished='2026-12-31', outcome='Completed routine check')
+        self.second['state'] = 'Reviewed'
+        before = self.data
+        validate(before)
         after = deepcopy(before)
         after['routing']['standard']['model'] = 'Later model'
         validate(after)
