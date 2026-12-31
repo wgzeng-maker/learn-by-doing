@@ -1,0 +1,111 @@
+{
+  "threads": 2,
+  "rows": [
+    {
+      "index": 69,
+      "opening_norm": 808.7486572265625,
+      "shared_norm": 3.0029258728027344,
+      "marker_rms": 0.011970775201916695,
+      "slot_rms": [
+        4.0897626876831055,
+        4.256314754486084
+      ],
+      "slot_norms": [
+        1.9599390029907227,
+        1.616578459739685
+      ],
+      "scaled_opening_norm": 9.68134880065918,
+      "scaled_shared_norm": 12.498303413391113,
+      "slot_cosine": 0.4044439196586609,
+      "summed_relative_error": 0.0,
+      "baseline_norm_error": 2.7310345896545806e-05,
+      "max_score_delta": 0.0,
+      "passed": true
+    },
+    {
+      "index": 70,
+      "opening_norm": 1000.0794067382812,
+      "shared_norm": 3.131420612335205,
+      "marker_rms": 0.011970775201916695,
+      "slot_rms": [
+        4.086296558380127,
+        4.363894462585449
+      ],
+      "slot_norms": [
+        2.1280131340026855,
+        1.5122816562652588
+      ],
+      "scaled_opening_norm": 11.971725463867188,
+      "scaled_shared_norm": 13.133630752563477,
+      "slot_cosine": 0.46460777521133423,
+      "summed_relative_error": 0.0,
+      "baseline_norm_error": 3.960823629851683e-05,
+      "max_score_delta": 0.0,
+      "passed": true
+    },
+    {
+      "index": 84,
+      "opening_norm": 1899.3341064453125,
+      "shared_norm": 4.571651458740234,
+      "marker_rms": 0.011970775201916695,
+      "slot_rms": [
+        4.103227615356445,
+        4.201008319854736
+      ],
+      "slot_norms": [
+        3.34555983543396,
+        2.191236972808838
+      ],
+      "scaled_opening_norm": 22.736501693725586,
+      "scaled_shared_norm": 18.914262771606445,
+      "slot_cosine": 0.3345904052257538,
+      "summed_relative_error": 0.0,
+      "baseline_norm_error": 6.786290057905478e-05,
+      "max_score_delta": 0.0,
+      "passed": true
+    },
+    {
+      "index": 94,
+      "opening_norm": 479.9644775390625,
+      "shared_norm": 2.284453868865967,
+      "marker_rms": 0.011970775201916695,
+      "slot_rms": [
+        4.080742835998535,
+        4.3539137840271
+      ],
+      "slot_norms": [
+        1.5598862171173096,
+        1.1419109106063843
+      ],
+      "scaled_opening_norm": 5.745547294616699,
+      "scaled_shared_norm": 9.568735122680664,
+      "slot_cosine": 0.41586634516716003,
+      "summed_relative_error": 0.0,
+      "baseline_norm_error": 2.1920431940844932e-05,
+      "max_score_delta": 0.0,
+      "passed": true
+    },
+    {
+      "index": 101,
+      "opening_norm": 888.5899658203125,
+      "shared_norm": 3.2436304092407227,
+      "marker_rms": 0.011970775201916695,
+      "slot_rms": [
+        4.091213226318359,
+        4.294223785400391
+      ],
+      "slot_norms": [
+        2.2311389446258545,
+        1.5692709684371948
+      ],
+      "scaled_opening_norm": 10.637109756469727,
+      "scaled_shared_norm": 13.522345542907715,
+      "slot_cosine": 0.43991926312446594,
+      "summed_relative_error": 0.0,
+      "baseline_norm_error": 3.305465419363787e-05,
+      "max_score_delta": 0.0,
+      "passed": true
+    }
+  ],
+  "seconds": 50.28
+}

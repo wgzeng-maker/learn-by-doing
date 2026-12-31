@@ -1,0 +1,315 @@
+{
+  "source": "Simulated inputs only. No training or model performance data.",
+  "shortest": {
+    "final": {
+      "phase": "complete",
+      "written": 2,
+      "consecutive": 2,
+      "mixed": 1,
+      "full": 1,
+      "reason": "Lock the checkpoint before scoring the comparison set"
+    },
+    "steps": [
+      {
+        "phase": "warmup",
+        "simulated_valid_and_correct": {
+          "written": [
+            28,
+            16
+          ]
+        },
+        "next": "warmup",
+        "reason": "Repeat written practice",
+        "updates": 32
+      },
+      {
+        "phase": "warmup",
+        "simulated_valid_and_correct": {
+          "written": [
+            28,
+            16
+          ]
+        },
+        "next": "mixed",
+        "reason": "Copy model and optimizer to all four versions",
+        "updates": 64
+      },
+      {
+        "phase": "mixed",
+        "simulated_valid_and_correct": {
+          "written": [
+            24,
+            14
+          ],
+          "feedback": [
+            24,
+            14
+          ],
+          "pause": [
+            24,
+            14
+          ],
+          "omit": [
+            24,
+            14
+          ]
+        },
+        "next": "full",
+        "reason": "One matched pass at the final setting",
+        "updates": 192
+      },
+      {
+        "phase": "full",
+        "simulated_valid_and_correct": {
+          "written": null,
+          "feedback": null,
+          "pause": null,
+          "omit": null
+        },
+        "next": "complete",
+        "reason": "Lock the checkpoint before scoring the comparison set",
+        "updates": 320
+      }
+    ]
+  },
+  "repeat": {
+    "final": {
+      "phase": "complete",
+      "written": 3,
+      "consecutive": 2,
+      "mixed": 2,
+      "full": 1,
+      "reason": "Lock the checkpoint before scoring the comparison set"
+    },
+    "steps": [
+      {
+        "phase": "warmup",
+        "simulated_valid_and_correct": {
+          "written": [
+            27,
+            16
+          ]
+        },
+        "next": "warmup",
+        "reason": "Repeat written practice",
+        "updates": 32
+      },
+      {
+        "phase": "warmup",
+        "simulated_valid_and_correct": {
+          "written": [
+            28,
+            16
+          ]
+        },
+        "next": "warmup",
+        "reason": "Repeat written practice",
+        "updates": 64
+      },
+      {
+        "phase": "warmup",
+        "simulated_valid_and_correct": {
+          "written": [
+            28,
+            16
+          ]
+        },
+        "next": "mixed",
+        "reason": "Copy model and optimizer to all four versions",
+        "updates": 96
+      },
+      {
+        "phase": "mixed",
+        "simulated_valid_and_correct": {
+          "written": [
+            24,
+            14
+          ],
+          "feedback": [
+            23,
+            12
+          ],
+          "pause": [
+            24,
+            14
+          ],
+          "omit": [
+            24,
+            14
+          ]
+        },
+        "next": "mixed",
+        "reason": "Repeat once for every version",
+        "updates": 224
+      },
+      {
+        "phase": "mixed",
+        "simulated_valid_and_correct": {
+          "written": [
+            24,
+            14
+          ],
+          "feedback": [
+            24,
+            14
+          ],
+          "pause": [
+            24,
+            14
+          ],
+          "omit": [
+            24,
+            14
+          ]
+        },
+        "next": "full",
+        "reason": "One matched pass at the final setting",
+        "updates": 352
+      },
+      {
+        "phase": "full",
+        "simulated_valid_and_correct": {
+          "written": null,
+          "feedback": null,
+          "pause": null,
+          "omit": null
+        },
+        "next": "complete",
+        "reason": "Lock the checkpoint before scoring the comparison set",
+        "updates": 480
+      }
+    ]
+  },
+  "written_stop": {
+    "final": {
+      "phase": "stopped",
+      "written": 3,
+      "consecutive": 1,
+      "mixed": 0,
+      "full": 0,
+      "reason": "Written readiness missed"
+    },
+    "steps": [
+      {
+        "phase": "warmup",
+        "simulated_valid_and_correct": {
+          "written": [
+            28,
+            16
+          ]
+        },
+        "next": "warmup",
+        "reason": "Repeat written practice",
+        "updates": 32
+      },
+      {
+        "phase": "warmup",
+        "simulated_valid_and_correct": {
+          "written": [
+            27,
+            16
+          ]
+        },
+        "next": "warmup",
+        "reason": "Repeat written practice",
+        "updates": 64
+      },
+      {
+        "phase": "warmup",
+        "simulated_valid_and_correct": {
+          "written": [
+            28,
+            16
+          ]
+        },
+        "next": "stopped",
+        "reason": "Written readiness missed",
+        "updates": 96
+      }
+    ]
+  },
+  "mixed_stop": {
+    "final": {
+      "phase": "stopped",
+      "written": 2,
+      "consecutive": 2,
+      "mixed": 2,
+      "full": 0,
+      "reason": "Format requirement missed twice"
+    },
+    "steps": [
+      {
+        "phase": "warmup",
+        "simulated_valid_and_correct": {
+          "written": [
+            28,
+            16
+          ]
+        },
+        "next": "warmup",
+        "reason": "Repeat written practice",
+        "updates": 32
+      },
+      {
+        "phase": "warmup",
+        "simulated_valid_and_correct": {
+          "written": [
+            28,
+            16
+          ]
+        },
+        "next": "mixed",
+        "reason": "Copy model and optimizer to all four versions",
+        "updates": 64
+      },
+      {
+        "phase": "mixed",
+        "simulated_valid_and_correct": {
+          "written": [
+            24,
+            14
+          ],
+          "feedback": [
+            23,
+            12
+          ],
+          "pause": [
+            24,
+            14
+          ],
+          "omit": [
+            24,
+            14
+          ]
+        },
+        "next": "mixed",
+        "reason": "Repeat once for every version",
+        "updates": 192
+      },
+      {
+        "phase": "mixed",
+        "simulated_valid_and_correct": {
+          "written": [
+            24,
+            14
+          ],
+          "feedback": [
+            23,
+            12
+          ],
+          "pause": [
+            24,
+            14
+          ],
+          "omit": [
+            24,
+            14
+          ]
+        },
+        "next": "stopped",
+        "reason": "Format requirement missed twice",
+        "updates": 320
+      }
+    ]
+  }
+}

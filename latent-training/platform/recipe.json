@@ -1,0 +1,46 @@
+{
+  "status": "proposed",
+  "data": "transition.json",
+  "checkpoint": "Qwen/Qwen3-0.6B",
+  "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "seed": 508,
+  "precision": "float32",
+  "adapter": {
+    "layers": ["q_proj", "v_proj"],
+    "rank": 8,
+    "scaling": 1,
+    "dropout": 0,
+    "second_factor": "zero",
+    "freeze_base": true
+  },
+  "interface": {
+    "start": "<think>",
+    "end": "</think>",
+    "feedback_positions": 2,
+    "pause_token": ".",
+    "signature": false,
+    "learned_switch": false,
+    "max_first_tokens": 32,
+    "max_last_tokens": 32
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "peak_lr": 0.0001,
+    "warmup_updates": 4,
+    "betas": [0.9, 0.999],
+    "epsilon": 1e-8,
+    "weight_decay": 0.01,
+    "gradient_clip": 1.0,
+    "accumulate": 4,
+    "microbatch": 1,
+    "reset_at_fork": false
+  },
+  "schedule": {
+    "practice_examples": 128,
+    "readiness_examples": 32,
+    "comparison_examples": 128,
+    "warmup": {"max_passes": 3, "consecutive": 2, "valid": 28, "correct": 16},
+    "mixed": {"max_passes": 2, "switched_per_batch": 2, "valid_per_arm": 24},
+    "full": {"passes": 1}
+  }
+}

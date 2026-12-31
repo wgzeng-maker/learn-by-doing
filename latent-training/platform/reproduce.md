@@ -87,3 +87,21 @@ python sizing.py
 ```
 
 The probe runs only on the five designated wiring examples. It checks the first prediction against a cache-free, solution-free forward pass and takes gradients without stepping an optimizer. The independent check reads the published results beside the script. To check a new measurement, put it in a separate copy of this directory in place of `transition_check.json`. The sizing calculation uses hypothetical response probabilities. It makes no measurement of a trained model.
+
+## Proposed curriculum controller
+
+```sh
+python pace.py
+python -m unittest test_pace
+```
+
+This runs the four synthetic readiness histories and verifies the rules against [the configuration](recipe.json). The controller reads question IDs and simulated readiness results. It performs no inference, optimization or sampling. The number of updates in an example is a projection.
+
+## Mode cues at two different positions
+
+```sh
+python signature_probe.py local local/signature_check.json --threads 2
+python verify_signature.py
+```
+
+The probe reuses the five wiring examples, stores only numerical checks, and verifies that zero offsets leave the scores unchanged. The verification script reconstructs the magnitudes of the combined gradients from the recorded lengths and angles beside the script. To verify a fresh run, substitute the new JSON in a separate copy of the directory. [Interpretation and limits](signature.md).
