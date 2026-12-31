@@ -17,6 +17,8 @@ The retrospective entries reconstruct earlier work. Three Sol agents produced fi
 
 | Task | Agent and model | Status | Evidence and disposition |
 |---|---|---|---|
+| [W20 · D05](../latent-training/recipe-settings.md) | Curriculum reviewer · Sol 6.2 | Active | Try to break the proposed readiness rules with synthetic results. Identify one minimal change and an exact test. |
+| [W19 · D05](../latent-training/recipe-settings.md) | RL methods reviewer · Astra 6.3 | Active | Trace one sample through a fixed latent block. Identify what has a policy gradient and propose a cheap test of genuine exploration. |
 | [W17 · D05](../latent-training/platform/review.md) | Independent reviewer · Astra 6.3 | Reviewed | The review prompted separate first-token scores, a gradient breakdown by target type and a higher-precision check of the worst case. Keep matching and teacher supervision separate. No training or spend. Agent cost unrecorded. |
 | [W15 · D05](../latent-training/platform/distillation.md) | Distillation specialist · Sol 6.2 | Reviewed | Check actual token boundaries and isolate the gradient from matching teacher representations before the answer. |
 | [W14 · D05](../latent-training/platform/curriculum.md) | Curriculum specialist · Sol 6.2 | Reviewed | Fix the stage schedule in advance. The released optimizer reset differs from the paper. Compare direct feedback with a pause and a detached path. |
@@ -33,6 +35,26 @@ The retrospective entries reconstruct earlier work. Three Sol agents produced fi
 ## Assignment details
 
 Codex assigned and reviewed the retrospective entries. The team used no training budget for these reviews.
+
+### H20 · W20 · Can the schedule advance on formatting alone?
+
+2026-12-31 · Active · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/223160e37d1102ceb29fb98d2eb4b22a8ac2bca3)
+
+Codex assigned Sol 6.2 (Curriculum reviewer). A bounded deterministic controller has explicit thresholds. Small synthetic inputs suffice to test its behavior.
+
+**Scope and cost** · One note of up to 180 words, up to 15 minutes. No model runs, purchases or external writes.
+
+**Reviewer** · Codex
+
+### H19 · W19 · What can actually vary during RL?
+
+2026-12-31 · Active · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/223160e37d1102ceb29fb98d2eb4b22a8ac2bca3)
+
+Codex assigned Astra 6.3 (RL methods reviewer). A mistaken assumption about latent exploration could invalidate the objective for both stages. This needs independent research judgment.
+
+**Scope and cost** · One note of up to 180 words, up to 15 minutes. No model runs, purchases or external writes.
+
+**Reviewer** · Codex
 
 ### H17 · W17 · Challenge the gradient checks and teacher comparison
 

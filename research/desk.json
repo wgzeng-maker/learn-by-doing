@@ -286,6 +286,34 @@
       "action": "Check that the missing value is scored before the solution appears. Document the adaptive schedule, mode markers and the RL comparison.",
       "execution": "Lead",
       "state": "Reviewed"
+    },
+    {
+      "id": "W19",
+      "owner": "RL methods reviewer",
+      "decision": "D05",
+      "title": "What can actually vary during RL?",
+      "area": "RL transfer",
+      "needs": [
+        "W18"
+      ],
+      "source": "latent-training/recipe-settings.md",
+      "action": "Trace one sample through a fixed latent block. Identify what has a policy gradient and propose a cheap test of genuine exploration.",
+      "execution": "Specialist",
+      "state": "Active"
+    },
+    {
+      "id": "W20",
+      "owner": "Curriculum reviewer",
+      "decision": "D05",
+      "title": "Can the schedule advance on formatting alone?",
+      "area": "Schedule",
+      "needs": [
+        "W18"
+      ],
+      "source": "latent-training/recipe-settings.md",
+      "action": "Try to break the proposed readiness rules with synthetic results. Identify one minimal change and an exact test.",
+      "execution": "Specialist",
+      "state": "Active"
     }
   ],
   "experiments": [
@@ -642,6 +670,34 @@
       "finished": "2026-12-31",
       "result": "latent-training/platform/review.md",
       "outcome": "The review prompted separate first-token scores, a gradient breakdown by target type and a higher-precision check of the worst case. Keep matching and teacher supervision separate. No training or spend. Agent cost unrecorded."
+    },
+    {
+      "id": "H19",
+      "task": "W19",
+      "agent": "RL methods reviewer",
+      "model": "Astra 6.3",
+      "basis": "Flagship",
+      "reason": "A mistaken assumption about latent exploration could invalidate the objective for both stages. This needs independent research judgment.",
+      "budget": "One note of up to 180 words, up to 15 minutes. No model runs, purchases or external writes.",
+      "revision": "223160e37d1102ceb29fb98d2eb4b22a8ac2bca3",
+      "assignedBy": "Codex",
+      "started": "2026-12-31",
+      "state": "Active",
+      "reviewer": "Codex"
+    },
+    {
+      "id": "H20",
+      "task": "W20",
+      "agent": "Curriculum reviewer",
+      "model": "Sol 6.2",
+      "basis": "Standard",
+      "reason": "A bounded deterministic controller has explicit thresholds. Small synthetic inputs suffice to test its behavior.",
+      "budget": "One note of up to 180 words, up to 15 minutes. No model runs, purchases or external writes.",
+      "revision": "223160e37d1102ceb29fb98d2eb4b22a8ac2bca3",
+      "assignedBy": "Codex",
+      "started": "2026-12-31",
+      "state": "Active",
+      "reviewer": "Codex"
     }
   ],
   "briefing": {
