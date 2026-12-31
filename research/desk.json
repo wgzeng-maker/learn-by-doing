@@ -2,16 +2,26 @@
   "version": 1,
   "updated": "2026-12-31",
   "mission": "Can an agent turn useful experience into lasting expertise, correct a bad lesson and keep its other skills?",
-  "focus": "D06",
+  "focus": "D07",
   "decisions": [
     {
+      "id": "D07",
+      "status": "Approved",
+      "title": "What can we add to latent reasoning training?",
+      "owner": "Codex",
+      "source": "latent-training/options.md",
+      "reason": "Weiguo asked whether a model trained to compress an explanation can learn a better strategy with reinforcement. Related methods already cover much of the proposed work.",
+      "next": "Review the nearest papers and implementations, check for overlapping claims and identify one discriminating test. Literature and design only.",
+      "revisit": "Reject any contribution that depends on ignoring a close method or confuses a shorter output with a cheaper or more capable model."
+    },
+    {
       "id": "D06",
-      "status": "Proposed",
+      "status": "Deferred",
       "title": "Is the first silent calculation worth training?",
       "owner": "Codex",
       "source": "latent-training/recipe.md",
       "reason": "An error reaches both silent inputs. We have yet to test whether feeding back those inputs helps more than two fixed pauses or simply skipping a calculation.",
-      "next": "Review the four versions, the rule for changing difficulty and the time budget. Freeze the protocol before any weight update.",
+      "next": "Keep the configuration as a feasibility baseline. First check whether a specific training change merits a controlled trial.",
       "revisit": "If written solutions fail the readiness checks, diagnose format and task difficulty before interpreting silent performance. A second comparison after reinforcement learning would require a separate decision."
     },
     {
@@ -342,6 +352,42 @@
       "action": "Define the primary comparisons, budget and stopping criteria for independent protocol review before any training.",
       "execution": "Lead",
       "state": "Planned"
+    },
+    {
+      "id": "W22",
+      "owner": "Latent RL reviewer",
+      "decision": "D07",
+      "title": "How can reinforcement improve the silent computation itself?",
+      "area": "Literature review",
+      "needs": [],
+      "source": "latent-training/recipe-settings.md",
+      "action": "Check existing methods for rewards, gradients and paths beyond the demonstrations. Challenge proposed RL mechanisms.",
+      "execution": "Specialist",
+      "state": "Active"
+    },
+    {
+      "id": "W23",
+      "owner": "Supervision reviewer",
+      "decision": "D07",
+      "title": "Does the initialization question have a direct precedent?",
+      "area": "Literature review",
+      "needs": [],
+      "source": "latent-training/recipe-settings.md",
+      "action": "Find attempts to prepare continuous reasoning for later reinforcement, including proposals that combine solutions. Identify a competing design.",
+      "execution": "Specialist",
+      "state": "Active"
+    },
+    {
+      "id": "W24",
+      "owner": "Evidence auditor",
+      "decision": "D07",
+      "title": "What do the reported comparisons measure?",
+      "area": "Literature review",
+      "needs": [],
+      "source": "latent-training/recipe-settings.md",
+      "action": "Audit a bounded set of published tables and official implementations for statistical and cost claims.",
+      "execution": "Specialist",
+      "state": "Active"
     }
   ],
   "experiments": [
@@ -747,26 +793,64 @@
       "result": "latent-training/platform/pace-review.md",
       "finished": "2026-12-31",
       "outcome": "Reproduced promotion on format alone even with zero correct. Added the proposed 12-of-32 floor to the shared rule, retained paired exposures and added a regression test. This cutoff is provisional. No models or spend. Agent cost unrecorded."
+    },
+    {
+      "id": "H22",
+      "task": "W22",
+      "agent": "Latent RL reviewer",
+      "model": "Astra 6.3",
+      "basis": "Flagship",
+      "reason": "Deciding what survives the nearest RL work affects the research direction.",
+      "budget": "One bounded evidence memo within 25 minutes for the paired lead report. No training, paid resources, public edits or further delegation.",
+      "revision": "873e5bb95df6d994eaa092eba159cf7ad9e75bf2",
+      "assignedBy": "Codex",
+      "started": "2026-12-31",
+      "state": "Active",
+      "reviewer": "Codex"
+    },
+    {
+      "id": "H23",
+      "task": "W23",
+      "agent": "Supervision reviewer",
+      "model": "Astra 6.3",
+      "basis": "Flagship",
+      "reason": "Separating changes to supervision from changes to the learner or reward needs independent judgment.",
+      "budget": "One bounded evidence memo within 25 minutes for the paired lead report. No training, paid resources, public edits or further delegation.",
+      "revision": "873e5bb95df6d994eaa092eba159cf7ad9e75bf2",
+      "assignedBy": "Codex",
+      "started": "2026-12-31",
+      "state": "Active",
+      "reviewer": "Codex"
+    },
+    {
+      "id": "H24",
+      "task": "W24",
+      "agent": "Evidence auditor",
+      "model": "Sol 6.2",
+      "basis": "Standard",
+      "reason": "Checking arithmetic, reporting and code paths in named sources is bounded.",
+      "budget": "One bounded evidence memo within 25 minutes for the paired lead report. No training, paid resources, public edits or further delegation.",
+      "revision": "873e5bb95df6d994eaa092eba159cf7ad9e75bf2",
+      "assignedBy": "Codex",
+      "started": "2026-12-31",
+      "state": "Active",
+      "reviewer": "Codex"
     }
   ],
   "briefing": {
-    "decision": "D06",
+    "decision": "D07",
     "revision": 1,
-    "attention": "Optional",
-    "change": "The existing model passed our feasibility check. At 2,048 tokens, thinking on scored 74/100 and off scored 54/100. Both modes used text.",
-    "impact": "Enabling thinking helped at the longer budget but used 5.8 times as many tokens. We need to separate the value of silent computation from the benefit of extra time.",
-    "recommendation": "Compare silent steps with pauses, skipping and written solutions on the same model. Start with explicit boundaries and leave a learned mode signal for a separate test.",
-    "checkpoint": "Review the training plan, the time estimate and the tests that would justify continuing.",
-    "ask": "Review the two-minute guide first. No training or rental has started.",
+    "attention": "None",
+    "change": "Review prior work before considering training.",
+    "impact": "Several ideas in the earlier proposal have direct precedents.",
+    "recommendation": "Check what the strongest methods already demonstrate. Keep only a proposal that could change an engineering decision.",
+    "checkpoint": "One teaching guide and one technical review with primary sources.",
+    "ask": "No action or spending required.",
     "evidence": "E06",
     "options": [
       {
-        "title": "Review the schedule",
-        "text": "Walk through the thresholds for advancing or stopping after each pass."
-      },
-      {
-        "title": "Challenge the controls",
-        "text": "Check whether the proposed comparison distinguishes silent steps from extra computation."
+        "title": "Challenge the evidence",
+        "text": "Show which existing experiment most closely matches the recommendation."
       }
     ]
   },
