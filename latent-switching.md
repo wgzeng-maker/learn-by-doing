@@ -1,5 +1,7 @@
 # Switching between words and latent reasoning
 
+[When to train the switch](latent-training/lead/switching.md) · [Compare prior training recipes](latent-training/lead/switching-review.md)
+
 **Open design decision.** Weiguo leans toward D, finishing the current mode in both directions. No variant has been selected or validated.
 
 ## Four ways to handle the same switch request

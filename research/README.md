@@ -4,6 +4,7 @@
 
 | Current report | Learning guide | Technical review |
 |---|---|---|
+| When to train the switch | [Follow one practice problem](../latent-training/lead/switching.md) | [Compare training sequences](../latent-training/lead/switching-review.md) |
 | Leading a research review | [Make a decision on real results](../latent-training/lead/README.md) | [Review the evidence](../latent-training/lead/review.md) |
 | Latent reasoning proposal | [Follow the proposed experiment](../latent-training/review/README.md) | [Prior art, proposed design and stop rules](../latent-training/review/technical.md) |
 | Paper and code audit | [What four experiments actually tested](../latent-training/review/audit-guide.md) | [Four papers checked against their evidence](../latent-training/review/audit.md) |

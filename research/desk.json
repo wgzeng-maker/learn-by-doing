@@ -963,6 +963,11 @@
   },
   "reports": [
     {
+      "title": "When to train the switch",
+      "guide": "latent-training/lead/switching.md",
+      "review": "latent-training/lead/switching-review.md"
+    },
+    {
       "title": "Leading a research review",
       "guide": "latent-training/lead/README.md",
       "review": "latent-training/lead/review.md"

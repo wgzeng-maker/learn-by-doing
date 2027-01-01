@@ -1,5 +1,7 @@
 # Can we teach a model to use a silent step?
 
+[When should we teach switching?](lead/switching.md) · [Compare prior training recipes](lead/switching-review.md)
+
 **[Start with one question](review/README.md) · [Check the worked example](review/technical.md#what-happens-on-one-question) · [Technical review](review/technical.md) · [Research desk](../research/README.md)**
 
 A trained model can keep working without writing a word. It feeds a blend of ten possible next tokens back into itself. Does its hidden state contain a clue about when to change that blend? The teaching guide follows a pencil problem and shows how the same change can fix one answer and spoil another. The example uses invented outcomes. The experiment on the language model remains a proposal.
