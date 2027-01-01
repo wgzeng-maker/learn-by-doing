@@ -1,6 +1,8 @@
 # Step 1 · Can we start from a model that already reasons?
 
-**Yes. Keep Qwen3-0.6B and try a short supervised curriculum first.** Our checks covered inference and gradients. We made no optimizer updates. We have no evidence yet that silent steps improve accuracy or make the model better at learning from reinforcement.
+[Current research guide](../review/README.md) · [Why the question changed](../review/technical.md#what-our-earlier-plan-can-establish)
+
+**Yes. Qwen3-0.6B passed our earlier feasibility check.** The supervised curriculum is deferred. Our checks covered inference and gradients. We made no optimizer updates. We have no evidence yet that silent steps improve accuracy or make the model better at learning from reinforcement.
 
 | Topic | Learn the idea | Review the details |
 |---|---|---|

@@ -17,9 +17,9 @@ The retrospective entries reconstruct earlier work. Three Sol agents produced fi
 
 | Task | Agent and model | Status | Evidence and disposition |
 |---|---|---|---|
-| [W24 · D07](../latent-training/recipe-settings.md) | Evidence auditor · Sol 6.2 | Active | Audit a bounded set of published tables and official implementations for statistical and cost claims. |
-| [W23 · D07](../latent-training/recipe-settings.md) | Supervision reviewer · Astra 6.3 | Active | Find attempts to prepare continuous reasoning for later reinforcement, including proposals that combine solutions. Identify a competing design. |
-| [W22 · D07](../latent-training/recipe-settings.md) | Latent RL reviewer · Astra 6.3 | Active | Check existing methods for rewards, gradients and paths beyond the demonstrations. Challenge proposed RL mechanisms. |
+| [W24 · D07](../latent-training/review/audit.md) | Evidence auditor · Sol 6.2 | Reviewed | Rechecked paper arithmetic, candidate budgets and released RL data. Four normalized Math500 overlaps. The matched pause test remains relevant to the deferred curriculum question. No model runs or compute purchases. Agent cost unrecorded. |
+| [W23 · D07](../latent-training/review/technical.md) | Supervision reviewer · Astra 6.3 | Reviewed | ATP-Latent compares starts before and after RL. RDD already uses multiple correct solutions. Rechecked the expected group update. Deferred checkpoint selection by gradient transfer. No model runs or compute purchases. Agent cost unrecorded. |
+| [W22 · D07](../latent-training/review/technical.md) | Latent RL reviewer · Astra 6.3 | Reviewed | Kept the equal-length alternatives and exact answer scoring. The earlier skip-or-take gate never explores two different silent paths at the same length. No model runs or compute purchases. Agent cost unrecorded. |
 | [W20 · D05](../latent-training/platform/pace-review.md) | Curriculum reviewer · Sol 6.2 | Reviewed | Reproduced promotion on format alone even with zero correct. Added the proposed 12-of-32 floor to the shared rule, retained paired exposures and added a regression test. This cutoff is provisional. No models or spend. Agent cost unrecorded. |
 | [W19 · D05](../latent-training/platform/rl-transfer-review.md) | RL methods reviewer · Astra 6.3 | Reviewed | Identical deterministic prefixes can vary the sampled answer while leaving all silent vectors fixed. Added a common skip-or-take choice, an explicit replay check and a synthetic gate-gradient test. No models or spend. Agent cost unrecorded. |
 | [W17 · D05](../latent-training/platform/review.md) | Independent reviewer · Astra 6.3 | Reviewed | The review prompted separate first-token scores, a gradient breakdown by target type and a higher-precision check of the worst case. Keep matching and teacher supervision separate. No training or spend. Agent cost unrecorded. |
@@ -41,33 +41,33 @@ Codex assigned and reviewed the retrospective entries. The team used no training
 
 ### H24 · W24 · What do the reported comparisons measure?
 
-2026-12-31 · Active · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/873e5bb95df6d994eaa092eba159cf7ad9e75bf2)
+2026-12-31 · Reviewed · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/873e5bb95df6d994eaa092eba159cf7ad9e75bf2)
 
 Codex assigned Sol 6.2 (Evidence auditor). Checking arithmetic, reporting and code paths in named sources is bounded.
 
 **Scope and cost** · One bounded evidence memo within 25 minutes for the paired lead report. No training, paid resources, public edits or further delegation.
 
-**Reviewer** · Codex
+**Reviewer** · Codex · Finished 2027-01-01
 
 ### H23 · W23 · Does the initialization question have a direct precedent?
 
-2026-12-31 · Active · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/873e5bb95df6d994eaa092eba159cf7ad9e75bf2)
+2026-12-31 · Reviewed · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/873e5bb95df6d994eaa092eba159cf7ad9e75bf2)
 
 Codex assigned Astra 6.3 (Supervision reviewer). Separating changes to supervision from changes to the learner or reward needs independent judgment.
 
 **Scope and cost** · One bounded evidence memo within 25 minutes for the paired lead report. No training, paid resources, public edits or further delegation.
 
-**Reviewer** · Codex
+**Reviewer** · Codex · Finished 2027-01-01
 
 ### H22 · W22 · How can reinforcement improve the silent computation itself?
 
-2026-12-31 · Active · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/873e5bb95df6d994eaa092eba159cf7ad9e75bf2)
+2026-12-31 · Reviewed · [Input revision](https://github.com/wgzeng-maker/learn-by-doing/tree/873e5bb95df6d994eaa092eba159cf7ad9e75bf2)
 
 Codex assigned Astra 6.3 (Latent RL reviewer). Deciding what survives the nearest RL work affects the research direction.
 
 **Scope and cost** · One bounded evidence memo within 25 minutes for the paired lead report. No training, paid resources, public edits or further delegation.
 
-**Reviewer** · Codex
+**Reviewer** · Codex · Finished 2027-01-01
 
 ### H20 · W20 · Can the schedule advance on formatting alone?
 

@@ -2,6 +2,8 @@
 
 **Technical review**  |  [Start with the two-minute learning guide](recipe.md) · [Working example](platform/first-step.md) · [Source and reproduction steps](platform/reproduce.md)
 
+> **Status · Deferred.** This Qwen plan tests how to teach a silent calculation. The [current guide](review/README.md) and [technical review](review/technical.md) consider what an already trained silent model could learn next.
+
 **Step 1 is complete.** We have run inference, gradient checks and timing probes. No training updates have been made. The numbers marked proposed are starting choices for a small experiment. No result establishes that they are optimal. A run requires a separate reviewed protocol and budget.
 
 [Stage 1 settings](#what-we-would-train) · [When to advance](#what-controls-the-pace) · [Stage 2 implementation plan](#stage-2-implementation-plan) · [References](#open-implementations-to-learn-from)

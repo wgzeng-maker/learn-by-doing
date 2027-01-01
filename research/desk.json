@@ -1,17 +1,27 @@
 {
   "version": 1,
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "mission": "Can an agent turn useful experience into lasting expertise, correct a bad lesson and keep its other skills?",
-  "focus": "D07",
+  "focus": "D08",
   "decisions": [
     {
+      "id": "D08",
+      "status": "Proposed",
+      "title": "Can information left out of a ten-token mixture help the next silent step?",
+      "owner": "Codex",
+      "source": "latent-training/review/technical.md",
+      "reason": "The trained mixture may be a useful starting point, yet leave out information that predicts a better first move. Weiguo wants to test that possibility separately from compression and longer search.",
+      "next": "Review a bounded proposal on the released supervised 1B checkpoint. Check decoder fidelity, gradient cost and simpler rivals before considering a run. No model calls, training or spending authorized by this proposal.",
+      "revisit": "Drop this version if even an answer-aware choice cannot rescue five development errors or if an advance choice fails to beat the unchanged model and a shortlist-only chooser. Retire the special geometry if a simpler method works as well."
+    },
+    {
       "id": "D07",
-      "status": "Approved",
+      "status": "Closed",
       "title": "What can we add to latent reasoning training?",
       "owner": "Codex",
-      "source": "latent-training/options.md",
+      "source": "latent-training/review/technical.md",
       "reason": "Weiguo asked whether a model trained to compress an explanation can learn a better strategy with reinforcement. Related methods already cover much of the proposed work.",
-      "next": "Review the nearest papers and implementations, check for overlapping claims and identify one discriminating test. Literature and design only.",
+      "next": "Keep the ten-token mixture. Test whether omitted state information can choose a better silent step on a new question. The pilot is proposed in D08.",
       "revisit": "Reject any contribution that depends on ignoring a close method or confuses a shorter output with a cheaper or more capable model."
     },
     {
@@ -70,9 +80,9 @@
       "title": "Can several solutions teach one silent step?",
       "owner": "Weiguo",
       "source": "latent-training/options.md",
-      "reason": "Weiguo proposed combining several verified solution paths. We still need to check novelty and determine which states are comparable.",
-      "next": "Price a single written teacher first. Compare diverse paths with repeating one path at matched teacher cost.",
-      "revisit": "Revisit when one verified teacher can solve fresh examples."
+      "reason": "Weiguo proposed teaching one student from several correct solutions. RDD already tested multi-path CODI and distributional supervision. The broad idea has precedent.",
+      "next": "Only return with a specific aggregation rule and a comparison to RDD, diversity selection and repeated single solutions at matched teacher cost.",
+      "revisit": "Revisit if one can explain why the proposed aggregate should transfer to later RL and evaluate it independently of extra teacher compute."
     }
   ],
   "work": [
@@ -360,10 +370,10 @@
       "title": "How can reinforcement improve the silent computation itself?",
       "area": "Literature review",
       "needs": [],
-      "source": "latent-training/recipe-settings.md",
+      "source": "latent-training/review/technical.md",
       "action": "Check existing methods for rewards, gradients and paths beyond the demonstrations. Challenge proposed RL mechanisms.",
       "execution": "Specialist",
-      "state": "Active"
+      "state": "Reviewed"
     },
     {
       "id": "W23",
@@ -372,10 +382,10 @@
       "title": "Does the initialization question have a direct precedent?",
       "area": "Literature review",
       "needs": [],
-      "source": "latent-training/recipe-settings.md",
+      "source": "latent-training/review/technical.md",
       "action": "Find attempts to prepare continuous reasoning for later reinforcement, including proposals that combine solutions. Identify a competing design.",
       "execution": "Specialist",
-      "state": "Active"
+      "state": "Reviewed"
     },
     {
       "id": "W24",
@@ -384,13 +394,58 @@
       "title": "What do the reported comparisons measure?",
       "area": "Literature review",
       "needs": [],
-      "source": "latent-training/recipe-settings.md",
+      "source": "latent-training/review/audit.md",
       "action": "Audit a bounded set of published tables and official implementations for statistical and cost claims.",
       "execution": "Specialist",
-      "state": "Active"
+      "state": "Reviewed"
+    },
+    {
+      "id": "W25",
+      "owner": "Codex",
+      "decision": "D07",
+      "title": "Check the competing explanations and choose one candidate",
+      "area": "Research design",
+      "needs": [
+        "W22",
+        "W23",
+        "W24"
+      ],
+      "source": "latent-training/review/technical.md",
+      "action": "Integrated three reviews, checked primary sources, identified direct precedents, discarded the exposed split, and verified the proposed geometry and scoring with static checks.",
+      "execution": "Lead",
+      "state": "Reviewed"
+    },
+    {
+      "id": "W26",
+      "owner": "Codex",
+      "decision": "D08",
+      "title": "Review the proposal and cost the first comparison",
+      "area": "Research design",
+      "needs": [
+        "W25"
+      ],
+      "source": "latent-training/review/technical.md",
+      "action": "If selected, specify backend, derivative and parity checks, price the separate backward passes and agree on a stop rule. A run would need its own protocol and decision.",
+      "execution": "Lead",
+      "state": "Planned"
     }
   ],
   "experiments": [
+    {
+      "id": "E07",
+      "title": "Can we isolate one silent step?",
+      "status": "Static checks only",
+      "decision": "D07",
+      "scope": "Public papers and releases, 128 artificial states with a 4 MiB sample of real embedding rows, tokenizer checks and grouped development IDs.",
+      "cost": "Local CPU checks and public file reads. No transformer inference, training or paid hardware. Agent cost unrecorded.",
+      "source": "latent-training/review/technical.md",
+      "question": "Can we change one feedback vector beyond the ten selected embeddings while retaining its length and their relative dot products?",
+      "result": "Yes in exact arithmetic. We found 92 exact supervised-training matches in the first 100 draft questions, discarded the selection rule and rebuilt the split.",
+      "estimate": "128 of 128 test edits still changed the input after bfloat16 rounding. No model accuracy estimate.",
+      "interval": "Numerical and file checks only. No sampled accuracy difference to estimate.",
+      "test": "Verified identities, numerical error, analytic derivatives, a synthetic scoring example and split isolation. Audited reported scores separately.",
+      "limit": "Actual hidden states, useful task performance, training gains and novelty remain unverified."
+    },
     {
       "id": "E06",
       "decision": "D05",
@@ -502,6 +557,41 @@
     }
   ],
   "reading": [
+    {
+      "title": "Latent-SFT",
+      "area": "Supervised learning",
+      "url": "https://arxiv.org/abs/2510.15522v2",
+      "source": "latent-training/review/technical.md",
+      "why": "Table 1 compares an embedding mixture with raw feedback while training. It does not test changing the interface later."
+    },
+    {
+      "title": "Latent-GRPO",
+      "area": "Reinforcement learning",
+      "url": "https://arxiv.org/abs/2604.27998v1",
+      "source": "latent-training/review/technical.md",
+      "why": "The model can use more silent steps after RL and still use fewer than a written answer. Check the comparisons and baselines."
+    },
+    {
+      "title": "ATP-Latent",
+      "area": "Starting points",
+      "url": "https://arxiv.org/abs/2601.21598v1",
+      "source": "latent-training/review/technical.md",
+      "why": "Appendix D.1 already compares four starting recipes before and after reinforcement."
+    },
+    {
+      "title": "A Model with No Head and Many Thoughts",
+      "area": "Alternative interface",
+      "url": "https://arxiv.org/abs/2608.31069v1",
+      "source": "latent-training/review/technical.md",
+      "why": "Table 1 shows why coverage with many tries can rise while single-answer accuracy falls."
+    },
+    {
+      "title": "ATLAS",
+      "area": "Choosing a change",
+      "url": "https://arxiv.org/abs/2601.03093v4",
+      "source": "latent-training/review/technical.md",
+      "why": "A small verifier already picks a direction before generation continues. The proposed contribution must go further."
+    },
     {
       "title": "Coconut",
       "area": "Training schedule",
@@ -805,8 +895,11 @@
       "revision": "873e5bb95df6d994eaa092eba159cf7ad9e75bf2",
       "assignedBy": "Codex",
       "started": "2026-12-31",
-      "state": "Active",
-      "reviewer": "Codex"
+      "state": "Reviewed",
+      "reviewer": "Codex",
+      "finished": "2027-01-01",
+      "result": "latent-training/review/technical.md",
+      "outcome": "Kept the equal-length alternatives and exact answer scoring. The earlier skip-or-take gate never explores two different silent paths at the same length. No model runs or compute purchases. Agent cost unrecorded."
     },
     {
       "id": "H23",
@@ -819,8 +912,11 @@
       "revision": "873e5bb95df6d994eaa092eba159cf7ad9e75bf2",
       "assignedBy": "Codex",
       "started": "2026-12-31",
-      "state": "Active",
-      "reviewer": "Codex"
+      "state": "Reviewed",
+      "reviewer": "Codex",
+      "finished": "2027-01-01",
+      "result": "latent-training/review/technical.md",
+      "outcome": "ATP-Latent compares starts before and after RL. RDD already uses multiple correct solutions. Rechecked the expected group update. Deferred checkpoint selection by gradient transfer. No model runs or compute purchases. Agent cost unrecorded."
     },
     {
       "id": "H24",
@@ -833,28 +929,49 @@
       "revision": "873e5bb95df6d994eaa092eba159cf7ad9e75bf2",
       "assignedBy": "Codex",
       "started": "2026-12-31",
-      "state": "Active",
-      "reviewer": "Codex"
+      "state": "Reviewed",
+      "reviewer": "Codex",
+      "finished": "2027-01-01",
+      "result": "latent-training/review/audit.md",
+      "outcome": "Rechecked paper arithmetic, candidate budgets and released RL data. Four normalized Math500 overlaps. The matched pause test remains relevant to the deferred curriculum question. No model runs or compute purchases. Agent cost unrecorded."
     }
   ],
   "briefing": {
-    "decision": "D07",
+    "decision": "D08",
     "revision": 1,
-    "attention": "None",
-    "change": "Review prior work before considering training.",
-    "impact": "Several ideas in the earlier proposal have direct precedents.",
-    "recommendation": "Check what the strongest methods already demonstrate. Keep only a proposal that could change an engineering decision.",
-    "checkpoint": "One teaching guide and one technical review with primary sources.",
-    "ask": "No action or spending required.",
-    "evidence": "E06",
+    "attention": "Optional",
+    "change": "We can start with a released model trained to reason silently. The older two-step recipe is on hold.",
+    "impact": "A ten-token mixture may help at first. The research opportunity is whether what it leaves out can improve the very next step.",
+    "recommendation": "Keep the model fixed. Compare two ways to choose the same small change, one reading the shortlist and the other seeing extra information from the hidden state. Count one final answer.",
+    "checkpoint": "Decide whether to fund a decoder and gradient check. The split, arithmetic and geometry have been checked. No model score yet.",
+    "ask": "No action needed to read the review. A model run would require a separate decision.",
+    "evidence": "E07",
     "options": [
       {
-        "title": "Challenge the evidence",
-        "text": "Show which existing experiment most closely matches the recommendation."
+        "title": "Challenge the claim",
+        "text": "Which existing method most closely reproduces this, and what would make the new comparison unnecessary?"
+      },
+      {
+        "title": "Inspect the recipe",
+        "text": "Walk me through one example, from the training signal to choosing the first silent step on a new problem."
+      },
+      {
+        "title": "Check the cost",
+        "text": "Separate the proposed decoder check, gradient computation and model comparisons before discussing a run."
       }
     ]
   },
   "reports": [
+    {
+      "title": "What can we contribute?",
+      "guide": "latent-training/review/README.md",
+      "review": "latent-training/review/technical.md"
+    },
+    {
+      "title": "What the scores mean",
+      "guide": "latent-training/review/audit-guide.md",
+      "review": "latent-training/review/audit.md"
+    },
     {
       "title": "Training schedule",
       "guide": "latent-training/recipe.md",

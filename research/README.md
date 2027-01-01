@@ -4,13 +4,15 @@
 
 | Current report | Learning guide | Technical review |
 |---|---|---|
-| Training schedule | [Follow one problem](../latent-training/recipe.md) | [Inspect the implementation](../latent-training/recipe-settings.md) |
+| Latent reasoning proposal | [What can we contribute?](../latent-training/review/README.md) | [Prior art, proposed design and stop rules](../latent-training/review/technical.md) |
+| Paper and code audit | [What the scores mean](../latent-training/review/audit-guide.md) | [Four papers checked against their evidence](../latent-training/review/audit.md) |
+| Earlier training schedule | [Follow one problem](../latent-training/recipe.md) | [Inspect the implementation](../latent-training/recipe-settings.md) |
 | Model selection | [Why the score reversed](../latent-training/platform/screen-guide.md) | [Check the numbers](../latent-training/platform/screen-results.md) |
 | Stage 1 cost | [Decide what to budget](../latent-training/platform/cost-guide.md) | [Recalculate the estimate](../latent-training/platform/costs.md) |
 
 [All Step 1 checks](../latent-training/platform/README.md) · [Earlier puzzle pilot](../latent-training/evidence.md)
 
-**Use the existing 0.6B model for the next comparison.** We tested the training signal. A benefit from practicing with silent steps remains unproven.
+**Current question.** Can a model use what its ten-token shortlist leaves out? The [review](../latent-training/review/README.md) recommends testing one adjustment on a released 1B latent model. We checked the data and the math. The experiment is proposed. No accuracy gain has been measured. The older Qwen3-0.6B curriculum remains on hold.
 
 ## Owner briefing
 

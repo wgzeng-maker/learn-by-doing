@@ -2,6 +2,8 @@
 
 **Learning guide · 2 minutes**  |  [Technical review and full schedule](recipe-settings.md#schedule-at-a-glance)
 
+> **Status · Deferred.** This Qwen plan tests how to teach a silent calculation. The [current guide](review/README.md) and [technical review](review/technical.md) consider what an already trained silent model could learn next.
+
 **Where we are.** We checked that a small model can tackle the math and receive a learning signal. Training hasn’t started.
 
 ## Stage 1 · Teach by example

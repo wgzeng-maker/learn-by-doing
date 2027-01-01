@@ -1,8 +1,16 @@
 # Can we teach a model to use a silent step?
 
-**[Learn the training plan](recipe.md) · [Review the implementation](recipe-settings.md) · [Step 1 results](platform/README.md)**
+**[One-minute research brief](review/README.md) · [Full review and proposed experiment](review/technical.md) · [Research desk](../research/README.md)**
 
-Keep Qwen3-0.6B for a controlled comparison. The [first-digit check](platform/first-step.md) shows a signal reaches two silent vectors. We have not tested whether training with those vectors helps.
+Can an existing model make better use of its first silent step? We propose testing a released model that mixes ten token embeddings, then asking whether extra information from its hidden state helps it choose an adjustment. The experiment has no result yet.
+
+**[Learn to read published scores](review/audit-guide.md) · [Inspect the four-paper audit](review/audit.md)**
+
+## Earlier training plan
+
+[Follow one example](recipe.md) · [Review the implementation](recipe-settings.md) · [Step 1 results](platform/README.md)
+
+We retained Qwen3-0.6B as a possible curriculum baseline. The [first-digit check](platform/first-step.md) shows a signal reaches two silent vectors. We have not tested whether training with those vectors helps.
 
 Earlier puzzle pilot. Can a model work out which possibilities belong together, keep that information in a hidden vector, then use a later clue to answer correctly?
 
