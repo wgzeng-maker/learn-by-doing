@@ -4,8 +4,8 @@
 
 | Current report | Learning guide | Technical review |
 |---|---|---|
-| Latent reasoning proposal | [What can we contribute?](../latent-training/review/README.md) | [Prior art, proposed design and stop rules](../latent-training/review/technical.md) |
-| Paper and code audit | [What the scores mean](../latent-training/review/audit-guide.md) | [Four papers checked against their evidence](../latent-training/review/audit.md) |
+| Latent reasoning proposal | [Follow the proposed experiment](../latent-training/review/README.md) | [Prior art, proposed design and stop rules](../latent-training/review/technical.md) |
+| Paper and code audit | [What four experiments actually tested](../latent-training/review/audit-guide.md) | [Four papers checked against their evidence](../latent-training/review/audit.md) |
 | Earlier training schedule | [Follow one problem](../latent-training/recipe.md) | [Inspect the implementation](../latent-training/recipe-settings.md) |
 | Model selection | [Why the score reversed](../latent-training/platform/screen-guide.md) | [Check the numbers](../latent-training/platform/screen-results.md) |
 | Stage 1 cost | [Decide what to budget](../latent-training/platform/cost-guide.md) | [Recalculate the estimate](../latent-training/platform/costs.md) |
@@ -24,8 +24,16 @@ The private desk can hold directions until the next work session. They do not la
 
 Publish both pages together and put the learning guide first. Link them to each other at the top. Keep the decision, evidence, uncertainty and status consistent across versions. When a result changes, correct both pages in the same revision.
 
-- **Learning guide.** Aim for a one- or two-minute read. Explain the question and why it matters. Teach one idea with a worked example, define unfamiliar terms when they first appear and show what a supervisor should watch for. State the recommendation, what might change it and any decision the owner faces. Give the effect size and whether it is statistically significant when applicable.
+- **Learning guide.** Start with a short answer and the decision it informs. Then explain one idea at a time in plain language. Let the experiment determine the length. A reader should understand why we designed the test and how to interpret it without opening the technical review. Keep the setup and rationale on the page. Use links for verification and optional depth.
 - **Technical review.** Give enough detail for a second engineer to challenge or reproduce the work. Include assumptions, design choices, alternatives, exact data and settings, control conditions, code, checks, failures, uncertainty, compute and remaining risks as applicable. Distinguish what ran, what was simulated and what remains proposed. Link primary evidence and name the next decision.
+
+Before publishing, check whether a reader coming to the project for the first time can answer these questions.
+
+1. What problem are we trying to solve? What does the ordinary system do today, and what might be missing?
+2. What input does the model get? Follow one example through training, prediction and scoring. Explain who supplies the correct answer and when each part is allowed to see it.
+3. What changes between the comparisons, what stays fixed, and which alternative explanation does each control address? Identify whether a comparison uses the same trained model or separately trained models.
+4. What did we measure, what did another team report, and what did we invent for illustration? State the unit, denominator, budget, size of the difference and what is known about statistical significance.
+5. What would a win, a loss or an inconclusive outcome mean? Which larger claim would remain open? Give the recommendation and the next decision.
 
 The lead checks both pages against the same evidence. For a new report add its paths to `reports` in [desk.json](desk.json) and link both versions in the relevant notebook. The desk checker verifies that the pair exists and links both ways. The work log, code and data files are supporting material.
 

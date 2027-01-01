@@ -1,12 +1,12 @@
 # Can a model learn to use information omitted by a short token list?
 
-[Short guide](README.md) · [Score audit for readers](audit-guide.md) · [Detailed paper and code audit](audit.md) · [Decision log](../../research/desk.json)
+[Teaching guide](README.md) · [Score audit for readers](audit-guide.md) · [Detailed paper and code audit](audit.md) · [Decision log](../../research/desk.json)
 
-**1 January 2027 · Literature review complete (D07) · Experiment proposed (D08).** We checked the data, tokenizer, arithmetic and a sample of token embeddings. No model inference, training or accuracy measurement took place in this review.
+**1 January 2027 · Literature review complete (D07) · Experiment proposed (D08).** We checked the data, tokenizer, arithmetic and a sample of token embeddings. We ran an arithmetic example with invented inputs and two small regressions. No language model was run or trained, and there is no measured accuracy change for the proposal.
 
 ## Decision
 
-**The first experiment sits between supervised training and reinforcement learning.** Use an existing model, hold its weights fixed, and see if information missing from the ten selected token scores can help it make a better first silent step. Each predictor gets one answer per question. A real training contribution would require an independent test and a later comparison of training recipes.
+**The first experiment sits between supervised training and reinforcement learning.** Use an existing model, hold its weights fixed, and see if information missing from the ten selected token scores can help it make a better first silent step. Each predictor gets one answer per question. The first study can only establish whether the extra input helps the predictor on these cases. A training contribution requires independent confirmation and a later comparison of training recipes.
 
 [Follow one problem](#the-proposed-experiment) · [See a vector change](#one-adjustment-in-three-numbers) · [Inspect the training targets](#what-happens-on-one-question) · [Compare Stage 1 and Stage 2](#when-should-the-extra-path-open)
 
@@ -49,6 +49,8 @@ The state $h$ and the mixture $x$ have the same size but different jobs. We use 
 
 ### One adjustment in three numbers
 
+![The two states differ only in the third coordinate. Both token scores stay the same, so the original blends coincide.](first-step.svg)
+
 Here is the [actual edit rule](feedback.py) in a tiny example. Replace 2,048 coordinates with three and the ten tokens with two. Let the token embeddings be **(1, 0, 0)** and **(0, 1, 0)**. They have equal weight.
 
 - Either hidden state **(1, 1, +1)** or **(1, 1, −1)** gives the same two token scores, 1 and 1. The third coordinate never enters either dot product. We call the part of the state the selected rows cannot measure the **residual**.
@@ -68,7 +70,7 @@ The first two coordinates shrink slightly on **both** turns to make room for the
 <details>
 <summary>Reproduce the three numbers without running a language model</summary>
 
-Run from <code>latent-training/review</code> with NumPy. The two hidden states give opposite residuals and identical choices of input.
+Run from <code>latent-training/review</code> with NumPy. The two hidden states give opposite residuals and identical sets of available inputs.
 
 ```python
 import numpy as np
@@ -104,28 +106,72 @@ For each problem keep the part of that gradient perpendicular to its ten token v
 
 ### What happens on one question
 
-**Imagine the pencil question is in the group of 23 held aside.** The numbers below illustrate the procedure. They are invented, including the model’s predictions. Only the vector arithmetic above was computed.
+**What is measured here?** [The worked example](worked_example.py) computes a direction, three next inputs and two predictors’ decisions from **constructed** data. We chose the inputs, gradients, example answers and probabilities to demonstrate a specific dependency. This calculation tests the procedure. It supplies zero evidence for that dependency in a trained transformer.
 
-**Before seeing any answer to this question.** On the other 69 questions, each predictor would learn to estimate how much each turn would change the probability of the correct answer. It gets no solution text. For this question both see the same shortlist and the same three available actions. Predictor B also sees the residual. Leaving the vector alone always has a predicted change of zero.
+**What changes between the illustration and the proposed test?**
 
-| Predictor on the held-aside pencil question | Predicted change for + | Predicted change for − | Action locked before scoring |
+| Part | Runnable example | Proposed language-model test |
+|---|---|---|
+| State and candidates | 3 coordinates, 2 fixed tokens | 2,048 coordinates, 10 tokens chosen anew at each silent step |
+| Direction fit | Two invented gradients along one common axis after projection | 32 disjoint practice problems, with gradients through the actual remaining steps. Stop with fewer than 16 usable gradients. |
+| Choosing the first input | Fit on two constructed rows, predict on the pencil example | Fit on 69 questions, predict on 23, repeat over four fixed groups |
+| Consequences of each choice | Assigned values to make success and failure easy to audit | Recompute the continuation of the frozen model from that input |
+| Claim supported | The selection code can use a planted difference and can also make a mistake | Only a future run could show whether this is useful on real hidden states |
+
+#### Fit on practice questions
+
+Take the [two states above](#one-adjustment-in-three-numbers). The example uses identical shortlist features for both cases. This is deliberate. Real problems can have different shortlists. A real predictor could exploit those differences even without the residual.
+
+| Practice question | Third coordinate | Probability of the correct answer if unchanged | If turned + | If turned − | Two training targets, in percentage points |
+|---|---:|---:|---:|---:|---:|
+| 1 | +1 | 40% | 60% | 10% | +20, −30 |
+| 2 | −1 | 40% | 10% | 60% | −30, +20 |
+
+Each probability comes from a separate hypothetical distribution over answers, so they need not add up to 100%. The targets subtract the unchanged probability within each row. For example, 60% − 40% gives a target of +20 points. We would use the answer key to compute these labels on practice rows. The predictor never sees the answer key as an input.
+
+Predictor A gets identical features on the two practice questions. Its best prediction must be the same for both. Predictor B also sees a residual whose sign differs. The two predictors use the same regression method and penalty. Each predicts two numbers, one expected gain for each turn. To act, select the largest of the two estimates and zero, preferring no change on a tie. This is supervised learning. There is no switching between verbal and latent modes here.
+
+#### Predict on the pencil question
+
+Give the pencil question the same illustrative hidden state as question 1. Before using any outcome from that question, the [reference regression](choice.py) gives the following estimates.
+
+| Available information | Predicted change for + | Predicted change for − | First input selected |
 |---|---:|---:|---|
-| A · Shortlist alone | −2 percentage points | −3 percentage points | Keep the mixture |
-| B · Shortlist and residual | +4 percentage points | −1 percentage point | Take the positive turn |
+| A · Shortlist alone | −3.9 points | −3.9 points | Keep the mixture |
+| B · Shortlist and residual | +8.8 points | −16.2 points | Positive turn |
 
-The “+” turn could help or hurt. A predicts that both turns would hurt. B expects a four-point benefit from “+,” so it chooses that input. The predictors never output a pencil count. They have no control over switching between text and silent reasoning.
+A keeps the mixture because both changes look harmful. B chooses + because practice favored that turn for the positive residual. Neither predictor gives a pencil count. The smaller estimates relative to the raw targets reflect the regularization penalty. These are calculated predictions on artificial features. They are **not measured accuracy changes**.
 
-**What the evaluator reveals after the choice.** In practice we would precompute the three possible results and hide them from the predictors. Start three copies with identical question history and cached attention values. Feed each a different first vector. If calibration picked four silent steps, for example, each copy now gets three more. Recompute every later step from that copy’s own history using the normal mixing rule with a common stopping constraint. For this test the only answer allowed is a single integer from 1 to 999. This makes every possible answer a single token and lets us measure its probability exactly within that set. Each copy selects its highest-probability number.
+<details>
+<summary>Verify the regression and check that hidden outcomes cannot affect the decision</summary>
 
-| First input | Model’s top answer | Probability of the true answer 42 | Top answer correct? | Scored for |
+Run `python worked_example.py` from `latent-training/review` with NumPy. The script uses [direction.py](direction.py) and [feedback.py](feedback.py), then checks the selected actions against [choice.py](choice.py) with three different dummy outcome rows for the pencil example.
+
+For the two practice problems and the held-aside example, the ordered token rows, probabilities and input mixtures are identical. The fourth feature block, the state recoverable from the score differences, is zero. Its cosine kernel is zero by convention. Averaging those four kernels gives 0.75 in each entry of the shortlist matrix. The extra residual kernel has entries +1 for matching signs and −1 for opposite signs. Averaging it with the shortlist gives 0.875 for matching signs and −0.125 for opposite signs.
+
+For either feature matrix, add one to every kernel entry for the regularized intercept. With fit indices $T$ and the new row $j$, let $K$ denote this augmented matrix. Solve for the two-column targets $Y$ using ridge coefficient 1. The two predictions are $K_{jT}(K_{TT}+I)^{-1}Y$. The exact values are (−7/180, −7/180) for A and (53/600, −97/600) for B, in probability units. The displayed values multiply by 100 and round to tenths of a percentage point.
+
+This construction deliberately makes B’s extra feature perfectly predictive on the practice examples. It tests neither the frequency of such cases nor the difficulty of recognizing them among thousands of irrelevant coordinates.
+
+</details>
+
+#### Reveal one outcome per predictor
+
+For the real test, we would compute three continuations offline from identical question history and cached attention values. Feed each a different first vector. If calibration picked four silent steps, each continuation would get three more. Recompute the later steps from each continuation’s own history using the usual mixing rule and a common stopping constraint. Restrict the answer to the 999 one-token integers from 1 through 999. That lets us observe the probability of every allowed answer without repeated sampling.
+
+Here is **one invented set of consequences** for the pencil question. The right answer is 42.
+
+| First input | Model’s top answer | Probability assigned to 42 | Top answer correct? | Whose score uses this row? |
 |---|---:|---:|---|---|
 | Original | 48 | 30% | No | Unmodified model and A |
 | Positive turn | 42 | 51% | Yes | B |
 | Negative turn | 35 | 9% | No | Neither predictor |
 
-**How a row teaches the predictors.** When this problem serves as a practice row in a different round of the 69/23 split, the two training targets would be **+21 percentage points** (51% − 30%) and **−21 points** (9% − 30%). Each predictor fits two numbers with a regularized linear regression. Its decision rule then chooses the largest of the two estimates and zero. This is supervised learning from measured outcomes. The primary score is whether the chosen answer is right. We also report probability because a change can make 42 more likely even if 48 still wins.
+B had **predicted** a gain of 8.8 points. The **assigned outcome** for + is a gain of 21 points (51% − 30%). A poor magnitude prediction can still select the right input. In a different round that uses the pencil problem for practice, its two targets would be +21 and −21 points. In the round scored here, both targets remain hidden until the choice is fixed.
 
-**How a row tests the predictors.** For the round shown, all three outcomes stay hidden from both predictors during fitting and choice. We would store the three runs once and look up only the selected result when scoring each predictor. A gets zero and B gets one. In deployment we would run only the chosen continuation and pay the additional cost of computing the choice. The experiment pays for all three to measure missed opportunities and provide training targets for other folds. This distinction is why the best of three is never the reported accuracy of either predictor.
+**Now reverse the outcome.** Keep every input and both decisions the same. Suppose instead that the unchanged answer is 42, the positive turn gives 48 and the negative turn gives 35. Now B breaks a correct answer. An evaluator allowed to choose after seeing the answer key scores one in both scenarios. The advance decision gains one in the first and loses one in the second, relative to A. That is why we separately measure the best possible choice, the learned choice and the damage it causes.
+
+In the proposed test, all three branches for a question stay in the same fold. A deployment would pay for the choice and one continuation. The offline comparison pays for all three and reuses those same results across predictors. It would not pay for three continuations per predictor.
 
 ### How to interpret the outcome
 
@@ -434,7 +480,7 @@ Keep the Qwen setup for the question of curriculum readiness. Adapting it to a d
 
 ## Reproduce the static checks
 
-**What ran.** Small array operations, table arithmetic, public configuration and tokenizer inspection, release question matching and selection of development IDs. No transformer forward pass, fit to real scores, optimizer step, accelerator rental or model benchmark. Agent usage was not metered here. Structural checks are deterministic observations under specified inputs. Statistical significance does not apply to the identities or file counts.
+**What ran.** The [three-number example](worked_example.py) with invented training rows, small array operations, table arithmetic, public configuration and tokenizer inspection, release question matching and selection of development IDs. No transformer forward pass, fit to real scores, optimizer step, accelerator rental or model benchmark. Agent usage was not metered here. Structural checks are deterministic observations under specified inputs. Statistical significance does not apply to the identities or file counts.
 
 | Embedding check | Outcome |
 |---|---|
@@ -450,9 +496,10 @@ With the **first random axis only** on the same 128 synthetic states, all edits 
 
 These are deliberately artificial hidden states. The token set is restricted to the beginning of the vocabulary. The checks establish arithmetic feasibility, without any inference about real state geometry, useful abbreviations, or model accuracy. Numeric roundoff depends on BLAS and software versions.
 
-Start in `latent-training/review` in a complete checkout with Python 3.12 and NumPy 2.5.5. We used tokenizers 0.22.2 and PyArrow 19.0.1 for optional external-file checks. The first six commands below work offline.
+Start in `latent-training/review` in a complete checkout with Python 3.12 and NumPy 2.5.5. We used tokenizers 0.22.2 and PyArrow 19.0.1 for optional external-file checks. The first seven commands below work offline. The first reproduces the teaching example with invented inputs and outcomes.
 
 ```sh
+python worked_example.py
 python checks.py
 python choice.py
 python direction.py
@@ -519,4 +566,4 @@ To replay, send each `arxiv_api_search_query` to `https://export.arxiv.org/api/q
 - **Codex, lead** cross-checked the results, derived and tested the local edit, proposed the common action menu and feature comparison, prepared the development IDs and integrated the decision. We keep W22's equal-length comparison and a controlled decoder. W23's selector remains parked because a gradient proxy adds another variable and cannot resolve the write question. W24's pauses remain necessary when comparing curriculum architectures. They change too much for this within-checkpoint test.
 - **Owner decision still open.** Whether to budget a decoder check, direction fit and development screen on the existing Llama checkpoint. D08 is proposed only. If it goes forward, publish a separate run protocol with a frozen version, reviewer, timing guard and total cap. Stop on a failed port. No decision is needed to read or reproduce the arithmetic.
 
-[Return to the short guide](README.md) · [Research desk](../../research/README.md)
+[Return to the teaching guide](README.md) · [Research desk](../../research/README.md)

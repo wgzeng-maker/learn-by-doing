@@ -6,7 +6,7 @@
 
 **Specialist report · two linked versions**
 
-Write a short teaching guide for the owner and a technical review for the team. The guide should teach one concept through an example, explain the recommendation and identify the next decision. Put the evidence, controls, limitations and reproducible procedure in the technical review. Follow the [report checklist](../research/README.md#two-versions-of-every-report).
+Write a teaching guide for the owner and a technical review for the team. Open the guide with the decision. Walk through the ordinary setup, why each change matters, what the model sees before and after the change, and how one answer earns its score. Keep the guide readable on its own. Include the exact data, controls, limitations and reproducible procedure in the technical review. Follow the [report checklist](../research/README.md#two-versions-of-every-report).
 
 **Review questions**
 

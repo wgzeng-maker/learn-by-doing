@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="362" viewBox="0 0 820 362" role="img" aria-labelledby="title desc">
+  <title id="title">Two states can produce exactly the same next input</title>
+  <desc id="desc">The toy model's two token embeddings read the first two coordinates. Both states score the tokens one and one, and their blends are identical. A predictor with access to the third coordinate can distinguish plus one from minus one. The two states are illustrative.</desc>
+  <defs>
+    <style>
+      text { font-family: "DejaVu Sans", Arial, sans-serif; fill:#173446; font-size:19px }
+      .label { font-weight:600; font-size:18px; fill:#324e5f }
+      .num { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size:22px; text-anchor:middle }
+      .strong { font-weight:bold; fill:#883d12 }
+      .same { fill:#0b5e59; font-weight:600 }
+      .lead { font-weight:700; font-size:23px }
+      .link { fill:none; stroke:#537485; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+    </style>
+    <g id="arrow"><path d="M0 0h43m-8 -7 8 7-8 7" class="link"/></g>
+    <g id="row">
+      <rect x="87" y="-24" width="171" height="48" rx="6" fill="#f0f3f6"/>
+      <rect x="201" y="-24" width="57" height="48" rx="6" fill="#ffe2c6"/>
+      <path d="M144 -19v38" stroke="#c8d1d9"/>
+      <text x="115" y="8" class="num">1</text>
+      <text x="173" y="8" class="num">1</text>
+      <use href="#arrow" x="274"/>
+      <rect x="333" y="-24" width="110" height="48" rx="6" fill="#e0f2ee"/>
+      <path d="M388 -19v38" stroke="#afcfc8"/>
+      <text x="361" y="8" class="num same">1</text>
+      <text x="415" y="8" class="num same">1</text>
+      <use href="#arrow" x="460"/>
+      <rect x="519" y="-24" width="267" height="48" rx="6" fill="#e0f2ee"/>
+      <path d="M608 -19v38m89 -38v38" stroke="#afcfc8"/>
+      <text x="564" y="8" class="num same">0.5</text>
+      <text x="652" y="8" class="num same">0.5</text>
+      <text x="742" y="8" class="num same">0</text>
+    </g>
+  </defs>
+  <rect width="820" height="362" rx="12" fill="#fcfdfd"/>
+  <text x="27" y="40" class="lead">Which difference disappears in the blend?</text>
+  <g class="label" text-anchor="middle">
+    <text class="label" x="172" y="88">Hidden state</text>
+    <text class="label" x="388" y="88">Token scores</text>
+    <text class="label" x="652" y="88">Next input</text>
+  </g>
+  <use href="#row" y="136"/>
+  <use href="#row" y="207"/>
+  <text x="26" y="143" class="label">Q1</text>
+  <text x="26" y="214" class="label">Q2</text>
+  <text x="229" y="144" class="num strong">+1</text>
+  <text x="229" y="215" class="num strong">−1</text>
+  <path d="M28 260H792" stroke="#ccd8df"/>
+  <rect x="28" y="282" width="15" height="15" rx="3" fill="#0b736b"/>
+  <text x="57" y="297">A sees the same tokens and scores for both questions.</text>
+  <rect x="28" y="318" width="15" height="15" rx="3" fill="#b6520e"/>
+  <text x="57" y="333">B also sees the third number, which distinguishes them.</text>
+</svg>
