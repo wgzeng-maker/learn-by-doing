@@ -1,6 +1,6 @@
 # Can we teach a model to use a silent step?
 
-**[One-minute research brief](review/README.md) · [Full review and proposed experiment](review/technical.md) · [Research desk](../research/README.md)**
+**[Short research guide](review/README.md) · [Follow one question](review/technical.md#what-happens-on-one-question) · [Technical review](review/technical.md) · [Research desk](../research/README.md)**
 
 Can an existing model make better use of its first silent step? We propose testing a released model that mixes ten token embeddings, then asking whether extra information from its hidden state helps it choose an adjustment. The experiment has no result yet.
 
