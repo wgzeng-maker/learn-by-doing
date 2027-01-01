@@ -963,6 +963,11 @@
   },
   "reports": [
     {
+      "title": "Evaluating a hidden skill",
+      "guide": "latent-training/lead/skill.md",
+      "review": "latent-training/lead/skill-review.md"
+    },
+    {
       "title": "When to train the switch",
       "guide": "latent-training/lead/switching.md",
       "review": "latent-training/lead/switching-review.md"

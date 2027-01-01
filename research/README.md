@@ -4,6 +4,7 @@
 
 | Current report | Learning guide | Technical review |
 |---|---|---|
+| Evaluating a hidden skill | [One problem, three checks](../latent-training/lead/skill.md) | [Cross-field evidence and verified counts](../latent-training/lead/skill-review.md) |
 | When to train the switch | [Follow one practice problem](../latent-training/lead/switching.md) | [Compare training sequences](../latent-training/lead/switching-review.md) |
 | Leading a research review | [Make a decision on real results](../latent-training/lead/README.md) | [Review the evidence](../latent-training/lead/review.md) |
 | Latent reasoning proposal | [Follow the proposed experiment](../latent-training/review/README.md) | [Prior art, proposed design and stop rules](../latent-training/review/technical.md) |

@@ -1,5 +1,7 @@
 # Can we teach a model to use a silent step?
 
+[How do we know silent reasoning helps?](lead/skill.md) · [Evidence and evaluation design](lead/skill-review.md)
+
 [When should we teach switching?](lead/switching.md) · [Compare prior training recipes](lead/switching-review.md)
 
 **[Start with one question](review/README.md) · [Check the worked example](review/technical.md#what-happens-on-one-question) · [Technical review](review/technical.md) · [Research desk](../research/README.md)**
