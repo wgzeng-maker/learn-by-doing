@@ -6,6 +6,8 @@ A trained model can keep working without writing a word. It feeds a blend of ten
 
 **[Learn to read published scores](review/audit-guide.md) · [Inspect the four-paper audit](review/audit.md)**
 
+[Lead a research review](lead/README.md) · [Practice five decisions](lead/practice.md) · [Check the evidence](lead/review.md)
+
 ## Earlier training plan
 
 [Follow one example](recipe.md) · [Review the implementation](recipe-settings.md) · [Step 1 results](platform/README.md)

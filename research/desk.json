@@ -963,6 +963,11 @@
   },
   "reports": [
     {
+      "title": "Leading a research review",
+      "guide": "latent-training/lead/README.md",
+      "review": "latent-training/lead/review.md"
+    },
+    {
       "title": "What can we contribute?",
       "guide": "latent-training/review/README.md",
       "review": "latent-training/review/technical.md"

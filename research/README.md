@@ -4,6 +4,7 @@
 
 | Current report | Learning guide | Technical review |
 |---|---|---|
+| Leading a research review | [Make a decision on real results](../latent-training/lead/README.md) | [Review the evidence](../latent-training/lead/review.md) |
 | Latent reasoning proposal | [Follow the proposed experiment](../latent-training/review/README.md) | [Prior art, proposed design and stop rules](../latent-training/review/technical.md) |
 | Paper and code audit | [What four experiments actually tested](../latent-training/review/audit-guide.md) | [Four papers checked against their evidence](../latent-training/review/audit.md) |
 | Earlier training schedule | [Follow one problem](../latent-training/recipe.md) | [Inspect the implementation](../latent-training/recipe-settings.md) |
@@ -34,6 +35,8 @@ Before publishing, check whether a reader coming to the project for the first ti
 3. What changes between the comparisons, what stays fixed, and which alternative explanation does each control address? Identify whether a comparison uses the same trained model or separately trained models.
 4. What did we measure, what did another team report, and what did we invent for illustration? State the unit, denominator, budget, size of the difference and what is known about statistical significance.
 5. What would a win, a loss or an inconclusive outcome mean? Which larger claim would remain open? Give the recommendation and the next decision.
+
+For each major decision, let the reader practice it. Present the evidence, invite a recommendation and explain which assumptions would change the answer. The [leadership cases](../latent-training/lead/practice.md) give examples.
 
 The lead checks both pages against the same evidence. For a new report add its paths to `reports` in [desk.json](desk.json) and link both versions in the relevant notebook. The desk checker verifies that the pair exists and links both ways. The work log, code and data files are supporting material.
 
