@@ -27,3 +27,9 @@ Think of a classifier that first sees random parts of a bird. The chooser learns
 We have no answer key for the exact vectors a model should think with. Neither did AVTR. Its advantage was an observable target for what those vectors should preserve. Our analogue could be a verified intermediate result or a graph state on problems where one is available. This would test a specific skill. It could also bias the model toward one solution method.
 
 For our next design review, distinguish a skill that fails in isolation, a skill that fails only after a switch, and a useful skill the model rarely chooses. They call for different fixes. [The proposed decision rules](avtr-review.md#when-to-pause-or-repeat-a-phase) are untested.
+
+## What our discussion added
+
+Weiguo asked whether a simpler system could zoom in on the label and show it to the model. AVTR saves a second image-processing pass at inference, but the paper leaves the comparison with an equally resourced crop selector open. He also noticed the continuity between practice and deployment. Replay uses a caption or reconstruction request. From reflection onward, the actual question guides the work. Whether that continuity eases training is a hypothesis.
+
+Codex proposed borrowing the authors’ filter for clues. Try a teacher’s hint with a student and see whether the student does better than without it. The hard part is teaching the student to recover what mattered when the hint disappears. [Where the discussion paused](../../research/discussion.md)

@@ -2,6 +2,7 @@
 
 For this repository, read [the research desk](research/README.md) and the focus decision in [desk.json](research/desk.json) before resuming research. The project owner sets direction. Codex leads both research and engineering.
 
+- Read [where the research discussion left off](research/discussion.md) alongside the decision register when resuming. After a substantive change, update the open question, attribution and status there. Keep exploratory suggestions distinct from commitments.
 - In the project owner’s own session, check the private Research Desk inbox when available. Treat saved requests as context for the next discussion. Resolve conflicts with the owner’s latest instructions. Never publish private directions or infer spending permission from a note.
 - Brief the owner on the material change, relevance, recommendation, next checkpoint and any decision they need to make. Keep routine details in the linked records. Consult [the multi-agent design sources](research/multi-agent.md) when deciding whether to split work.
 - Stay within the assignment. A planned task records an idea for future work. Readiness alone grants no authority to launch it or spend money.

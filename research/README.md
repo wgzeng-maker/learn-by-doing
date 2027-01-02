@@ -1,5 +1,7 @@
 # Research desk
 
+**[Resume the research discussion](discussion.md)** · Current question, working agreements and unresolved ideas.
+
 [Multi-agent work log and model policy](delegation.md) · [Why delegate?](multi-agent.md) · [Project vision](../README.md) · [Training notebook](../latent-training/README.md) · [Current records](desk.json) · [History](https://github.com/wgzeng-maker/learn-by-doing/commits/main/research/desk.json)
 
 | Current report | Learning guide | Technical review |

@@ -41,3 +41,11 @@ Adaptive reasoning describes deciding how to reason at runtime. An **adaptive cu
 | The selector changes which states the model encounters | Try a short reader update on those states with the selector frozen. Test against an equal-budget continuation and remeasure the realized choices. |
 
 Before each iteration set a cost cap, a minimum worthwhile improvement and an acceptable regression margin. Pause to compare paired accuracy, completion and cost on the same cases, including a transfer set. Use uncertainty across problem families and independent runs. If the target is met and the safeguards hold, stop and confirm once on fresh data. If the estimate is inconclusive, diagnose the uncertainty or stop at the cap. If performance degrades, restore the earlier checkpoint and change one suspected cause. No universal numeric threshold follows from these papers.
+
+## Open questions from the reading discussion
+
+**Simpler alternative raised by Weiguo.** [Section 2](https://arxiv.org/pdf/2611.24161v1#page=3) acknowledges crop, zoom and re-encoding tools. I found no matched comparison in [Appendix B](https://arxiv.org/pdf/2611.24161v1#page=16) against a separate question-conditioned crop selector using the same backbone, source resolution and inference budget. The extra crop in Appendix C is used to select training examples with reference-answer access. A deployed crop selector would have to find it unaided. A fair comparison would include selection and re-encoding time and report training cost separately.
+
+**Prompt continuity raised by Weiguo.** Stages 0 and 1 share the visual query mechanism. They change both the prompt and target. From stage 1 onward, the model receives the task question. This design is compatible with a smoother transition. The paper does not isolate the effect of prompt continuity.
+
+**Proposed analogy from Codex.** A candidate clue for general reasoning might be a hint that helps the student across repeated attempts. Check against no hint and a length-matched irrelevant hint, exclude answer leakage, and repeat the comparison on fresh problems without supplying hints at deployment. Keep the data used to select clues separate from evaluation. Which objective would teach a model to produce the useful information remains open. [Discussion record](../../research/discussion.md)
