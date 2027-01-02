@@ -1,5 +1,7 @@
 # Learn by Doing · Project handoff
 
+Latent reasoning work continues in [its own repository](https://github.com/wgzeng-maker/latent-reasoning). Resume that project from [its current discussion](https://github.com/wgzeng-maker/latent-reasoning/blob/main/research/discussion.md). This repository retains the earlier record.
+
 For this repository, read [the research desk](research/README.md) and the focus decision in [desk.json](research/desk.json) before resuming research. The project owner sets direction. Codex leads both research and engineering.
 
 - Read [where the research discussion left off](research/discussion.md) alongside the decision register when resuming. After a substantive change, update the open question, attribution and status there. Keep exploratory suggestions distinct from commitments.

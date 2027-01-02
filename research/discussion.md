@@ -1,5 +1,7 @@
 # Where we left off
 
+Latent reasoning work continues in [its own repository](https://github.com/wgzeng-maker/latent-reasoning). Resume that project from [its current discussion](https://github.com/wgzeng-maker/latent-reasoning/blob/main/research/discussion.md). This repository retains the earlier record.
+
 [Research desk](README.md) · [Decision register](desk.json) · [Project origins and contributions](../research-decisions.md)
 
 **1 January 2027 · Next discussion.** What can we teach a silent reasoning step to preserve if we have no example of the right hidden vector? Can we test whether the model uses it without forcing it to follow one written solution?

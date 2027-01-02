@@ -6,15 +6,13 @@ I can work with the same AI agent for six months, run hundreds of experiments wi
 
 I think that’s the biggest bottleneck in getting an agent to develop real expertise on the job.
 
-[Research desk · Team roles, active question and experiment records](research/README.md)
-
 [How this project took shape · research decisions and who did what](research-decisions.md)
 
-[Engineering note · How should the model switch between latent reasoning and words?](latent-switching.md)
+## Latent reasoning has its own repository
 
-[Training notebook · What we tested and what to try next](latent-training/README.md)
+Can a model keep several possibilities open during a silent step and use a later clue to choose between them? We’re pursuing that question in [Latent Reasoning](https://github.com/wgzeng-maker/latent-reasoning). The [current discussion](https://github.com/wgzeng-maker/latent-reasoning/blob/main/research/discussion.md) and [training notebook](https://github.com/wgzeng-maker/latent-reasoning/tree/main/latent-training) live there.
 
-[Training recipe · How we plan to teach a silent step](latent-training/recipe.md)
+The [earlier research desk](research/README.md), [switching diagrams](latent-switching.md) and [training notes](latent-training/README.md) remain here as a record of how the work began.
 
 ## Why I care about learning by doing
 
