@@ -1,5 +1,7 @@
 # Can we teach a model to use a silent step?
 
+[AVTR and GFNet in pictures](lead/avtr.md) · [Training and routing details](lead/avtr-review.md)
+
 [How do we know silent reasoning helps?](lead/skill.md) · [Evidence and evaluation design](lead/skill-review.md)
 
 [When should we teach switching?](lead/switching.md) · [Compare prior training recipes](lead/switching-review.md)

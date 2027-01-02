@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="598" viewBox="0 0 1080 598" role="img" aria-labelledby="title desc">
+<title id="title">GFNet  /  Who learns at each stage?</title><desc id="desc">First the reader learns from random crops. Then the chooser learns with a frozen reader. Finally the reader adapts to the frozen selection policy.</desc>
+<rect width="100%" height="100%" rx="24" fill="#f6f8fb"/>
+<text x="36" y="50" fill="#132c40" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="35" font-weight="bold">GFNet  /  Who learns at each stage?</text>
+<text x="36" y="89" fill="#425971" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="25" font-weight="normal">A bird photo is the input. The task is to identify the species.</text>
+<text x="52" y="185" fill="#425971" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="32" font-weight="bold">1</text>
+<rect x="100" y="128" width="268" height="95" rx="15" stroke="#c7d4de" stroke-width="2" fill="#ffffff"/>
+<text x="234.0" y="167" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Random crops</text>
+<text x="234.0" y="200" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Program chooses</text>
+<path d="M373 175 l50 0" stroke="#63768a" stroke-width="3" fill="none"/>
+<path d="M423 175 l-12 -7 v14Z" fill="#63768a"/>
+<rect x="428" y="128" width="231" height="95" rx="15" stroke="#6bbca9" stroke-width="2" fill="#dcf5ec"/>
+<text x="543.5" y="167" fill="#006350" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Bird classifier</text>
+<text x="543.5" y="200" fill="#006350" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Learns</text>
+<path d="M664 175 l50 0" stroke="#63768a" stroke-width="3" fill="none"/>
+<path d="M714 175 l-12 -7 v14Z" fill="#63768a"/>
+<rect x="719" y="128" width="328" height="95" rx="15" stroke="#c7d4de" stroke-width="2" fill="#ffffff"/>
+<text x="883.0" y="167" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Training goal</text>
+<text x="883.0" y="200" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Build recognition</text>
+<text x="52" y="315" fill="#425971" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="32" font-weight="bold">2</text>
+<rect x="100" y="258" width="268" height="95" rx="15" stroke="#6bbca9" stroke-width="2" fill="#dcf5ec"/>
+<text x="234.0" y="297" fill="#006350" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Learned crops</text>
+<text x="234.0" y="330" fill="#006350" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Chooser learns</text>
+<path d="M373 305 l50 0" stroke="#63768a" stroke-width="3" fill="none"/>
+<path d="M423 305 l-12 -7 v14Z" fill="#63768a"/>
+<rect x="428" y="258" width="231" height="95" rx="15" stroke="#bdcbd7" stroke-width="2" fill="#eaf0f6"/>
+<text x="543.5" y="297" fill="#425971" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Bird classifier</text>
+<text x="543.5" y="330" fill="#425971" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Frozen</text>
+<path d="M664 305 l50 0" stroke="#63768a" stroke-width="3" fill="none"/>
+<path d="M714 305 l-12 -7 v14Z" fill="#63768a"/>
+<rect x="719" y="258" width="328" height="95" rx="15" stroke="#c7d4de" stroke-width="2" fill="#ffffff"/>
+<text x="883.0" y="297" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Training goal</text>
+<text x="883.0" y="330" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Find useful details</text>
+<text x="52" y="445" fill="#425971" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="32" font-weight="bold">3</text>
+<rect x="100" y="388" width="268" height="95" rx="15" stroke="#bdcbd7" stroke-width="2" fill="#eaf0f6"/>
+<text x="234.0" y="427" fill="#425971" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Learned crops</text>
+<text x="234.0" y="460" fill="#425971" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Chooser frozen</text>
+<path d="M373 435 l50 0" stroke="#63768a" stroke-width="3" fill="none"/>
+<path d="M423 435 l-12 -7 v14Z" fill="#63768a"/>
+<rect x="428" y="388" width="231" height="95" rx="15" stroke="#6bbca9" stroke-width="2" fill="#dcf5ec"/>
+<text x="543.5" y="427" fill="#006350" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Bird classifier</text>
+<text x="543.5" y="460" fill="#006350" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Learns again</text>
+<path d="M664 435 l50 0" stroke="#63768a" stroke-width="3" fill="none"/>
+<path d="M714 435 l-12 -7 v14Z" fill="#63768a"/>
+<rect x="719" y="388" width="328" height="95" rx="15" stroke="#c7d4de" stroke-width="2" fill="#ffffff"/>
+<text x="883.0" y="427" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Training goal</text>
+<text x="883.0" y="460" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Adapt to those crops</text>
+<text x="36" y="534" fill="#006350" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="24" font-weight="bold">Green means weights change. A frozen component still runs.</text>
+<text x="36" y="570" fill="#425971" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="23" font-weight="normal">The classifier also sees a low-resolution view of the whole photo.</text></svg>

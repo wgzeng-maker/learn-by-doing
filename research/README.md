@@ -4,6 +4,7 @@
 
 | Current report | Learning guide | Technical review |
 |---|---|---|
+| AVTR and GFNet | [Two training diagrams](../latent-training/lead/avtr.md) | [Objectives, gates and when to repeat](../latent-training/lead/avtr-review.md) |
 | Evaluating a hidden skill | [One problem, three checks](../latent-training/lead/skill.md) | [Cross-field evidence and verified counts](../latent-training/lead/skill-review.md) |
 | When to train the switch | [Follow one practice problem](../latent-training/lead/switching.md) | [Compare training sequences](../latent-training/lead/switching-review.md) |
 | Leading a research review | [Make a decision on real results](../latent-training/lead/README.md) | [Review the evidence](../latent-training/lead/review.md) |

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="802" viewBox="0 0 1080 802" role="img" aria-labelledby="title desc">
+<title id="title">AVTR  /  What is the model learning?</title><desc id="desc">One example of replay, reflection, answer training and two sequential choices for visual and written reasoning.</desc>
+<rect width="100%" height="100%" rx="24" fill="#f6f8fb"/>
+<text x="38" y="53" fill="#132c40" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="36" font-weight="bold">AVTR  /  What is the model learning?</text>
+<text x="38" y="94" fill="#425971" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="normal">Example   /   What is the price on the shelf below the coffee?</text>
+<text x="38" y="198" fill="#132c40" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">0   Replay</text>
+<rect x="267" y="144" width="348" height="95" rx="15" stroke="#c7d4de" stroke-width="2" fill="#ffffff"/>
+<text x="441.0" y="183" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Photo + replay prompt</text>
+<text x="441.0" y="216" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">64 visual queries</text>
+<path d="M621 191 l62 0" stroke="#63768a" stroke-width="3" fill="none"/>
+<path d="M683 191 l-12 -7 v14Z" fill="#63768a"/>
+<rect x="690" y="144" width="351" height="95" rx="15" stroke="#8cb5ea" stroke-width="2" fill="#e5f0ff"/>
+<text x="865.5" y="183" fill="#154f8a" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Whole photo</text>
+<text x="865.5" y="216" fill="#154f8a" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Visual target</text>
+<text x="38" y="320" fill="#132c40" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">1   Reflection</text>
+<rect x="267" y="266" width="348" height="95" rx="15" stroke="#c7d4de" stroke-width="2" fill="#ffffff"/>
+<text x="441.0" y="305" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Photo + price question</text>
+<text x="441.0" y="338" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">64 visual queries</text>
+<path d="M621 313 l62 0" stroke="#63768a" stroke-width="3" fill="none"/>
+<path d="M683 313 l-12 -7 v14Z" fill="#63768a"/>
+<rect x="690" y="266" width="351" height="95" rx="15" stroke="#8cb5ea" stroke-width="2" fill="#e5f0ff"/>
+<text x="865.5" y="305" fill="#154f8a" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Price label crop</text>
+<text x="865.5" y="338" fill="#154f8a" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Visual target</text>
+<text x="38" y="442" fill="#132c40" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">2   Fine-tuning</text>
+<rect x="267" y="388" width="348" height="95" rx="15" stroke="#c7d4de" stroke-width="2" fill="#ffffff"/>
+<text x="441.0" y="427" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Photo + price question</text>
+<text x="441.0" y="460" fill="#132c40" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">64 visual queries</text>
+<path d="M621 435 l62 0" stroke="#63768a" stroke-width="3" fill="none"/>
+<path d="M683 435 l-12 -7 v14Z" fill="#63768a"/>
+<rect x="690" y="388" width="351" height="95" rx="15" stroke="#6bbca9" stroke-width="2" fill="#dcf5ec"/>
+<text x="865.5" y="427" fill="#006350" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Crop and “$8”</text>
+<text x="865.5" y="460" fill="#006350" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Visual + answer targets</text>
+<text x="38" y="516" fill="#132c40" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="30" font-weight="bold">3   Learn which route to take</text>
+<text x="38" y="553" fill="#425971" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="24" font-weight="normal">At inference the two decisions happen in this order.</text>
+<rect x="38" y="589" width="320" height="95" rx="15" stroke="#8cb5ea" stroke-width="2" fill="#e5f0ff"/>
+<text x="198.0" y="628" fill="#154f8a" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Use visual states?</text>
+<text x="198.0" y="661" fill="#154f8a" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Compute once or skip</text>
+<path d="M364 636 l53 0" stroke="#63768a" stroke-width="3" fill="none"/>
+<path d="M417 636 l-12 -7 v14Z" fill="#63768a"/>
+<rect x="424" y="589" width="333" height="95" rx="15" stroke="#8cb5ea" stroke-width="2" fill="#e5f0ff"/>
+<text x="590.5" y="628" fill="#154f8a" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Reason in words?</text>
+<text x="590.5" y="661" fill="#154f8a" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">Write a trace or skip</text>
+<path d="M763 636 l50 0" stroke="#63768a" stroke-width="3" fill="none"/>
+<path d="M813 636 l-12 -7 v14Z" fill="#63768a"/>
+<rect x="819" y="589" width="222" height="95" rx="15" stroke="#6bbca9" stroke-width="2" fill="#dcf5ec"/>
+<text x="930.0" y="628" fill="#006350" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="26" font-weight="bold">Answer</text>
+<text x="930.0" y="661" fill="#006350" text-anchor="middle" font-family="Liberation Sans,Arial,sans-serif" font-size="22" font-weight="normal">“$8”</text>
+<text x="38" y="733" fill="#132c40" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="25" font-weight="bold">If both are on, written reasoning can use the visual states.</text>
+<text x="38" y="771" fill="#425971" text-anchor="start" font-family="Liberation Sans,Arial,sans-serif" font-size="24" font-weight="normal">The image generator is gone. The model never has to draw the label.</text></svg>

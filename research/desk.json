@@ -963,6 +963,11 @@
   },
   "reports": [
     {
+      "title": "AVTR and GFNet",
+      "guide": "latent-training/lead/avtr.md",
+      "review": "latent-training/lead/avtr-review.md"
+    },
+    {
       "title": "Evaluating a hidden skill",
       "guide": "latent-training/lead/skill.md",
       "review": "latent-training/lead/skill-review.md"
